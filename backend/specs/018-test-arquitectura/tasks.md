@@ -12,9 +12,9 @@
 
 **Purpose**: Integrar ArchUnit sin migrar dependencias existentes.
 
-- [ ] T001 Agregar la versión y el alias de ArchUnit en `backend/gradle/libs.versions.toml`
-- [ ] T002 Agregar `archunit-junit6` como `testImplementation` mediante el catálogo en `backend/app/build.gradle`
-- [ ] T003 Crear el paquete base `backend/app/src/test/java/com/dappunq/architecture/`
+- [X] T001 Agregar la versión y el alias de ArchUnit en `backend/gradle/libs.versions.toml`
+- [X] T002 Agregar `archunit-junit6` como `testImplementation` mediante el catálogo en `backend/app/build.gradle`
+- [X] T003 Crear el paquete base `backend/app/src/test/java/com/dappunq/architecture/`
 
 ---
 
@@ -24,9 +24,9 @@
 
 **CRITICAL**: Ninguna historia de usuario puede completarse hasta finalizar esta fase.
 
-- [ ] T004 Crear la clase base `ArchitectureRulesTest` en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` con `@AnalyzeClasses(packages = "com.dappunq", importOptions = ImportOption.DoNotIncludeTests.class)`
-- [ ] T005 Configurar campos compartidos de `ArchRule` con diagnósticos legibles y sin inicializar Spring, PostgreSQL, Docker ni Testcontainers en `backend/app/src/test/java/com/dappunq/architecture/`
-- [ ] T006 Confirmar localmente que la clase base importa bytecode productivo y que una comprobación dirigida puede ejecutarse con `backend/gradlew :app:test --tests "com.dappunq.architecture.*"`
+- [X] T004 Crear la clase base `ArchitectureRulesTest` en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` con `@AnalyzeClasses(packages = "com.dappunq", importOptions = ImportOption.DoNotIncludeTests.class)`
+- [X] T005 Configurar campos compartidos de `ArchRule` con diagnósticos legibles y sin inicializar Spring, PostgreSQL, Docker ni Testcontainers en `backend/app/src/test/java/com/dappunq/architecture/`
+- [X] T006 Confirmar localmente que la clase base importa bytecode productivo y que una comprobación dirigida puede ejecutarse con `backend/gradlew :app:test --tests "com.dappunq.architecture.*"`
 
 **Checkpoint**: El alcance compartido está listo y excluye el código de `src/test/java`.
 
@@ -38,11 +38,11 @@
 
 **Independent Test**: Ejecutar las reglas sobre el bytecode conforme y sobre variantes temporales que agreguen dependencias a capas prohibidas o a Jakarta Persistence/Spring; cada variante infractora debe fallar e identificar el tipo y la dependencia.
 
-- [ ] T007 [P] [US1] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` una regla que seleccione todos los tipos de `com.dappunq.model..` y rechace dependencias a `..controller..`, `..dto..`, `..service..`, `..persistence..`, `..adapter..`, `..security..` y `..config..`
-- [ ] T008 [P] [US1] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` una regla que rechace dependencias de tipos de `com.dappunq.model..` hacia `jakarta.persistence..` y `org.springframework..`
-- [ ] T009 [US1] Agregar el test JUnit de aislamiento de dominio en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java`, incluyendo un diagnóstico legible que identifique regla, clase y dependencia
-- [ ] T010 [US1] Ejecutar una variante negativa temporal con una referencia prohibida desde una clase bajo `com.dappunq.model` y retirar el cambio antes de cerrar la tarea
-- [ ] T011 [US1] Verificar localmente que una excepción propia bajo `com.dappunq.model..` sin dependencias externas permanece conforme
+- [X] T007 [P] [US1] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` una regla que seleccione todos los tipos de `com.dappunq.model..` y rechace dependencias a `..controller..`, `..dto..`, `..service..`, `..persistence..`, `..adapter..`, `..security..` y `..config..`
+- [X] T008 [P] [US1] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` una regla que rechace dependencias de tipos de `com.dappunq.model..` hacia `jakarta.persistence..` y `org.springframework..`
+- [X] T009 [US1] Agregar el test JUnit de aislamiento de dominio en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java`, incluyendo un diagnóstico legible que identifique regla, clase y dependencia
+- [X] T010 [US1] Ejecutar una variante negativa temporal con una referencia prohibida desde una clase bajo `com.dappunq.model` y retirar el cambio antes de cerrar la tarea
+- [X] T011 [US1] Verificar localmente que una excepción propia bajo `com.dappunq.model..` sin dependencias externas permanece conforme
 
 **Checkpoint**: La historia 1 falla ante acoplamientos indebidos y conserva como conformes las excepciones propias del dominio sin dependencias externas.
 
@@ -54,14 +54,14 @@
 
 **Independent Test**: Ejecutar variantes temporales separadas para cada regla de paquete/sufijo y confirmar que el diagnóstico informa componente, ubicación o sufijo esperado.
 
-- [ ] T012 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla de clases e interfaces top-level de `com.dappunq.service..` cuyo nombre termine en `Service` o `ServiceImpl`
-- [ ] T013 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla de clases anotadas con `jakarta.persistence.Entity`, exigiendo ubicación en `com.dappunq.persistence..` y sufijo `Entity`
-- [ ] T014 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla del paquete exacto `com.dappunq.controller`, exigiendo sufijo `ControllerRest` sin evaluar `com.dappunq.controller.handlers..` ni `com.dappunq.controller.mapper..`
-- [ ] T015 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla de interfaces de repositorio ubicadas en `com.dappunq.repository..` o `com.dappunq.persistence..`, exigiendo sufijo `Repository`
-- [ ] T016 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla de implementaciones concretas de repositorio en `..persistence..`, excluyendo mappers y exigiendo sufijo `RepositoryImpl`
-- [ ] T017 [US2] Agregar tests JUnit separados por convención en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java`
-- [ ] T018 [US2] Ejecutar variantes negativas temporales para servicio, entidad, controlador y repositorio y retirar todas las variantes antes de validar el diff
-- [ ] T019 [US2] Verificar localmente que los controladores en `handlers` y `mapper` quedan fuera de la regla del controlador raíz
+- [X] T012 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla de clases e interfaces top-level de `com.dappunq.service..` cuyo nombre termine en `Service` o `ServiceImpl`
+- [X] T013 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla de clases anotadas con `jakarta.persistence.Entity`, exigiendo ubicación en `com.dappunq.persistence..` y sufijo `Entity`
+- [X] T014 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla del paquete exacto `com.dappunq.controller`, exigiendo sufijo `ControllerRest` sin evaluar `com.dappunq.controller.handlers..` ni `com.dappunq.controller.mapper..`
+- [X] T015 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla de interfaces de repositorio ubicadas en `com.dappunq.repository..` o `com.dappunq.persistence..`, exigiendo sufijo `Repository`
+- [X] T016 [P] [US2] Agregar en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` la regla de implementaciones concretas de repositorio en `..persistence..`, excluyendo mappers y exigiendo sufijo `RepositoryImpl`
+- [X] T017 [US2] Agregar tests JUnit separados por convención en `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java`
+- [X] T018 [US2] Ejecutar variantes negativas temporales para servicio, entidad, controlador y repositorio y retirar todas las variantes antes de validar el diff
+- [X] T019 [US2] Verificar localmente que los controladores en `handlers` y `mapper` quedan fuera de la regla del controlador raíz
 
 **Checkpoint**: Cada convención tiene una regla independiente y diagnóstica; el código productivo conforme pasa sin clasificar subpaquetes auxiliares como infracciones.
 
@@ -73,12 +73,12 @@
 
 **Independent Test**: Ejecutar una infracción productiva en local y confirmar fallo; colocar un tipo infractor solo en `src/test/java` y confirmar que no afecta las reglas; confirmar que el workflow existente ejecuta `./gradlew test`.
 
-- [ ] T020 [P] [US3] Verificar en `backend/app/build.gradle` que la tarea `test` usa JUnit Platform y ejecuta automáticamente la clase `com.dappunq.architecture.*`
-- [ ] T021 [P] [US3] Ejecutar `backend/gradlew :app:test --tests "com.dappunq.architecture.*"` y revisar que solo se analicen clases compiladas bajo `backend/app/src/main/java`
-- [ ] T022 [US3] Ejecutar una variante temporal solo en `backend/app/src/test/java` y confirmar que `ImportOption.DoNotIncludeTests` evita que genere una infracción arquitectónica
-- [ ] T023 [US3] Retirar la variante temporal de pruebas y ejecutar `backend/gradlew test` para confirmar que la suite habitual incluye las reglas
-- [ ] T024 [US3] Revisar `.github/workflows/ci-backend.yml` y confirmar que su tarea `./gradlew test` bloquea integraciones con una infracción productiva sin agregar servicios ni pasos redundantes
-- [ ] T025 [US3] Ejecutar una variante negativa temporal en `backend/app/src/main/java`, confirmar fallo legible y retirar la variante antes del commit
+- [X] T020 [P] [US3] Verificar en `backend/app/build.gradle` que la tarea `test` usa JUnit Platform y ejecuta automáticamente la clase `com.dappunq.architecture.*`
+- [X] T021 [P] [US3] Ejecutar `backend/gradlew :app:test --tests "com.dappunq.architecture.*"` y revisar que solo se analicen clases compiladas bajo `backend/app/src/main/java`
+- [X] T022 [US3] Ejecutar una variante temporal solo en `backend/app/src/test/java` y confirmar que `ImportOption.DoNotIncludeTests` evita que genere una infracción arquitectónica
+- [X] T023 [US3] Retirar la variante temporal de pruebas y ejecutar `backend/gradlew test` para confirmar que la suite habitual incluye las reglas
+- [X] T024 [US3] Revisar `.github/workflows/ci-backend.yml` y confirmar que su tarea `./gradlew test` bloquea integraciones con una infracción productiva sin agregar servicios ni pasos redundantes
+- [X] T025 [US3] Ejecutar una variante negativa temporal en `backend/app/src/main/java`, confirmar fallo legible y retirar la variante antes del commit
 
 **Checkpoint**: Las reglas forman parte del test local y CI, excluyen test sources y producen fallos legibles ante código productivo infractor.
 
@@ -88,11 +88,11 @@
 
 **Purpose**: Completar validación y asegurar que no quedan artefactos temporales.
 
-- [ ] T026 Revisar el diff completo y eliminar variantes negativas, fixtures o cambios temporales de `backend/app/src/main/java` y `backend/app/src/test/java`
-- [ ] T027 Ejecutar `backend/gradlew test` como validación estándar final
-- [ ] T028 Ejecutar `backend/gradlew :app:test --tests "com.dappunq.architecture.*"` como validación dirigida final
-- [ ] T029 Actualizar `backend/specs/018-test-arquitectura/quickstart.md` si las rutas o comandos reales difieren de los validados
-- [ ] T030 [P] Revisar que toda tarea tenga checkbox, ID secuencial, etiqueta de historia cuando corresponde, marcador `[P]` solo en trabajo paralelo y ruta exacta
+- [X] T026 Revisar el diff completo y eliminar variantes negativas, fixtures o cambios temporales de `backend/app/src/main/java` y `backend/app/src/test/java`
+- [X] T027 Ejecutar `backend/gradlew test` como validación estándar final
+- [X] T028 Ejecutar `backend/gradlew :app:test --tests "com.dappunq.architecture.*"` como validación dirigida final
+- [X] T029 Actualizar `backend/specs/018-test-arquitectura/quickstart.md` si las rutas o comandos reales difieren de los validados
+- [X] T030 [P] Revisar que toda tarea tenga checkbox, ID secuencial, etiqueta de historia cuando corresponde, marcador `[P]` solo en trabajo paralelo y ruta exacta
 
 ---
 
