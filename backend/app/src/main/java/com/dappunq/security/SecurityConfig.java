@@ -34,13 +34,13 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/swagger-ui.html", "/swagger-ui/**", "/openapi.yaml", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/login", "/register").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/quotes/recalculate").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/scrape").hasAuthority("scraping")
-                        .requestMatchers(HttpMethod.POST, "/scrapeSome").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/quotes/recalculate").hasAuthority("scraping")
+                        .requestMatchers(HttpMethod.POST, "/quotes/scrape").permitAll()
                         .requestMatchers(HttpMethod.POST, "/orders/buy", "/orders/sell").authenticated()
                         .requestMatchers("/orders/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/users/**", "/players", "/players/**").permitAll()
-                        .requestMatchers(HttpMethod.PUT, "/users/{usuarioId}/strategy").permitAll()
+                        .requestMatchers(HttpMethod.PUT, "/strategy/{usuarioId}/configure").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/strategy/{usuarioId}").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) -> writeUnauthorized(response))
