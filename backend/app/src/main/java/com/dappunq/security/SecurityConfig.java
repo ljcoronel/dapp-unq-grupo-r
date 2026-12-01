@@ -34,6 +34,11 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/swagger-ui.html", "/swagger-ui/**", "/openapi.yaml", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/login", "/register").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/prometheus").permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/actuator/metrics",
+                                "/actuator/metrics/**",
+                                "/actuator/metrics/dapp.registered.users.total").authenticated()
                         .requestMatchers(HttpMethod.POST, "/quotes/recalculate").hasAuthority("scraping")
                         .requestMatchers(HttpMethod.POST, "/quotes/scrape").permitAll()
                         .requestMatchers(HttpMethod.POST, "/orders/buy", "/orders/sell").authenticated()

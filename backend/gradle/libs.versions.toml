@@ -11,6 +11,8 @@ ehcache = "3.10.8"
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
 archunit-junit6 = { module = "com.tngtech.archunit:archunit-junit6", version.ref = "archunit" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+micrometer-registry-prometheus = { module = "io.micrometer:micrometer-registry-prometheus" }
 spring-cache = { module = "org.springframework.boot:spring-boot-starter-cache" }
 cache-api = { module = "javax.cache:cache-api" }
 ehcache = { module = "org.ehcache:ehcache", version.ref = "ehcache" }
