@@ -29,6 +29,9 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework:spring-context-support'
+    implementation libs.spring.cache
+    implementation libs.cache.api
+    implementation variantOf(libs.ehcache) { classifier('jakarta') }
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.1.1'
     implementation 'com.microsoft.playwright:playwright:1.58.0'
 
@@ -46,6 +49,7 @@ dependencies {
     testImplementation 'org.mockito:mockito-junit-jupiter'
     testImplementation 'org.testcontainers:junit-jupiter'
     testImplementation 'org.testcontainers:postgresql'
+    testImplementation libs.archunit.junit6
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
