@@ -56,4 +56,9 @@ public class UserRepositoryImpl implements UserRepository {
         }
         return jpaUserEntityRepository.findByNombreIgnoreCase(nombre.trim()).map(userMapper::toDomain);
     }
+
+    @Override
+    public long countRegisteredUsers() {
+        return jpaUserEntityRepository.count();
+    }
 }

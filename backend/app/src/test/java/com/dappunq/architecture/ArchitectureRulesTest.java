@@ -92,6 +92,19 @@ public class ArchitectureRulesTest {
                     .should().haveSimpleNameEndingWith("RepositoryImpl")
                     .because("Regla US2: las implementaciones concretas de repositorio deben terminar en RepositoryImpl");
 
+    @ArchTest
+    static final ArchRule metricsConfigurationStaysInConfig =
+            classes()
+                    .that().haveSimpleName("MetricsConfig")
+                    .should().resideInAPackage("com.dappunq.config")
+                    .andShould().dependOnClassesThat().resideInAnyPackage(
+                            "com.dappunq.persistence..",
+                            "io.micrometer.core.instrument..",
+                            "org.springframework.context.annotation..",
+                            "java.."
+                    )
+                    .because("La metrica debe aislarse en configuracion y no introducir Micrometer en el dominio");
+
     private static com.tngtech.archunit.base.DescribedPredicate<? super JavaClass> repositoryInterface() {
         return new com.tngtech.archunit.base.DescribedPredicate<>("una interfaz de repositorio de com.dappunq") {
             @Override
