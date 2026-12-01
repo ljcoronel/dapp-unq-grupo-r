@@ -24,7 +24,7 @@ public record RankingFiltros(String liga, String equipo, String posicion, int pa
         if (normalizado.length() > 100) {
             throw new IllegalArgumentException("El filtro " + campo + " debe tener como maximo 100 caracteres");
         }
-        if (normalizado.chars().anyMatch(c -> Character.isISOControl(c))) {
+        if (normalizado.chars().anyMatch(Character::isISOControl)) {
             throw new IllegalArgumentException("El filtro " + campo + " no puede contener caracteres de control");
         }
         return normalizado;

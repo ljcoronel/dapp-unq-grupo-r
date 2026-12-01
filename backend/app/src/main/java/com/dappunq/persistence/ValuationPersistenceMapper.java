@@ -28,7 +28,8 @@ public class ValuationPersistenceMapper {
 
     public Map<Metric, BigDecimal> read(String s) {
         try {
-            return mapper.readValue(s, new TypeReference<Map<Metric, BigDecimal>>() {});
+            return mapper.readValue(s, new TypeReference<>() {
+            });
         } catch (Exception e) {
             throw new ValuationDomainException("Pesos invalidos");
         }

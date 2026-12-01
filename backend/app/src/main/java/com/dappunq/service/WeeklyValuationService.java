@@ -45,10 +45,10 @@ public class WeeklyValuationService {
     private final NormalizationRangeRepository normalizationRangeRepository;
     private final PlayerValuationCalculator calculator = new PlayerValuationCalculator();
 
-    private Clock clock = Clock.system(ZoneId.of("America/Argentina/Buenos_Aires"));
+    private final Clock clock = Clock.system(ZoneId.of("America/Argentina/Buenos_Aires"));
 
     @Value("${valuation.players-limit:50}")
-    private String playersLimit = "50";
+    private final String playersLimit = "50";
 
     public WeeklyValuationService(WhoScoredScrapingService scrapingService,
                                   PlayerRepository playerRepository,

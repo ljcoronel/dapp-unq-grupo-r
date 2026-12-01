@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 @Service
@@ -61,7 +61,7 @@ public class SuperuserInitializationService {
     public StrategyConfigEntity initializeSuperuserStrategy(UserEntity superuser) {
         return strategyConfigRepository.findFirstByUserIdAndEstado(superuser.getId(), StrategyStatus.ACTUAL)
                 .orElseGet(() -> {
-                    Map<Metric, BigDecimal> weights = new HashMap<>();
+                    Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
                     weights.put(Metric.goals, BigDecimal.valueOf(30));
                     weights.put(Metric.assists, BigDecimal.valueOf(25));
                     weights.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));

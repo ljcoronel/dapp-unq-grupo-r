@@ -2,7 +2,6 @@ package com.dappunq.config;
 
 import com.dappunq.service.ApiKeyService;
 import com.dappunq.service.SuperuserInitializationService;
-import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
@@ -14,7 +13,7 @@ public class AppCommandConfig {
     @Bean
     @ConditionalOnProperty(name = "app.command", havingValue = "rotate-scraping-api-key")
     public ApplicationRunner rotateScrapingApiKeyCommand(ApiKeyService apiKeyService) {
-        return args -> {
+        return _ -> {
             try {
                 System.out.println(apiKeyService.rotateScrapingApiKey());
             } catch (Exception ex) {
@@ -29,7 +28,7 @@ public class AppCommandConfig {
     @Bean
     @Order(0)
     public ApplicationRunner initializeSuperuserCommand(SuperuserInitializationService service) {
-        return args -> service.initializeSuperuser();
+        return _ -> service.initializeSuperuser();
     }
 
     private String describeFailure(Throwable failure) {

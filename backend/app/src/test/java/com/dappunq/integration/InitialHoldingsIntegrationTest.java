@@ -89,9 +89,7 @@ class InitialHoldingsIntegrationTest {
     void unicidadUsuarioJugadorImpideDuplicados() {
         holdingRepository.save(new HoldingEntity(user, player, 100));
 
-        assertThrows(DataIntegrityViolationException.class, () -> {
-            holdingRepository.saveAndFlush(new HoldingEntity(user, player, 100));
-        });
+        assertThrows(DataIntegrityViolationException.class, () -> holdingRepository.saveAndFlush(new HoldingEntity(user, player, 100)));
     }
 
     @Test
@@ -106,9 +104,7 @@ class InitialHoldingsIntegrationTest {
 
     @Test
     void tokensNegativosLanzaExcepcionDeDominio() {
-        assertThrows(ValuationDomainException.class, () -> {
-            new HoldingEntity(user, player, -10);
-        });
+        assertThrows(ValuationDomainException.class, () -> new HoldingEntity(user, player, -10));
     }
 
     @Test

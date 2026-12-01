@@ -60,7 +60,7 @@ public class PlayerValuationCalculator {
                 double minimum = range.minimum().doubleValue();
                 double maximum = range.maximum().doubleValue();
                 n = (value(p, m) - minimum) / (maximum - minimum);
-                n = Math.max(0.0, Math.min(1.0, n));
+                n = Math.clamp(n, 0.0, 1.0);
             }
             BigDecimal weight = e.getValue().divide(BigDecimal.valueOf(100), 8, RoundingMode.HALF_UP);
             result = result.add(weight.multiply(BigDecimal.valueOf(n)));
