@@ -24,9 +24,9 @@
 
 **Purpose**: Preparar las dependencias y configuración compartidas necesarias para JCache/Ehcache.
 
-- [ ] T001 Agregar aliases de Spring Cache, JCache y Ehcache al catálogo `backend/gradle/libs.versions.toml` y declarar las dependencias administradas en `backend/app/build.gradle`
-- [ ] T002 [P] Declarar Ehcache con clasificador `jakarta` mediante `variantOf(libs.ehcache) { classifier('jakarta') }` en `backend/app/build.gradle`
-- [ ] T003 Configurar `spring.cache.type=jcache` y `spring.cache.jcache.config=classpath:ehcache.xml` en `backend/app/src/main/resources/application.properties`
+- [x] T001 Agregar aliases de Spring Cache, JCache y Ehcache al catálogo `backend/gradle/libs.versions.toml` y declarar las dependencias administradas en `backend/app/build.gradle`
+- [x] T002 [P] Declarar Ehcache con clasificador `jakarta` mediante `variantOf(libs.ehcache) { classifier('jakarta') }` en `backend/app/build.gradle`
+- [x] T003 Configurar `spring.cache.type=jcache` y `spring.cache.jcache.config=classpath:ehcache.xml` en `backend/app/src/main/resources/application.properties`
 
 ---
 
@@ -36,13 +36,13 @@
 
 **⚠️ CRITICAL**: Ninguna historia de usuario puede comenzar hasta completar esta fase.
 
-- [ ] T004 Crear la región `playersRankingCache` con clave `String`, valor `Object`, heap de 500 entradas y TTL de siete días en `backend/app/src/main/resources/ehcache.xml`
-- [ ] T005 [P] Crear `RankingCacheKeyGenerator` en `backend/app/src/main/java/com/dappunq/config/RankingCacheKeyGenerator.java` con componentes etiquetados y escape determinista para `pagina`, `limite`, `liga`, `equipo` y `posicion`
-- [ ] T006 [P] Crear `RankingCacheErrorHandler` en `backend/app/src/main/java/com/dappunq/config/RankingCacheErrorHandler.java` que registre fallos de get, put, evict y clear sin relanzarlos
-- [ ] T007 Crear `CacheConfig` en `backend/app/src/main/java/com/dappunq/config/CacheConfig.java` para habilitar caching, registrar el generador `rankingCacheKeyGenerator` y conectar `CachingConfigurer` con el error handler
-- [ ] T008 [P] Registrar `app.scheduling.zone` con el valor operativo vigente en `backend/app/src/main/resources/application.properties`
-- [ ] T009 Actualizar la política de prueba de caché para limpiar `playersRankingCache` antes y después de los casos con contexto Spring en `backend/app/src/test/java/com/dappunq/`
-- [ ] T010 Crear una nueva prueba de aislamiento y claves de caché en `backend/app/src/test/java/com/dappunq/integration/RankingCacheFoundationTest.java` sin modificar pruebas existentes
+- [x] T004 Crear la región `playersRankingCache` con clave `String`, valor `Object`, heap de 500 entradas y TTL de siete días en `backend/app/src/main/resources/ehcache.xml`
+- [x] T005 [P] Crear `RankingCacheKeyGenerator` en `backend/app/src/main/java/com/dappunq/config/RankingCacheKeyGenerator.java` con componentes etiquetados y escape determinista para `pagina`, `limite`, `liga`, `equipo` y `posicion`
+- [x] T006 [P] Crear `RankingCacheErrorHandler` en `backend/app/src/main/java/com/dappunq/config/RankingCacheErrorHandler.java` que registre fallos de get, put, evict y clear sin relanzarlos
+- [x] T007 Crear `CacheConfig` en `backend/app/src/main/java/com/dappunq/config/CacheConfig.java` para habilitar caching, registrar el generador `rankingCacheKeyGenerator` y conectar `CachingConfigurer` con el error handler
+- [x] T008 [P] Registrar `app.scheduling.zone` con el valor operativo vigente en `backend/app/src/main/resources/application.properties`
+- [x] T009 Actualizar la política de prueba de caché para limpiar `playersRankingCache` antes y después de los casos con contexto Spring en `backend/app/src/test/java/com/dappunq/`
+- [x] T010 Crear una nueva prueba de aislamiento y claves de caché en `backend/app/src/test/java/com/dappunq/integration/RankingCacheFoundationTest.java` sin modificar pruebas existentes
 
 **Checkpoint**: Foundation ready - la caché JCache/Ehcache, las claves y el fallback compartido están disponibles.
 
@@ -56,16 +56,16 @@
 
 ### Tests for User Story 1
 
-- [ ] T011 [P] [US1] Crear pruebas de hit, miss, combinación independiente y lista vacía mediante proxy Spring en `backend/app/src/test/java/com/dappunq/service/RankingCacheServiceTest.java`
-- [ ] T012 [P] [US1] Crear pruebas de clave distinta ante cambios de página, límite, liga, equipo y posición en `backend/app/src/test/java/com/dappunq/service/RankingCacheKeyGeneratorTest.java`
-- [ ] T013 [P] [US1] Crear prueba E2E MockMvc de parámetros válidos, página vacía y parámetros inválidos en `backend/app/src/test/java/com/dappunq/e2e/RankingCacheControllerE2ETest.java`
+- [x] T011 [P] [US1] Crear pruebas de hit, miss, combinación independiente y lista vacía mediante proxy Spring en `backend/app/src/test/java/com/dappunq/service/RankingCacheServiceTest.java`
+- [x] T012 [P] [US1] Crear pruebas de clave distinta ante cambios de página, límite, liga, equipo y posición en `backend/app/src/test/java/com/dappunq/service/RankingCacheKeyGeneratorTest.java`
+- [x] T013 [P] [US1] Crear prueba E2E MockMvc de parámetros válidos, página vacía y parámetros inválidos en `backend/app/src/test/java/com/dappunq/e2e/RankingCacheControllerE2ETest.java`
 
 ### Implementation for User Story 1
 
-- [ ] T014 [US1] Anotar `RankingServiceImpl.consultar` con `@Cacheable`, región `playersRankingCache`, clave `rankingCacheKeyGenerator` y `unless="#result == null"` en `backend/app/src/main/java/com/dappunq/service/RankingServiceImpl.java`
-- [ ] T015 [US1] Mantener la validación previa de `RankingFiltros` y el acceso persistente únicamente en miss dentro de `backend/app/src/main/java/com/dappunq/service/RankingServiceImpl.java`
-- [ ] T016 [P] [US1] Verificar que `RankingDtoMapper` y `PlayerControllerRest.getRanking` continúan construyendo el mismo contrato sin cambios en `backend/app/src/main/java/com/dappunq/controller/`
-- [ ] T017 [US1] Ejecutar las pruebas dirigidas de US1 y registrar que respuestas vacías válidas se conservan mientras `400` y `5xx` no generan entradas
+- [x] T014 [US1] Anotar `RankingServiceImpl.consultar` con `@Cacheable`, región `playersRankingCache`, clave `rankingCacheKeyGenerator` y `unless="#result == null"` en `backend/app/src/main/java/com/dappunq/service/RankingServiceImpl.java`
+- [x] T015 [US1] Mantener la validación previa de `RankingFiltros` y el acceso persistente únicamente en miss dentro de `backend/app/src/main/java/com/dappunq/service/RankingServiceImpl.java`
+- [x] T016 [P] [US1] Verificar que `RankingDtoMapper` y `PlayerControllerRest.getRanking` continúan construyendo el mismo contrato sin cambios en `backend/app/src/main/java/com/dappunq/controller/`
+- [x] T017 [US1] Ejecutar las pruebas dirigidas de US1 y registrar que respuestas vacías válidas se conservan mientras `400` y `5xx` no generan entradas
 
 **Checkpoint**: US1 completa - consultas equivalentes responden desde caché y combinaciones nuevas son independientes.
 
@@ -79,15 +79,15 @@
 
 ### Tests for User Story 2
 
-- [ ] T018 [P] [US2] Crear pruebas del cron y de su próxima ejecución martes 13:00 en `backend/app/src/test/java/com/dappunq/integration/RankingCacheSchedulerTest.java`
-- [ ] T019 [P] [US2] Crear pruebas de limpieza de todas las entradas a través del proxy Spring en `backend/app/src/test/java/com/dappunq/integration/RankingCacheSchedulerTest.java`
+- [x] T018 [P] [US2] Crear pruebas del cron y de su próxima ejecución martes 13:00 en `backend/app/src/test/java/com/dappunq/integration/RankingCacheSchedulerTest.java`
+- [x] T019 [P] [US2] Crear pruebas de limpieza de todas las entradas a través del proxy Spring en `backend/app/src/test/java/com/dappunq/integration/RankingCacheSchedulerTest.java`
 
 ### Implementation for User Story 2
 
-- [ ] T020 [US2] Crear `RankingCacheScheduler` con método `@CacheEvict(allEntries=true)` para la región `playersRankingCache` en `backend/app/src/main/java/com/dappunq/config/RankingCacheScheduler.java`
-- [ ] T021 [US2] Configurar el cron `0 0 13 * * TUE` con zona `${app.scheduling.zone:America/Argentina/Buenos_Aires}` en `backend/app/src/main/java/com/dappunq/config/RankingCacheScheduler.java`
-- [ ] T022 [US2] Conservar la activación `@EnableScheduling` existente en `ValuationScheduler` y verificar que el nuevo scheduler no introduce una segunda activación incompatible en `backend/app/src/main/java/com/dappunq/config/ValuationScheduler.java`
-- [ ] T023 [US2] Ejecutar pruebas dirigidas de scheduler y verificar TTL, límite de 500 entradas y reconstrucción posterior desde persistencia
+- [x] T020 [US2] Crear `RankingCacheScheduler` con método `@CacheEvict(allEntries=true)` para la región `playersRankingCache` en `backend/app/src/main/java/com/dappunq/config/RankingCacheScheduler.java`
+- [x] T021 [US2] Configurar el cron `0 0 13 * * TUE` con zona `${app.scheduling.zone:America/Argentina/Buenos_Aires}` en `backend/app/src/main/java/com/dappunq/config/RankingCacheScheduler.java`
+- [x] T022 [US2] Conservar la activación `@EnableScheduling` existente en `ValuationScheduler` y verificar que el nuevo scheduler no introduce una segunda activación incompatible en `backend/app/src/main/java/com/dappunq/config/ValuationScheduler.java`
+- [x] T023 [US2] Ejecutar pruebas dirigidas de scheduler y verificar TTL, límite de 500 entradas y reconstrucción posterior desde persistencia
 
 **Checkpoint**: US2 completa - la región se purga semanalmente y la siguiente consulta reconstruye datos vigentes.
 
@@ -101,14 +101,14 @@
 
 ### Tests for User Story 3
 
-- [ ] T024 [P] [US3] Crear pruebas de get miss fallido y put fallido con repositorio exitoso en `backend/app/src/test/java/com/dappunq/service/RankingCacheFallbackTest.java`
-- [ ] T025 [P] [US3] Crear pruebas de evict y clear fallidos sin propagación de excepciones en `backend/app/src/test/java/com/dappunq/integration/RankingCacheFallbackTest.java`
+- [x] T024 [P] [US3] Crear pruebas de get miss fallido y put fallido con repositorio exitoso en `backend/app/src/test/java/com/dappunq/service/RankingCacheFallbackTest.java`
+- [x] T025 [P] [US3] Crear pruebas de evict y clear fallidos sin propagación de excepciones en `backend/app/src/test/java/com/dappunq/integration/RankingCacheFallbackTest.java`
 
 ### Implementation for User Story 3
 
-- [ ] T026 [US3] Implementar en `backend/app/src/main/java/com/dappunq/config/RankingCacheErrorHandler.java` mensajes de log observables y tratamiento no propagante de los cuatro tipos de error
-- [ ] T027 [US3] Registrar `RankingCacheErrorHandler` como handler activo de caché sin cambiar el contrato de `RankingServiceImpl` en `backend/app/src/main/java/com/dappunq/config/CacheConfig.java`
-- [ ] T028 [US3] Ejecutar las pruebas dirigidas de fallback y confirmar que una recuperación posterior vuelve a registrar entradas normalmente
+- [x] T026 [US3] Implementar en `backend/app/src/main/java/com/dappunq/config/RankingCacheErrorHandler.java` mensajes de log observables y tratamiento no propagante de los cuatro tipos de error
+- [x] T027 [US3] Registrar `RankingCacheErrorHandler` como handler activo de caché sin cambiar el contrato de `RankingServiceImpl` en `backend/app/src/main/java/com/dappunq/config/CacheConfig.java`
+- [x] T028 [US3] Ejecutar las pruebas dirigidas de fallback y confirmar que una recuperación posterior vuelve a registrar entradas normalmente
 
 **Checkpoint**: US3 completa - fallos auxiliares de caché no interrumpen consultas válidas ni restauración posterior.
 
@@ -118,11 +118,11 @@
 
 **Purpose**: Completar aislamiento arquitectónico, cobertura E2E y validación reproducible.
 
-- [ ] T029 [P] Agregar `CacheArchitectureRulesTest` en `backend/app/src/test/java/com/dappunq/architecture/CacheArchitectureRulesTest.java` para prohibir caché de Spring/JCache/Ehcache en `com.dappunq.model..` y verificar las clases nuevas sin modificar `ArchitectureRulesTest.java`
-- [ ] T030 [P] Crear el escenario E2E con PostgreSQL Testcontainers y fixtures controlados del scraper en `backend/app/src/test/java/com/dappunq/e2e/RankingCacheE2ETest.java`
-- [ ] T031 Verificar en `backend/app/src/test/java/com/dappunq/e2e/RankingCacheE2ETest.java` que datos incorporados por scraping permanecen ocultos por caché hasta la purga y luego se reflejan desde PostgreSQL
-- [ ] T032 Validar el archivo rápido y ejecutar las pruebas dirigidas según `backend/specs/019-ranking-cache/quickstart.md`
-- [ ] T033 Ejecutar `.\gradlew.bat test` desde `backend` y confirmar compilación, arranque local y ausencia de cambios en endpoint de scraping, endpoints nuevos y esquema de base de datos
+- [x] T029 [P] Agregar `CacheArchitectureRulesTest` en `backend/app/src/test/java/com/dappunq/architecture/CacheArchitectureRulesTest.java` para prohibir caché de Spring/JCache/Ehcache en `com.dappunq.model..` y verificar las clases nuevas sin modificar `ArchitectureRulesTest.java`
+- [x] T030 [P] Crear el escenario E2E con PostgreSQL Testcontainers y fixtures controlados del scraper en `backend/app/src/test/java/com/dappunq/e2e/RankingCacheE2ETest.java`
+- [x] T031 Verificar en `backend/app/src/test/java/com/dappunq/e2e/RankingCacheE2ETest.java` que datos incorporados por scraping permanecen ocultos por caché hasta la purga y luego se reflejan desde PostgreSQL
+- [x] T032 Validar el archivo rápido y ejecutar las pruebas dirigidas según `backend/specs/019-ranking-cache/quickstart.md`
+- [x] T033 Ejecutar `.\gradlew.bat test` desde `backend` y confirmar compilación, arranque local y ausencia de cambios en endpoint de scraping, endpoints nuevos y esquema de base de datos
 
 ---
 
