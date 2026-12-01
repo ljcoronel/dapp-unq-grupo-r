@@ -39,7 +39,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 import static org.hamcrest.Matchers.hasSize;
@@ -97,7 +97,7 @@ class OrderManagementControllerE2ETest {
         users.deleteAll();
 
         user = users.save(new UserEntity("market_e2e", "password"));
-        Map<Metric, BigDecimal> weights = new HashMap<>();
+        Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.goals, BigDecimal.valueOf(30));
         weights.put(Metric.assists, BigDecimal.valueOf(25));
         weights.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
@@ -168,7 +168,7 @@ class OrderManagementControllerE2ETest {
     @Test
     void endpointsDeVentaEHistorialSonPublicosYRechazanDatosInvalidos() throws Exception {
         UserEntity seller = users.save(new UserEntity("market_seller", "password"));
-        Map<Metric, BigDecimal> weights = new HashMap<>();
+        Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.goals, BigDecimal.valueOf(30));
         weights.put(Metric.assists, BigDecimal.valueOf(25));
         weights.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
@@ -221,7 +221,7 @@ class OrderManagementControllerE2ETest {
     @Test
     void compraE2EConsumeLiquidezPrioritariaYQuedaPendienteAlAgotarse() throws Exception {
         UserEntity superuser = users.save(new UserEntity("superuser", "password"));
-        Map<Metric, BigDecimal> weights = new HashMap<>();
+        Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.goals, BigDecimal.valueOf(30));
         weights.put(Metric.assists, BigDecimal.valueOf(25));
         weights.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));

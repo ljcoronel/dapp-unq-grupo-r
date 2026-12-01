@@ -33,7 +33,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -112,14 +112,14 @@ class WeeklyValuationIntegrationTest {
         PlayerEntity player = playerRepository.save(new PlayerEntity(10L, "Player 1", team, league, 25, 180, 75, "Defender", 10, 900, 2, 1, 0, 0, 1.5f, 85f, 3f, 1));
         playerRepository.save(new PlayerEntity(11L, "Player 2", team, league, 0, 180, 75, "Forward", 0, 100, 0, 0, 0, 0, 0f, 50f, 1f, 0));
 
-        Map<Metric, BigDecimal> weightsA = new HashMap<>();
+        Map<Metric, BigDecimal> weightsA = new EnumMap<>(Metric.class);
         weightsA.put(Metric.goals, BigDecimal.valueOf(30));
         weightsA.put(Metric.assists, BigDecimal.valueOf(25));
         weightsA.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
         weightsA.put(Metric.aerialsWon, BigDecimal.valueOf(15));
         weightsA.put(Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
 
-        Map<Metric, BigDecimal> weightsB = new HashMap<>();
+        Map<Metric, BigDecimal> weightsB = new EnumMap<>(Metric.class);
         weightsB.put(Metric.passSuccessPercentage, BigDecimal.valueOf(35));
         weightsB.put(Metric.aerialsWon, BigDecimal.valueOf(20));
         weightsB.put(Metric.minutesPlayed, BigDecimal.valueOf(20));
