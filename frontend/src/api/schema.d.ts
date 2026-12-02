@@ -72,6 +72,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/players/ranking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Obtener ranking global paginado de jugadores
+         * @description Consulta unicamente jugadores persistidos por el catalogo existente. No crea ni da de alta jugadores.
+         */
+        get: operations["getPlayerRanking"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/players/{id}": {
         parameters: {
             query?: never;
@@ -366,6 +386,25 @@ export interface components {
             aerialsWon?: number;
             timesManOfTheMatch?: number;
         };
+        RankingPage: {
+            items: components["schemas"]["RankingPlayer"][];
+            total: number;
+            page: number;
+            limit: number;
+        };
+        RankingPlayer: {
+            position: number;
+            /** Format: int64 */
+            playerId: number;
+            name: string;
+            team: string;
+            league: string;
+            positionInField: string;
+            /** Format: double */
+            representativeValue: number;
+            /** @enum {string} */
+            origin: "ESTRATEGIA_A" | "ESTRATEGIA_B" | "Cotizacion base";
+        };
         ValuationResponse: {
             /** Format: int64 */
             usuarioId?: number;
@@ -651,6 +690,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlayerResponse"][];
+                };
+            };
+        };
+    };
+    getPlayerRanking: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                league?: string;
+                team?: string;
+                position?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ranking filtrado y paginado. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RankingPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            /** @description Error interno al consultar el ranking. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageError"];
                 };
             };
         };
@@ -991,7 +1066,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            401: components["responses"]["Unauthorized"];
+            400: components["responses"]["BadRequest"];
         };
     };
 }

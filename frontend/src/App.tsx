@@ -9,6 +9,7 @@ import LoginPage from './pages/LoginPage'
 import PortfolioPage from './pages/PortfolioPage'
 import ProfilePage from './pages/ProfilePage'
 import RegisterPage from './pages/RegisterPage'
+import RankingPage from './pages/RankingPage'
 import { useAuth } from './context/AuthContext'
 
 const HomeRedirect = () => {
@@ -23,6 +24,7 @@ const App = () => {
         <Route path="/" element={<HomeRedirect />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/ranking" element={<RankingPage />} />
         <Route
           path="/app"
           element={

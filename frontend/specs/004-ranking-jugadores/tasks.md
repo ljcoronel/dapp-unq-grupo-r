@@ -18,10 +18,10 @@
 
 **Purpose**: Establish the feature contract and source files needed across the implementation.
 
-- [ ] T001 Review existing ranking source and contract references in `docs/openapi.yaml`, `backend/app/src/main/java/com/dappunq/controller/PlayerControllerRest.java`, `backend/app/src/main/java/com/dappunq/dto/ranking/RankingPageResponse.java`, and `backend/app/src/main/java/com/dappunq/dto/ranking/RankingPlayerResponse.java`
-- [ ] T002 [P] Confirm the existing frontend API, service and component conventions in `frontend/src/api/players.ts`, `frontend/src/services/playerService.ts`, `frontend/src/pages/CatalogoPage.tsx`, and `frontend/src/components/FeedbackState.tsx`
-- [ ] T003 [P] Create the ranking view source placeholders in `frontend/src/pages/RankingPage.tsx`, `frontend/src/components/RankingBanner.tsx`, `frontend/src/components/RankingFilters.tsx`, `frontend/src/components/RankingResults.tsx`, `frontend/src/components/RankingPagination.tsx`, `frontend/src/api/ranking.ts`, and `frontend/src/services/rankingService.ts`
-- [ ] T004 Record implementation assumptions and public-route scope in `frontend/specs/004-ranking-jugadores/quickstart.md` if they differ during execution
+- [X] T001 Review existing ranking source and contract references in `docs/openapi.yaml`, `backend/app/src/main/java/com/dappunq/controller/PlayerControllerRest.java`, `backend/app/src/main/java/com/dappunq/dto/ranking/RankingPageResponse.java`, and `backend/app/src/main/java/com/dappunq/dto/ranking/RankingPlayerResponse.java`
+- [X] T002 [P] Confirm the existing frontend API, service and component conventions in `frontend/src/api/players.ts`, `frontend/src/services/playerService.ts`, `frontend/src/pages/CatalogoPage.tsx`, and `frontend/src/components/FeedbackState.tsx`
+- [X] T003 [P] Create the ranking view source placeholders in `frontend/src/pages/RankingPage.tsx`, `frontend/src/components/RankingBanner.tsx`, `frontend/src/components/RankingFilters.tsx`, `frontend/src/components/RankingResults.tsx`, `frontend/src/components/RankingPagination.tsx`, `frontend/src/api/ranking.ts`, and `frontend/src/services/rankingService.ts`
+- [X] T004 Record implementation assumptions and public-route scope in `frontend/specs/004-ranking-jugadores/quickstart.md` if they differ during execution
 
 ---
 
@@ -31,12 +31,12 @@
 
 **WARNING**: No user story work should begin until this phase is complete.
 
-- [ ] T005 Align the public ranking operation in `docs/openapi.yaml` with `page`, `limit`, `league`, `team`, `position`, `RankingPageResponse`, and `RankingPlayerResponse`
-- [ ] T006 [P] Align the served backend OpenAPI operation in `backend/app/src/main/resources/static/openapi.yaml`
-- [ ] T007 Generate frontend API types from `docs/openapi.yaml` into `frontend/src/api/schema.d.ts` using `npm run generate:api`
-- [ ] T008 Implement typed `GET /players/ranking` access in `frontend/src/api/ranking.ts`, including public query parameters and shared `requireApiData` handling
-- [ ] T009 Implement ranking response models, filter catalog derivation from `GET /players`, and friendly request error mapping in `frontend/src/services/rankingService.ts`
-- [ ] T010 [P] Add reusable URL parsing and normalization helpers for positive integer page values and non-empty league, team and position filters in `frontend/src/pages/RankingPage.tsx`
+- [X] T005 Align the public ranking operation in `docs/openapi.yaml` with `page`, `limit`, `league`, `team`, `position`, `RankingPageResponse`, and `RankingPlayerResponse`
+- [X] T006 [P] Align the served backend OpenAPI operation in `backend/app/src/main/resources/static/openapi.yaml`
+- [X] T007 Generate frontend API types from `docs/openapi.yaml` into `frontend/src/api/schema.d.ts` using `npm run generate:api`
+- [X] T008 Implement typed `GET /players/ranking` access in `frontend/src/api/ranking.ts`, including public query parameters and shared `requireApiData` handling
+- [X] T009 Implement ranking response models, filter catalog derivation from `GET /players`, and friendly request error mapping in `frontend/src/services/rankingService.ts`
+- [X] T010 [P] Add reusable URL parsing and normalization helpers for positive integer page values and non-empty league, team and position filters in `frontend/src/pages/RankingPage.tsx`
 
 **Checkpoint**: Public API, types, services and URL normalization are ready for all user stories.
 
@@ -48,13 +48,13 @@
 
 **Independent Test**: Open `/ranking` with and without authentication, verify the exact weekly notice, descending value order, all six data fields, top-three emphasis and global empty state.
 
-- [ ] T011 [P] [US1] Implement the permanent Argentina update banner in `frontend/src/components/RankingBanner.tsx`
-- [ ] T012 [P] [US1] Implement the desktop table and mobile-adaptive ranked player presentation in `frontend/src/components/RankingResults.tsx`
-- [ ] T013 [US1] Format and present player position, full name, league, team, field position and representative value in `frontend/src/components/RankingResults.tsx`
-- [ ] T014 [US1] Apply subtle visual distinction to ordinal ranks #1, #2 and #3 in `frontend/src/components/RankingResults.tsx`
-- [ ] T015 [US1] Load page 1 of 20 ranking rows from `frontend/src/services/rankingService.ts` and calculate visible ordinals as `((page - 1) * 20) + itemIndex + 1` in `frontend/src/pages/RankingPage.tsx`
-- [ ] T016 [US1] Register `/ranking` as a public route outside `ProtectedRoute` and add the page header, banner and initial results in `frontend/src/App.tsx` and `frontend/src/pages/RankingPage.tsx`
-- [ ] T017 [US1] Render the global empty state with the no-players message and weekly update reminder in `frontend/src/pages/RankingPage.tsx`
+- [X] T011 [P] [US1] Implement the permanent Argentina update banner in `frontend/src/components/RankingBanner.tsx`
+- [X] T012 [P] [US1] Implement the desktop table and mobile-adaptive ranked player presentation in `frontend/src/components/RankingResults.tsx`
+- [X] T013 [US1] Format and present player position, full name, league, team, field position and representative value in `frontend/src/components/RankingResults.tsx`
+- [X] T014 [US1] Apply subtle visual distinction to ordinal ranks #1, #2 and #3 in `frontend/src/components/RankingResults.tsx`
+- [X] T015 [US1] Load page 1 of 20 ranking rows from `frontend/src/services/rankingService.ts` and calculate visible ordinals as `((page - 1) * 20) + itemIndex + 1` in `frontend/src/pages/RankingPage.tsx`
+- [X] T016 [US1] Register `/ranking` as a public route outside `ProtectedRoute` and add the page header, banner and initial results in `frontend/src/App.tsx` and `frontend/src/pages/RankingPage.tsx`
+- [X] T017 [US1] Render the global empty state with the no-players message and weekly update reminder in `frontend/src/pages/RankingPage.tsx`
 
 **Checkpoint**: User Story 1 is independently usable through `/ranking`, including the public route and all initial data states.
 
@@ -66,12 +66,12 @@
 
 **Independent Test**: Simulate pending, failed and empty ranking requests at desktop and 320 px widths and verify loading suppression, friendly error copy, retry, empty recovery and no horizontal overflow.
 
-- [ ] T018 [P] [US4] Add a loading indicator and disable controls that can start duplicate ranking requests in `frontend/src/pages/RankingPage.tsx`
-- [ ] T019 [P] [US4] Add an accessible friendly error state with a visible “Reintentar” action in `frontend/src/pages/RankingPage.tsx`
-- [ ] T020 [P] [US4] Reuse or extend `frontend/src/components/FeedbackState.tsx` for loading, error and empty variants without exposing technical details
-- [ ] T021 [US4] Keep `frontend/src/components/RankingBanner.tsx` visible during loading, success, filtered-empty, global-empty and error states
-- [ ] T022 [US4] Adapt `frontend/src/components/RankingResults.tsx` and ranking controls to remain readable and usable at 320 px without broken horizontal overflow
-- [ ] T023 [US4] Ensure `frontend/src/pages/RankingPage.tsx` distinguishes a global empty ranking from an empty filtered result and provides the applicable recovery action
+- [X] T018 [P] [US4] Add a loading indicator and disable controls that can start duplicate ranking requests in `frontend/src/pages/RankingPage.tsx`
+- [X] T019 [P] [US4] Add an accessible friendly error state with a visible “Reintentar” action in `frontend/src/pages/RankingPage.tsx`
+- [X] T020 [P] [US4] Reuse or extend `frontend/src/components/FeedbackState.tsx` for loading, error and empty variants without exposing technical details
+- [X] T021 [US4] Keep `frontend/src/components/RankingBanner.tsx` visible during loading, success, filtered-empty, global-empty and error states
+- [X] T022 [US4] Adapt `frontend/src/components/RankingResults.tsx` and ranking controls to remain readable and usable at 320 px without broken horizontal overflow
+- [X] T023 [US4] Ensure `frontend/src/pages/RankingPage.tsx` distinguishes a global empty ranking from an empty filtered result and provides the applicable recovery action
 
 **Checkpoint**: Loading, error and both empty states are independently usable and understandable on desktop and mobile.
 
@@ -83,12 +83,12 @@
 
 **Independent Test**: Apply and combine filter selections, clear them, use browser history and open shared URLs, including invalid page values and no-match combinations.
 
-- [ ] T024 [P] [US2] Build unique sorted league, team and position options from `GET /players` in `frontend/src/services/rankingService.ts`
-- [ ] T025 [P] [US2] Implement the league, team and position controls and visible “Limpiar filtros” action in `frontend/src/components/RankingFilters.tsx`
-- [ ] T026 [US2] Synchronize active filters and page in `frontend/src/pages/RankingPage.tsx` with the `league`, `team`, `position` and `page` query parameters
-- [ ] T027 [US2] Reset to page 1, omit empty filter values and preserve all active values when filters change in `frontend/src/pages/RankingPage.tsx`
-- [ ] T028 [US2] Replace invalid or non-positive URL page values with page 1 before issuing the ranking request in `frontend/src/pages/RankingPage.tsx`
-- [ ] T029 [US2] Render a filtered no-results state with a visible “Limpiar filtros” recovery action in `frontend/src/pages/RankingPage.tsx`
+- [X] T024 [P] [US2] Build unique sorted league, team and position options from `GET /players` in `frontend/src/services/rankingService.ts`
+- [X] T025 [P] [US2] Implement the league, team and position controls and visible “Limpiar filtros” action in `frontend/src/components/RankingFilters.tsx`
+- [X] T026 [US2] Synchronize active filters and page in `frontend/src/pages/RankingPage.tsx` with the `league`, `team`, `position` and `page` query parameters
+- [X] T027 [US2] Reset to page 1, omit empty filter values and preserve all active values when filters change in `frontend/src/pages/RankingPage.tsx`
+- [X] T028 [US2] Replace invalid or non-positive URL page values with page 1 before issuing the ranking request in `frontend/src/pages/RankingPage.tsx`
+- [X] T029 [US2] Render a filtered no-results state with a visible “Limpiar filtros” recovery action in `frontend/src/pages/RankingPage.tsx`
 
 **Checkpoint**: Filters, clearing, URL restoration and invalid-page normalization work independently of pagination controls.
 
@@ -100,11 +100,11 @@
 
 **Independent Test**: Move forward and backward with and without filters, verify page 2 starts at #21, URL updates, boundary controls and focus movement.
 
-- [ ] T030 [P] [US3] Implement previous/next pagination and current/total page information in `frontend/src/components/RankingPagination.tsx`
-- [ ] T031 [US3] Disable “Anterior” on page 1 and “Siguiente” on the last page in `frontend/src/components/RankingPagination.tsx`
-- [ ] T032 [US3] Preserve active filters while updating `page` in the URL in `frontend/src/pages/RankingPage.tsx`
-- [ ] T033 [US3] Move visual focus to the ranking list start after a page change and keep the page summary visible in `frontend/src/pages/RankingPage.tsx`
-- [ ] T034 [US3] Prevent duplicate pagination requests while loading and recalculate continuous ordinals from the current URL page in `frontend/src/pages/RankingPage.tsx`
+- [X] T030 [P] [US3] Implement previous/next pagination and current/total page information in `frontend/src/components/RankingPagination.tsx`
+- [X] T031 [US3] Disable “Anterior” on page 1 and “Siguiente” on the last page in `frontend/src/components/RankingPagination.tsx`
+- [X] T032 [US3] Preserve active filters while updating `page` in the URL in `frontend/src/pages/RankingPage.tsx`
+- [X] T033 [US3] Move visual focus to the ranking list start after a page change and keep the page summary visible in `frontend/src/pages/RankingPage.tsx`
+- [X] T034 [US3] Prevent duplicate pagination requests while loading and recalculate continuous ordinals from the current URL page in `frontend/src/pages/RankingPage.tsx`
 
 **Checkpoint**: Pagination maintains filters, URL state, continuous ordinals and navigation boundaries.
 
@@ -114,12 +114,12 @@
 
 **Purpose**: Complete responsive and repository-level validation without adding dependencies.
 
-- [ ] T035 [P] Run the manual public-route, URL-history, filters, pagination, state and 320 px validation scenarios in `frontend/specs/004-ranking-jugadores/quickstart.md`
-- [ ] T036 [P] Run `npm run lint` from `frontend/`
-- [ ] T037 [P] Run `npm run typecheck` from `frontend/`
-- [ ] T038 Run `npm run build` from `frontend/`
-- [ ] T039 Review `frontend/src/App.tsx`, ranking components and ranking services for responsive TailwindCSS, TypeScript, arrow-function and 2-space indentation compliance
-- [ ] T040 Remove development-only logging, unreachable fallbacks and duplicate request paths from `frontend/src/pages/RankingPage.tsx`, `frontend/src/api/ranking.ts`, and `frontend/src/services/rankingService.ts`
+- [X] T035 [P] Run the manual public-route, URL-history, filters, pagination, state and 320 px validation scenarios in `frontend/specs/004-ranking-jugadores/quickstart.md`
+- [X] T036 [P] Run `npm run lint` from `frontend/`
+- [X] T037 [P] Run `npm run typecheck` from `frontend/`
+- [X] T038 Run `npm run build` from `frontend/`
+- [X] T039 Review `frontend/src/App.tsx`, ranking components and ranking services for responsive TailwindCSS, TypeScript, arrow-function and 2-space indentation compliance
+- [X] T040 Remove development-only logging, unreachable fallbacks and duplicate request paths from `frontend/src/pages/RankingPage.tsx`, `frontend/src/api/ranking.ts`, and `frontend/src/services/rankingService.ts`
 
 ---
 
