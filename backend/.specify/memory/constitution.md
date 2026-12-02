@@ -1,11 +1,14 @@
 <!--
 Sync Impact Report
-Version change: 1.1.1 -> 1.2.0
+Version change: 1.2.0 -> 1.3.0
 Modified principles:
-- II. Layered Architecture (expanded with strict domain isolation and package/naming constraints)
-- V. Testing and Quality (expanded with automated architecture verification)
-Added sections:
-- Architecture quality gate obligations in Workflow and Quality
+- None
+Added principles:
+- VI. Centralized AOP Auditing and Operational Safeguards
+Modified sections:
+- Workflow and Quality (added AOP audit compliance gate)
+- Governance (added review obligation for centralized AOP auditing)
+Added sections: None
 Removed sections: None
 Follow-up TODOs: None
 -->
@@ -83,6 +86,22 @@ included in architecture analysis. Architecture verification MUST be part of the
 test suite and the Continuous Integration pipeline, and any violating integration MUST
 be blocked.
 
+### VI. Centralized AOP Auditing and Operational Safeguards
+All cross-cutting logic for auditing, operational safeguards, and recording REST
+endpoint invocations MUST be implemented explicitly through a centralized aspect using
+Spring AOP or AspectJ. The aspect MUST define the capture and persistence logic once
+and MUST use one pointcut expression that matches every endpoint exposed in
+`com.dappunq.controller`, including endpoints added in the future. For every intercepted
+invocation, whether successful or failed, the aspect MUST write one entry to the
+application's physical log file in the format
+`<timestamp, user, operación/metodo, parámetros, tiempoDeEjecucion>`. The entry MUST
+mask sensitive values, including passwords, tokens, and API keys. The aspect MUST NOT
+alter HTTP responses or existing JWT and API Key authentication and authorization
+rules. Audit logging MUST NOT be duplicated in controller methods or implemented
+through individual controller audit annotations. The aspect MUST reside in a dedicated
+package, such as `com.dappunq.aspect` or `com.dappunq.config`, and MUST comply with
+the package isolation and dependency rules enforced by `ArchitectureRulesTest`.
+
 ## Technology Stack and Deliverables
 
 - Backend: Java 25 and Spring Boot 4.
@@ -112,6 +131,10 @@ be blocked.
   and implementation naming conventions.
 - CI MUST analyze only production code under `src/main/java` for architecture
   compliance; findings in test code MUST NOT replace or relax production-code checks.
+- Architecture and code reviews MUST verify that REST auditing and operational
+  safeguards are implemented only by the centralized AOP aspect, with the required
+  pointcut, physical log entries, sensitive-value masking, and compatibility with
+  existing HTTP and security behavior.
 
 ## Governance
 
@@ -130,8 +153,10 @@ patch increment.
 Compliance MUST be reviewed before every merge or delivery. Reviewers MUST verify that
 the code follows the layered architecture, strict domain isolation, package and naming
 conventions, rich-model, layered-validation, and testing requirements in this
-constitution. Reviewers MUST confirm that automated architecture tests cover the
+constitution. Reviewers MUST confirm that REST invocation auditing uses the centralized
+AOP aspect and meets the logging, masking, and non-interference requirements in
+Principle VI. Reviewers MUST confirm that automated architecture tests cover the
 production code and pass in both the local suite and CI. Deviations MUST be addressed
 before the change is approved for delivery.
 
-**Version**: 1.2.0 | **Ratified**: 2026-09-05 | **Last Amended**: 2026-11-30
+**Version**: 1.3.0 | **Ratified**: 2026-09-05 | **Last Amended**: 2026-12-02
