@@ -10,10 +10,10 @@
 
 **Purpose**: Prepare the backend module and logging dependencies required by the audit feature.
 
-- [ ] T001 Add `org.springframework.boot:spring-boot-starter-aspectj` to `backend/app/build.gradle`.
-- [ ] T002 [P] Create the audit source package directory `backend/app/src/main/java/com/dappunq/aspect/`.
-- [ ] T003 [P] Create the audit unit-test package directory `backend/app/src/test/java/com/dappunq/aspect/`.
-- [ ] T004 [P] Add the configurable `LOG_FILE` property to `backend/app/src/main/resources/application.properties`.
+- [X] T001 Add `org.springframework.boot:spring-boot-starter-aspectj` to `backend/app/build.gradle`.
+- [X] T002 [P] Create the audit source package directory `backend/app/src/main/java/com/dappunq/aspect/`.
+- [X] T003 [P] Create the audit unit-test package directory `backend/app/src/test/java/com/dappunq/aspect/`.
+- [X] T004 [P] Add the configurable `LOG_FILE` property to `backend/app/src/main/resources/application.properties`.
 
 ---
 
@@ -23,12 +23,12 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 Create the central `EndpointAuditAspect` class with Spring `@Aspect`, `@Around`, and one global `@Pointcut` in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T006 Implement monotonic start/end timing and `finally`-based advice execution in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T007 Implement safe parameter collection and infrastructure-argument exclusions in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T008 Implement recursive sensitive-value redaction for password, contraseña, token, jwt, apiKey, secret, and authorization keys in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T009 Configure console and rolling physical-file appenders with 10 MB segments, daily rotation, UTF-8, and 14-day retention in `backend/app/src/main/resources/logback-spring.xml`.
-- [ ] T010 Add the existing HTTP and AOP architecture requirements to `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java`.
+- [X] T005 Create the central `EndpointAuditAspect` class with Spring `@Aspect`, `@Around`, and one global `@Pointcut` in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T006 Implement monotonic start/end timing and `finally`-based advice execution in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T007 Implement safe parameter collection and infrastructure-argument exclusions in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T008 Implement recursive sensitive-value redaction for password, contraseña, token, jwt, apiKey, secret, and authorization keys in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T009 Configure console and rolling physical-file appenders with 10 MB segments, daily rotation, UTF-8, and 14-day retention in `backend/app/src/main/resources/logback-spring.xml`.
+- [X] T010 Add the existing HTTP and AOP architecture requirements to `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java`.
 
 **Checkpoint**: The aspect, parameter/redaction helpers, and log appenders are ready for all user stories.
 
@@ -42,15 +42,15 @@
 
 ### Tests for User Story 1
 
-- [ ] T011 [P] [US1] Add unit coverage for authenticated and anonymous identities, five-field format, ISO-8601 timestamp, and non-negative duration in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
-- [ ] T012 [P] [US1] Add MockMvc coverage for a successful authenticated endpoint response and an audit entry in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
+- [X] T011 [P] [US1] Add unit coverage for authenticated and anonymous identities, five-field format, ISO-8601 timestamp, and non-negative duration in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
+- [X] T012 [P] [US1] Add MockMvc coverage for a successful authenticated endpoint response and an audit entry in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Resolve the authenticated principal from `SecurityContextHolder` and emit `anonymous` only when no valid principal exists in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T014 [US1] Resolve HTTP method and URI from `RequestContextHolder`, with controller class/method fallback, in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T015 [US1] Format exactly `<timestamp, user, operación/metodo, parámetros, tiempoDeEjecucion>` for successful and exceptional invocations in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T016 [US1] Preserve the original successful return value and HTTP response behavior in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T013 [US1] Resolve the authenticated principal from `SecurityContextHolder` and emit `anonymous` only when no valid principal exists in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T014 [US1] Resolve HTTP method and URI from `RequestContextHolder`, with controller class/method fallback, in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T015 [US1] Format exactly `<timestamp, user, operación/metodo, parámetros, tiempoDeEjecucion>` for successful and exceptional invocations in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T016 [US1] Preserve the original successful return value and HTTP response behavior in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
 
 **Checkpoint**: User Story 1 is functional and testable independently as the MVP.
 
@@ -64,15 +64,15 @@
 
 ### Tests for User Story 2
 
-- [ ] T017 [P] [US2] Add nested-object, list, map, path, query, and direct-argument redaction unit cases in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
-- [ ] T018 [P] [US2] Add MockMvc coverage for public login and registration requests containing sentinel passwords in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
+- [X] T017 [P] [US2] Add nested-object, list, map, path, query, and direct-argument redaction unit cases in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
+- [X] T018 [P] [US2] Add MockMvc coverage for public login and registration requests containing sentinel passwords in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
 
 ### Implementation for User Story 2
 
-- [ ] T019 [US2] Represent public unauthenticated invocations explicitly as `anonymous` in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T020 [US2] Recursively normalize key names and replace direct and nested sensitive values with `***` before serialization in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T021 [US2] Exclude authorization headers and infrastructure arguments while retaining route, query, and body parameter readability in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T022 [US2] Add public endpoint and secret non-disclosure assertions to `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
+- [X] T019 [US2] Represent public unauthenticated invocations explicitly as `anonymous` in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T020 [US2] Recursively normalize key names and replace direct and nested sensitive values with `***` before serialization in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T021 [US2] Exclude authorization headers and infrastructure arguments while retaining route, query, and body parameter readability in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T022 [US2] Add public endpoint and secret non-disclosure assertions to `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
 
 **Checkpoint**: Public and protected invocations now use the same audit format with complete secret redaction.
 
@@ -86,14 +86,14 @@
 
 ### Tests for User Story 3
 
-- [ ] T023 [P] [US3] Add unit coverage for original exceptions, elapsed durations, serialization failures, and non-serializable arguments in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
-- [ ] T024 [P] [US3] Add MockMvc coverage for endpoint exceptions and unchanged error status/body in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
-- [ ] T025 [P] [US3] Add controlled appender and inaccessible-file resilience coverage to `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
+- [X] T023 [P] [US3] Add unit coverage for original exceptions, elapsed durations, serialization failures, and non-serializable arguments in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
+- [X] T024 [P] [US3] Add MockMvc coverage for endpoint exceptions and unchanged error status/body in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
+- [X] T025 [P] [US3] Add controlled appender and inaccessible-file resilience coverage to `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
 
 ### Implementation for User Story 3
 
-- [ ] T026 [US3] Use `finally` audit emission with original `ProceedingJoinPoint` result or exception rethrow in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T027 [US3] Catch serialization and logging failures, emit no original sensitive values, and preserve the endpoint result in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T026 [US3] Use `finally` audit emission with original `ProceedingJoinPoint` result or exception rethrow in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T027 [US3] Catch serialization and logging failures, emit no original sensitive values, and preserve the endpoint result in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
 
 **Checkpoint**: Successful and exceptional invocations are audited without changing the controller response or exception flow.
 
@@ -107,16 +107,16 @@
 
 ### Tests for User Story 4
 
-- [ ] T028 [P] [US4] Add unit or ArchUnit coverage for the single root-package `execution(public * com.dappunq.controller.*.*(..))` pointcut in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
-- [ ] T029 [P] [US4] Add MockMvc coverage proving a 401/403 rejection before controller invocation produces no audit entry in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
-- [ ] T030 [P] [US4] Add a temporary or test-only root-package REST controller and verify automatic coverage in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
-- [ ] T031 [P] [US4] Verify handlers and mappers in `com.dappunq.controller.handlers` and `com.dappunq.controller.mapper` remain outside the audit pointcut in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
-- [ ] T032 [US4] Extend `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` with centralized-AOP package and naming constraints when required by the implementation.
+- [X] T028 [P] [US4] Add unit or ArchUnit coverage for the single root-package `execution(public * com.dappunq.controller.*.*(..))` pointcut in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
+- [X] T029 [P] [US4] Add MockMvc coverage proving a 401/403 rejection before controller invocation produces no audit entry in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
+- [X] T030 [P] [US4] Add a temporary or test-only root-package REST controller and verify automatic coverage in `backend/app/src/test/java/com/dappunq/e2e/EndpointAuditE2ETest.java`.
+- [X] T031 [P] [US4] Verify handlers and mappers in `com.dappunq.controller.handlers` and `com.dappunq.controller.mapper` remain outside the audit pointcut in `backend/app/src/test/java/com/dappunq/aspect/EndpointAuditAspectTest.java`.
+- [X] T032 [US4] Extend `backend/app/src/test/java/com/dappunq/architecture/ArchitectureRulesTest.java` with centralized-AOP package and naming constraints when required by the implementation.
 
 ### Implementation for User Story 4
 
-- [ ] T033 [US4] Finalize the single global pointcut and exclude subpackage helpers and non-controller invocations in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
-- [ ] T034 [US4] Confirm the advice does not alter `backend/app/src/main/java/com/dappunq/security/SecurityConfig.java`, JWT filters, or API-key filters.
+- [X] T033 [US4] Finalize the single global pointcut and exclude subpackage helpers and non-controller invocations in `backend/app/src/main/java/com/dappunq/aspect/EndpointAuditAspect.java`.
+- [X] T034 [US4] Confirm the advice does not alter `backend/app/src/main/java/com/dappunq/security/SecurityConfig.java`, JWT filters, or API-key filters.
 
 **Checkpoint**: All current and future root-package REST endpoints are covered by one centralized rule without security or helper-package interference.
 
@@ -126,11 +126,11 @@
 
 **Purpose**: Validate the complete feature and repository quality gates.
 
-- [ ] T035 [P] Add dedicated aspect validation tasks to `backend/specs/020-web-services/quickstart.md` only if manual output differs from the approved scenario.
-- [ ] T036 [P] Run the focused aspect and E2E tests with `backend/gradlew.bat :app:test --tests com.dappunq.aspect.EndpointAuditAspectTest --tests com.dappunq.e2e.EndpointAuditE2ETest`.
-- [ ] T037 Run the architecture suite with `backend/gradlew.bat :app:test --tests com.dappunq.architecture.ArchitectureRulesTest`.
-- [ ] T038 Run the complete backend test suite with `backend/gradlew.bat :app:test` and verify compilation and startup prerequisites.
-- [ ] T039 Verify `LOG_FILE` override and physical-file creation in `backend/app/src/main/resources/application.properties` and `backend/app/src/main/resources/logback-spring.xml`, including console visibility, daily/size rolling, and unchanged public/protected security behavior.
+- [X] T035 [P] Add dedicated aspect validation tasks to `backend/specs/020-web-services/quickstart.md` only if manual output differs from the approved scenario.
+- [X] T036 [P] Run the focused aspect and E2E tests with `backend/gradlew.bat :app:test --tests com.dappunq.aspect.EndpointAuditAspectTest --tests com.dappunq.e2e.EndpointAuditE2ETest`.
+- [X] T037 Run the architecture suite with `backend/gradlew.bat :app:test --tests com.dappunq.architecture.ArchitectureRulesTest`.
+- [X] T038 Run the complete backend test suite with `backend/gradlew.bat :app:test` and verify compilation and startup prerequisites.
+- [X] T039 Verify `LOG_FILE` override and physical-file creation in `backend/app/src/main/resources/application.properties` and `backend/app/src/main/resources/logback-spring.xml`, including console visibility, daily/size rolling, and unchanged public/protected security behavior.
 
 ---
 

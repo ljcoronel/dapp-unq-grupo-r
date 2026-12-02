@@ -105,6 +105,14 @@ public class ArchitectureRulesTest {
                     )
                     .because("La metrica debe aislarse en configuracion y no introducir Micrometer en el dominio");
 
+    @ArchTest
+    static final ArchRule auditAspectIsCentralized =
+            classes()
+                    .that().haveSimpleName("EndpointAuditAspect")
+                    .should().resideInAPackage("com.dappunq.aspect")
+                    .andShould().beAnnotatedWith(org.aspectj.lang.annotation.Aspect.class)
+                    .because("El aspecto de auditoria REST debe permanecer centralizado en com.dappunq.aspect");
+
     private static com.tngtech.archunit.base.DescribedPredicate<? super JavaClass> repositoryInterface() {
         return new com.tngtech.archunit.base.DescribedPredicate<>("una interfaz de repositorio de com.dappunq") {
             @Override
