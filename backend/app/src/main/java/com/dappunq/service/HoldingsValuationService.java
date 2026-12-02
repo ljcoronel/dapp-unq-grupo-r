@@ -7,7 +7,6 @@ import com.dappunq.persistence.MetricNormalizationEntity;
 import com.dappunq.persistence.NormalizationRangeRepository;
 import com.dappunq.persistence.PlayerRepository;
 import com.dappunq.persistence.StrategyConfigEntity;
-import com.dappunq.persistence.StrategyConfigRepository;
 import com.dappunq.persistence.ValuationEntity;
 import com.dappunq.persistence.ValuationRepository;
 import com.dappunq.persistence.ValuationPersistenceMapper;
@@ -17,7 +16,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.EnumMap;
 import java.util.List;
 
@@ -29,7 +27,6 @@ public class HoldingsValuationService {
     private final HoldingRepository holdings;
     private final ValuationRepository valuationRepository;
     private final PlayerRepository players;
-    private final StrategyConfigRepository configs;
     private final ValuationPersistenceMapper mapper;
     private final NormalizationRangeRepository normalizationRangeRepository;
     private final PlayerValuationCalculator calculator = new PlayerValuationCalculator();
@@ -37,13 +34,11 @@ public class HoldingsValuationService {
     public HoldingsValuationService(HoldingRepository holdings,
                                     ValuationRepository valuationRepository,
                                     PlayerRepository players,
-                                    StrategyConfigRepository configs,
                                     ValuationPersistenceMapper mapper,
                                     NormalizationRangeRepository normalizationRangeRepository) {
         this.holdings = holdings;
         this.valuationRepository = valuationRepository;
         this.players = players;
-        this.configs = configs;
         this.mapper = mapper;
         this.normalizationRangeRepository = normalizationRangeRepository;
     }

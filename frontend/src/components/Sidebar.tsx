@@ -6,6 +6,7 @@ const links = [
   { to: '/app/comerciar', label: 'Comerciar', icon: '↔' },
   { to: '/app/portfolio', label: 'Portfolio', icon: '▤' },
   { to: '/app/estrategia', label: 'Estrategia', icon: '◈' },
+  { to: '/app/cotizaciones', label: 'Cotizaciones', icon: '$' },
 ]
 
 const Sidebar = () => {

@@ -159,4 +159,16 @@ class UserRepositoryIntegrationTest {
         assertThatThrownBy(() -> userRepository.save(null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    @DisplayName("Debe contar cero filas y reflejar altas persistidas")
+    void shouldCountPersistedRegisteredUsers() {
+        assertThat(userRepository.countRegisteredUsers()).isZero();
+
+        userRepository.save(new User("primerUsuario", "hash1"));
+        userRepository.save(new User("segundoUsuario", "hash2"));
+        entityManager.flush();
+
+        assertThat(userRepository.countRegisteredUsers()).isEqualTo(2);
+    }
 }

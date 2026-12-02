@@ -19,7 +19,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.PostgreSQLContainer;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -61,7 +61,7 @@ class PendingStrategyIntegrationTest {
 
     @Test
     void unicidadDePendienteYFechasDeVigencia() {
-        Map<Metric, BigDecimal> weightsA = new HashMap<>();
+        Map<Metric, BigDecimal> weightsA = new EnumMap<>(Metric.class);
         weightsA.put(Metric.goals, BigDecimal.valueOf(30));
         weightsA.put(Metric.assists, BigDecimal.valueOf(25));
         weightsA.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
@@ -73,7 +73,7 @@ class PendingStrategyIntegrationTest {
         assertEquals(StrategyStatus.ACTUAL, first.getEstadoActual());
         assertNotNull(first.getVigenteDesdeActual());
 
-        Map<Metric, BigDecimal> weightsB = new HashMap<>();
+        Map<Metric, BigDecimal> weightsB = new EnumMap<>(Metric.class);
         weightsB.put(Metric.passSuccessPercentage, BigDecimal.valueOf(35));
         weightsB.put(Metric.aerialsWon, BigDecimal.valueOf(20));
         weightsB.put(Metric.minutesPlayed, BigDecimal.valueOf(20));

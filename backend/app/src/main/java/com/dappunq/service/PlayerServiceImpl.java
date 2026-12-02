@@ -16,12 +16,9 @@ import java.util.List;
 public class PlayerServiceImpl implements PlayerService {
 
     private final PlayerRepository playerRepository;
-    private final InitialHoldingsService initialHoldingsService;
 
-    public PlayerServiceImpl(PlayerRepository playerRepository,
-                             InitialHoldingsService initialHoldingsService) {
+    public PlayerServiceImpl(PlayerRepository playerRepository) {
         this.playerRepository = playerRepository;
-        this.initialHoldingsService = initialHoldingsService;
     }
 
     @Transactional
@@ -36,7 +33,7 @@ public class PlayerServiceImpl implements PlayerService {
         if (id == null || id <= 0) {
             throw new InvalidPlayerIdException("El identificador del jugador debe ser positivo");
         }
-        PlayerEntity entity = playerRepository.findByExternalId(Long.valueOf(id))
+        PlayerEntity entity = playerRepository.findByExternalId(id)
                 .orElseThrow(() -> new PlayerNotFoundException(id));
         return toResponse(entity);
     }

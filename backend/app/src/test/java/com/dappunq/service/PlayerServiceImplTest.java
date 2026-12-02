@@ -23,7 +23,7 @@ class PlayerServiceImplTest {
     @Test
     void findCatalogMapsEveryEntityToFlatPlayerResponse() {
         var repository = mock(PlayerRepository.class);
-        var service = new PlayerServiceImpl(repository, null);
+        var service = new PlayerServiceImpl(repository);
         var team = new TeamEntity(11L, "Equipo");
         var league = new LeagueEntity(22L, "Premier League", "Inglaterra");
         var entity = new PlayerEntity(
@@ -51,19 +51,19 @@ class PlayerServiceImplTest {
         List<PlayerResponse> result = service.getAll();
 
         assertEquals(1, result.size());
-        assertEquals(7L, result.get(0).externalId());
-        assertEquals("Jugador", result.get(0).name());
-        assertNotNull(result.get(0).team());
-        assertEquals("Equipo", result.get(0).team().name());
-        assertEquals("22", result.get(0).league().codigo());
-        assertEquals(3, result.get(0).goals());
+        assertEquals(7L, result.getFirst().externalId());
+        assertEquals("Jugador", result.getFirst().name());
+        assertNotNull(result.getFirst().team());
+        assertEquals("Equipo", result.getFirst().team().name());
+        assertEquals("22", result.getFirst().league().codigo());
+        assertEquals(3, result.getFirst().goals());
         verify(repository).findAll();
     }
 
     @Test
     void findCatalogReturnsEmptyListWhenRepositoryIsEmpty() {
         var repository = mock(PlayerRepository.class);
-        var service = new PlayerServiceImpl(repository, null);
+        var service = new PlayerServiceImpl(repository);
         when(repository.findAll()).thenReturn(List.of());
 
         var result = service.getAll();
@@ -75,7 +75,7 @@ class PlayerServiceImplTest {
     @Test
     void findCatalogPreservesNullsAndZeros() {
         var repository = mock(PlayerRepository.class);
-        var service = new PlayerServiceImpl(repository, null);
+        var service = new PlayerServiceImpl(repository);
         var team = new TeamEntity(13L, "Equipo Nulls");
         var league = new LeagueEntity(7L, "LaLiga", "España");
         var entity = new PlayerEntity(
@@ -100,7 +100,7 @@ class PlayerServiceImplTest {
         );
         when(repository.findAll()).thenReturn(List.of(entity));
 
-        PlayerResponse response = service.getAll().get(0);
+        PlayerResponse response = service.getAll().getFirst();
 
         assertNull(response.age());
         assertNull(response.assists());
@@ -111,7 +111,7 @@ class PlayerServiceImplTest {
     @Test
     void findPlayerUsesExternalIdAndRejectsInvalidIds() {
         var repository = mock(PlayerRepository.class);
-        var service = new PlayerServiceImpl(repository, null);
+        var service = new PlayerServiceImpl(repository);
         var team = new TeamEntity(33L, "Equipo");
         var league = new LeagueEntity(21L, "Bundesliga", "Alemania");
         var entity = new PlayerEntity(

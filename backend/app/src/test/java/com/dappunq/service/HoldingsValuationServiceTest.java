@@ -32,9 +32,6 @@ class HoldingsValuationServiceTest {
     PlayerRepository players;
 
     @Mock
-    StrategyConfigRepository configs;
-
-    @Mock
     NormalizationRangeRepository normalizationRangeRepository;
 
     private final ValuationPersistenceMapper mapper = new ValuationPersistenceMapper();
@@ -63,7 +60,7 @@ class HoldingsValuationServiceTest {
                 new MetricNormalizationEntity(Metric.timesManOfTheMatch, BigDecimal.ZERO, BigDecimal.ZERO, Instant.now())
         ));
 
-        int count = new HoldingsValuationService(holdings, history, players, configs, mapper,
+        int count = new HoldingsValuationService(holdings, history, players, mapper,
                         normalizationRangeRepository)
                 .revalue(1L, config, ExecutionType.MANUAL);
 

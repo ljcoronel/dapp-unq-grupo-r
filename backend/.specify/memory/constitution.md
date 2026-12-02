@@ -1,8 +1,13 @@
 <!--
 Sync Impact Report
-Version change: 1.1.0 -> 1.1.1
+Version change: 1.2.0 -> 1.3.0
 Modified principles:
-- II. Layered Architecture (clarified that Repository implementations map Model objects to persistence entities; the Service MUST NOT perform this mapping)
+- None
+Added principles:
+- VI. Centralized AOP Auditing and Operational Safeguards
+Modified sections:
+- Workflow and Quality (added AOP audit compliance gate)
+- Governance (added review obligation for centralized AOP auditing)
 Added sections: None
 Removed sections: None
 Follow-up TODOs: None
@@ -32,6 +37,23 @@ business rules and MUST NOT know about other layers. Persistence may access the 
 but MUST NOT invoke its business logic. Layer boundaries are mandatory;
 responsibilities MUST NOT be mixed between the Service and Controller.
 
+The package `com.dappunq.model` and all of its subpackages MUST remain pure Java domain
+code. Every class, interface, and enumeration in this domain package MUST NOT depend on
+`..controller..`, `..dto..`, `..service..`, `..persistence..`, `..adapter..`,
+`..security..`, or `..config..`. Domain types MUST NOT use persistence or dependency
+injection frameworks, including annotations and APIs from `jakarta.persistence..` or
+`org.springframework..`.
+
+Every class or interface in `com.dappunq.service` or its subpackages MUST have a simple
+name ending in `Service` or `ServiceImpl`. Every class annotated with
+`jakarta.persistence.Entity` MUST reside in `com.dappunq.persistence` or a subpackage
+and MUST have a simple name ending in `Entity`. Every class located directly in
+`com.dappunq.controller`, excluding subpackages such as `handlers` and `mapper`, MUST
+have a simple name ending in `ControllerRest`. Every repository interface in
+`com.dappunq.repository` or `com.dappunq.persistence` and their subpackages MUST end
+in `Repository`; concrete repository implementations inside `..persistence..` MUST end
+in `RepositoryImpl`.
+
 ### III. Rich Model
 Business logic MUST reside in Model objects, and each method MUST have a single
 responsibility. Domain objects MUST validate their own invariants and throw
@@ -57,6 +79,29 @@ package. Existing tests MUST NOT be modified or removed without prior explicit
 permission. Test coverage MUST verify expected behavior and robustness against invalid
 inputs, boundary conditions, and business errors.
 
+Automated architecture tests MUST verify both strict domain isolation and the mandatory
+package and suffix conventions declared in Principle II. These tests MUST execute
+exclusively against production code under `src/main/java`; test sources MUST NOT be
+included in architecture analysis. Architecture verification MUST be part of the local
+test suite and the Continuous Integration pipeline, and any violating integration MUST
+be blocked.
+
+### VI. Centralized AOP Auditing and Operational Safeguards
+All cross-cutting logic for auditing, operational safeguards, and recording REST
+endpoint invocations MUST be implemented explicitly through a centralized aspect using
+Spring AOP or AspectJ. The aspect MUST define the capture and persistence logic once
+and MUST use one pointcut expression that matches every endpoint exposed in
+`com.dappunq.controller`, including endpoints added in the future. For every intercepted
+invocation, whether successful or failed, the aspect MUST write one entry to the
+application's physical log file in the format
+`<timestamp, user, operación/metodo, parámetros, tiempoDeEjecucion>`. The entry MUST
+mask sensitive values, including passwords, tokens, and API keys. The aspect MUST NOT
+alter HTTP responses or existing JWT and API Key authentication and authorization
+rules. Audit logging MUST NOT be duplicated in controller methods or implemented
+through individual controller audit annotations. The aspect MUST reside in a dedicated
+package, such as `com.dappunq.aspect` or `com.dappunq.config`, and MUST comply with
+the package isolation and dependency rules enforced by `ArchitectureRulesTest`.
+
 ## Technology Stack and Deliverables
 
 - Backend: Java 25 and Spring Boot 4.
@@ -80,6 +125,16 @@ inputs, boundary conditions, and business errors.
   single-responsibility rule for each module.
 - Implementation decisions MUST prioritize clarity, isolation, and traceability of
   business behavior over ad hoc solutions.
+- Architecture tests are a mandatory quality gate. The local test suite and CI MUST
+  fail on domain-layer dependencies, framework coupling in the domain, misplaced
+  persistence entities, or violations of the required service, controller, repository,
+  and implementation naming conventions.
+- CI MUST analyze only production code under `src/main/java` for architecture
+  compliance; findings in test code MUST NOT replace or relax production-code checks.
+- Architecture and code reviews MUST verify that REST auditing and operational
+  safeguards are implemented only by the centralized AOP aspect, with the required
+  pointcut, physical log entries, sensitive-value masking, and compatibility with
+  existing HTTP and security behavior.
 
 ## Governance
 
@@ -96,8 +151,12 @@ minor increment; corrections, clarifications, and non-semantic refinements requi
 patch increment.
 
 Compliance MUST be reviewed before every merge or delivery. Reviewers MUST verify that
-the code follows the layered architecture, rich-model, layered-validation, and testing
-requirements in this constitution. Deviations MUST be addressed before the change is
-approved for delivery.
+the code follows the layered architecture, strict domain isolation, package and naming
+conventions, rich-model, layered-validation, and testing requirements in this
+constitution. Reviewers MUST confirm that REST invocation auditing uses the centralized
+AOP aspect and meets the logging, masking, and non-interference requirements in
+Principle VI. Reviewers MUST confirm that automated architecture tests cover the
+production code and pass in both the local suite and CI. Deviations MUST be addressed
+before the change is approved for delivery.
 
-**Version**: 1.1.1 | **Ratified**: 2026-09-05 | **Last Amended**: 2026-10-01
+**Version**: 1.3.0 | **Ratified**: 2026-09-05 | **Last Amended**: 2026-12-02

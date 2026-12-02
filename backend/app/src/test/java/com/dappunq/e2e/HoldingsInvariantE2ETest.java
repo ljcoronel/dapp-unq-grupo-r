@@ -26,7 +26,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 import static org.hamcrest.Matchers.hasSize;
@@ -118,7 +118,7 @@ class HoldingsInvariantE2ETest {
         LeagueEntity league = leagueRepository.save(new LeagueEntity(1L, "League Test", "Region Test"));
         PlayerEntity player = playerRepository.save(new PlayerEntity(1L, "Player Test", team, league, 24, 180, 75, "Defender", 10, 900, 2, 1, 0, 0, 1.5f, 85f, 3f, 1));
 
-        Map<Metric, BigDecimal> weightsA = new HashMap<>();
+        Map<Metric, BigDecimal> weightsA = new EnumMap<>(Metric.class);
         weightsA.put(Metric.goals, BigDecimal.valueOf(30));
         weightsA.put(Metric.assists, BigDecimal.valueOf(25));
         weightsA.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));

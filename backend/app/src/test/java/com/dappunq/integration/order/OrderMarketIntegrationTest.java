@@ -41,7 +41,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
@@ -261,7 +261,7 @@ class OrderMarketIntegrationTest {
 
     private UserEntity userWithStrategy(String name) {
         UserEntity user = users.save(new UserEntity(name, "password"));
-        Map<Metric, BigDecimal> weights = new HashMap<>();
+        Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.goals, BigDecimal.valueOf(30));
         weights.put(Metric.assists, BigDecimal.valueOf(25));
         weights.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));

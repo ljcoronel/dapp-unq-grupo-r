@@ -21,7 +21,6 @@ import com.dappunq.persistence.ValuationRepository;
 import com.dappunq.persistence.ValuationPersistenceMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,7 +35,7 @@ public class WeeklyValuationService {
 
     private static final Logger log = LoggerFactory.getLogger(WeeklyValuationService.class);
 
-    private final WhoScoredScrapingService scrapingService;
+    private final ScrapingService scrapingService;
     private final PlayerRepository playerRepository;
     private final StrategyConfigRepository strategyConfigRepository;
     private final HoldingRepository holdingRepository;
@@ -45,12 +44,9 @@ public class WeeklyValuationService {
     private final NormalizationRangeRepository normalizationRangeRepository;
     private final PlayerValuationCalculator calculator = new PlayerValuationCalculator();
 
-    private Clock clock = Clock.system(ZoneId.of("America/Argentina/Buenos_Aires"));
+    private final Clock clock = Clock.system(ZoneId.of("America/Argentina/Buenos_Aires"));
 
-    @Value("${valuation.players-limit:50}")
-    private String playersLimit = "50";
-
-    public WeeklyValuationService(WhoScoredScrapingService scrapingService,
+    public WeeklyValuationService(ScrapingService scrapingService,
                                   PlayerRepository playerRepository,
                                   StrategyConfigRepository strategyConfigRepository,
                                   HoldingRepository holdingRepository,
@@ -68,8 +64,9 @@ public class WeeklyValuationService {
 
     @Transactional
     public RecalculationSummary execute(ExecutionType executionType) {
+        String playersLimit = "50";
         log.info("Iniciando ejecucion de valuacion tipo {} con limite de {} jugadores", executionType, playersLimit);
-        scrapingService.scrape(playersLimit != null ? playersLimit : "50");
+        scrapingService.scrape(playersLimit);
 
         List<PlayerEntity> snapshot = playerRepository.findAll();
         if (snapshot.isEmpty()) {

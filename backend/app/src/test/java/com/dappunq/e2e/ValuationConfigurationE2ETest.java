@@ -8,7 +8,6 @@ import com.dappunq.model.valuation.RecalculationSummary;
 import com.dappunq.model.valuation.ExecutionType;
 import com.dappunq.service.HoldingsValuationService;
 import com.dappunq.service.ScrapingService;
-import com.dappunq.service.StrategyConfigurationServiceImpl;
 import com.dappunq.service.WeeklyValuationService;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
@@ -29,7 +28,6 @@ class ValuationConfigurationE2ETest {
     @Test
     void holdingsEndpointExponeElValorUnitarioAcumulado() throws Exception {
         HoldingsValuationService holdings = mock(HoldingsValuationService.class);
-        StrategyConfigurationServiceImpl strategies = mock(StrategyConfigurationServiceImpl.class);
         when(holdings.list(7L)).thenReturn(List.of(
                 new Holding(7L, 3L, 100, BigDecimal.valueOf(4))));
 
@@ -47,7 +45,6 @@ class ValuationConfigurationE2ETest {
     void recalculoManualYConsultaDeHoldingsReflejanValorAcumulado() throws Exception {
         HoldingsValuationService holdings = mock(HoldingsValuationService.class);
         ScrapingService scraping = mock(ScrapingService.class);
-        StrategyConfigurationServiceImpl strategies = mock(StrategyConfigurationServiceImpl.class);
         WeeklyValuationService weekly = mock(WeeklyValuationService.class);
         when(weekly.execute(ExecutionType.MANUAL))
                 .thenReturn(new RecalculationSummary("OK", 1, 1, Instant.parse("2026-01-01T00:00:00Z")));

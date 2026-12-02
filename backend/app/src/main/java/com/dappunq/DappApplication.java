@@ -8,7 +8,7 @@ import java.util.Arrays;
 
 @SpringBootApplication
 public class DappApplication {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         boolean rotateCommand = Arrays.stream(args)
                 .anyMatch(arg -> arg.startsWith("--app.command=rotate-scraping-api-key"));
 
