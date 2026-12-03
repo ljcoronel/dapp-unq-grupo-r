@@ -66,6 +66,7 @@ class StrategyControllerE2ETest {
         userRepository.deleteAll();
 
         user = userRepository.save(new UserEntity("e2e_user", passwordEncoder.encode("secret")));
+        // TODO: no hace falta token
         token = "Bearer " + jwtService.generateToken(new UserPrincipal(new User(user.getId(), user.getNombre(), user.getPasswordHash())));
     }
 
@@ -75,9 +76,9 @@ class StrategyControllerE2ETest {
                 {
                   "tipo": "ESTRATEGIA_A",
                   "pesos": {
-                    "goals": 50,
-                    "assists": 50,
-                    "passSuccessPercentage": 10
+                    "GOALS": 50,
+                    "ASSISTS": 50,
+                    "PASS_SUCCESS_PERCENTAGE": 10
                   }
                 }
                 """;
@@ -87,6 +88,137 @@ class StrategyControllerE2ETest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(invalidJson))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void rechazoPorMetricasMalEscritasDevuelve400() throws Exception {
+        String invalidJson = """
+                {
+                  "tipo": "ESTRATEGIA_A",
+                  "pesos": {
+                    "GOALZ": 30,
+                    "ASSISTS": 25,
+                    "PASS_SUCCESS_PERCENTAGE": 15,
+                    "AERIALS_WON": 15,
+                    "TIMES_MAN_OF_THE_MATCH": 15
+                  }
+                }
+                """;
+
+        mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
+                        .header(HttpHeaders.AUTHORIZATION, token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(invalidJson))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void rechazoPorMetricasFueraDeScreamingSnakeCaseDevuelve400() throws Exception {
+        String invalidJson = """
+                {
+                  "tipo": "ESTRATEGIA_A",
+                  "pesos": {
+                    "goals": 30,
+                    "assists": 25,
+                    "passSuccessPercentage": 15,
+                    "aerialsWon": 15,
+                    "timesManOfTheMatch": 15
+                  }
+                }
+                """;
+
+        mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
+                        .header(HttpHeaders.AUTHORIZATION, token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(invalidJson))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void getSinEstrategiaDevuelveEstadoSinEstrategia() throws Exception {
+        mockMvc.perform(get("/strategy/" + user.getId())
+                        .header(HttpHeaders.AUTHORIZATION, token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estado").value("SIN_ESTRATEGIA"))
+                .andExpect(jsonPath("$.actual.estrategia").doesNotExist())
+                .andExpect(jsonPath("$.pendiente").doesNotExist());
+    }
+
+    @Test
+    void getConEstrategiaDevuelveConfiguracionActual() throws Exception {
+        String strategyJson = """
+                {
+                  "tipo": "ESTRATEGIA_A",
+                  "pesos": {
+                    "GOALS": 30,
+                    "ASSISTS": 25,
+                    "PASS_SUCCESS_PERCENTAGE": 15,
+                    "AERIALS_WON": 15,
+                    "TIMES_MAN_OF_THE_MATCH": 15
+                  }
+                }
+                """;
+
+        mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
+                        .header(HttpHeaders.AUTHORIZATION, token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(strategyJson))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/strategy/" + user.getId())
+                        .header(HttpHeaders.AUTHORIZATION, token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.actual.estrategia").value("ESTRATEGIA_A"))
+                .andExpect(jsonPath("$.estado").value("ACTUAL"))
+                .andExpect(jsonPath("$.actual.pesos.GOALS").value(30))
+                .andExpect(jsonPath("$.pendiente").doesNotExist());
+    }
+
+    @Test
+    void getConEstrategiaActualYPendienteDevuelveAmbas() throws Exception {
+        String actualStrategyJson = """
+                {
+                  "tipo": "ESTRATEGIA_A",
+                  "pesos": {
+                    "GOALS": 30,
+                    "ASSISTS": 25,
+                    "PASS_SUCCESS_PERCENTAGE": 15,
+                    "AERIALS_WON": 15,
+                    "TIMES_MAN_OF_THE_MATCH": 15
+                  }
+                }
+                """;
+        String pendingStrategyJson = """
+                {
+                  "tipo": "ESTRATEGIA_B",
+                  "pesos": {
+                    "PASS_SUCCESS_PERCENTAGE": 35,
+                    "AERIALS_WON": 20,
+                    "MINUTES_PLAYED": 20,
+                    "APPEARANCES": 20
+                  }
+                }
+                """;
+
+        mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
+                        .header(HttpHeaders.AUTHORIZATION, token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(actualStrategyJson))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
+                        .header(HttpHeaders.AUTHORIZATION, token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(pendingStrategyJson))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/strategy/" + user.getId())
+                        .header(HttpHeaders.AUTHORIZATION, token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.actual.estrategia").value("ESTRATEGIA_A"))
+                .andExpect(jsonPath("$.actual.pesos.GOALS").value(30))
+                .andExpect(jsonPath("$.pendiente.estrategia").value("ESTRATEGIA_B"))
+                .andExpect(jsonPath("$.pendiente.pesos.PASS_SUCCESS_PERCENTAGE").value(35));
     }
 
     @Test
