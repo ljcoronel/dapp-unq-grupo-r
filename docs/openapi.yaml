@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.2
 info:
   title: SDD Project API
   version: 1.0.0
@@ -101,7 +101,6 @@ paths:
     get:
       tags: [Ranking]
       summary: Obtener ranking global paginado de jugadores
-      description: Consulta unicamente jugadores persistidos por el catalogo existente. No crea ni da de alta jugadores.
       operationId: getPlayerRanking
       security: []
       parameters:
@@ -592,16 +591,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/RankingPlayer'
-        total:
-          type: integer
-          minimum: 0
-        page:
-          type: integer
-          minimum: 1
-        limit:
-          type: integer
-          minimum: 1
-          maximum: 100
+        total: {type: integer, minimum: 0}
+        page: {type: integer, minimum: 1}
+        limit: {type: integer, minimum: 1, maximum: 100}
     RankingPlayer:
       type: object
       required: [position, playerId, name, team, league, positionInField, representativeValue, origin]
@@ -646,11 +638,11 @@ components:
         tolerance: {type: number, format: double}
         status: {type: string}
         issuedAt: {type: string, format: date-time}
-        executedAt: {type: string, format: date-time, nullable: true}
-        cancelledAt: {type: string, format: date-time, nullable: true}
-        settledPrice: {type: number, format: double, nullable: true}
-        buyerId: {type: integer, format: int64, nullable: true}
-        sellerId: {type: integer, format: int64, nullable: true}
+        executedAt: {type: [string, "null"], format: date-time}
+        cancelledAt: {type: [string, "null"], format: date-time}
+        settledPrice: {type: [number, "null"], format: double}
+        buyerId: {type: [integer, "null"], format: int64}
+        sellerId: {type: [integer, "null"], format: int64}
     OrdenPendienteResponse:
       type: object
       properties:
@@ -669,11 +661,11 @@ components:
         operation: {type: string}
         playerId: {type: integer, format: int64}
         quantity: {type: integer}
-        settledPrice: {type: number, format: double, nullable: true}
-        buyerId: {type: integer, format: int64, nullable: true}
-        sellerId: {type: integer, format: int64, nullable: true}
+        settledPrice: {type: [number, "null"], format: double}
+        buyerId: {type: [integer, "null"], format: int64}
+        sellerId: {type: [integer, "null"], format: int64}
         issuedAt: {type: string, format: date-time}
-        executedAt: {type: string, format: date-time, nullable: true}
+        executedAt: {type: [string, "null"], format: date-time}
     StrategyRequest:
       type: object
       required: [tipo, pesos]
@@ -681,29 +673,42 @@ components:
         tipo:
           type: string
           enum: [ESTRATEGIA_A, ESTRATEGIA_B]
-        pesos:
-          type: object
-          additionalProperties:
-            type: number
-            format: double
-            minimum: 0
+        pesos: {$ref: '#/components/schemas/MetricWeights'}
+    MetricWeights:
+      type: object
+      propertyNames:
+        enum:
+          - GOALS
+          - ASSISTS
+          - PASS_SUCCESS_PERCENTAGE
+          - AERIALS_WON
+          - TIMES_MAN_OF_THE_MATCH
+          - MINUTES_PLAYED
+          - APPEARANCES
+          - POSITION
+      properties:
+        GOALS: {type: number, format: double, minimum: 0}
+        ASSISTS: {type: number, format: double, minimum: 0}
+        PASS_SUCCESS_PERCENTAGE: {type: number, format: double, minimum: 0}
+        AERIALS_WON: {type: number, format: double, minimum: 0}
+        TIMES_MAN_OF_THE_MATCH: {type: number, format: double, minimum: 0}
+        MINUTES_PLAYED: {type: number, format: double, minimum: 0}
+        APPEARANCES: {type: number, format: double, minimum: 0}
+        POSITION: {type: number, format: double, minimum: 0}
+      additionalProperties: false
     StrategyConfig:
       type: object
       properties:
         estrategia: {type: string, enum: [ESTRATEGIA_A, ESTRATEGIA_B]}
-        pesos:
-          type: object
-          additionalProperties: {type: number, format: double}
+        pesos: {$ref: '#/components/schemas/MetricWeights'}
         vigenteDesde: {type: string, format: date-time}
     StrategyStateResponse:
       type: object
       properties:
-        estrategia: {type: string, enum: [ESTRATEGIA_A, ESTRATEGIA_B], nullable: true}
-        pesos:
-          type: object
-          additionalProperties: {type: number, format: double}
+        estrategia: {type: [string, "null"], enum: [ESTRATEGIA_A, ESTRATEGIA_B, null]}
+        pesos: {$ref: '#/components/schemas/MetricWeights'}
         estado: {type: string}
-        vigenteDesde: {type: string, format: date-time, nullable: true}
+        vigenteDesde: {type: [string, "null"], format: date-time}
         actual: {$ref: '#/components/schemas/StrategyConfig'}
         pendiente: {$ref: '#/components/schemas/StrategyConfig'}
     HoldingResponse:

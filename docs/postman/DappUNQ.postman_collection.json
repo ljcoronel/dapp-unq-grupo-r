@@ -213,7 +213,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\"tipo\":\"ESTRATEGIA_A\",\"pesos\":{\"goals\":0.4,\"assists\":0.3,\"passSuccessPercentage\":0.3}}"
+              "raw": "{\"tipo\":\"ESTRATEGIA_A\",\"pesos\":{\"GOALS\":0.4,\"ASSISTS\":0.3,\"PASS_SUCCESS_PERCENTAGE\":0.3}}"
             },
             "url": "{{baseUrl}}/strategy/{{userId}}/configure"
           }
