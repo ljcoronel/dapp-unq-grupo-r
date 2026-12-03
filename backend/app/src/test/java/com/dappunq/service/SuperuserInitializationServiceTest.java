@@ -68,11 +68,11 @@ class SuperuserInitializationServiceTest {
         assertEquals(StrategyStatus.ACTUAL, config.getEstado());
 
         Map<Metric, BigDecimal> weights = mapper.read(config.getPesos());
-        assertEquals(BigDecimal.valueOf(30), weights.get(Metric.goals));
-        assertEquals(BigDecimal.valueOf(25), weights.get(Metric.assists));
-        assertEquals(BigDecimal.valueOf(15), weights.get(Metric.passSuccessPercentage));
-        assertEquals(BigDecimal.valueOf(15), weights.get(Metric.aerialsWon));
-        assertEquals(BigDecimal.valueOf(15), weights.get(Metric.timesManOfTheMatch));
+        assertEquals(BigDecimal.valueOf(30), weights.get(Metric.GOALS));
+        assertEquals(BigDecimal.valueOf(25), weights.get(Metric.ASSISTS));
+        assertEquals(BigDecimal.valueOf(15), weights.get(Metric.PASS_SUCCESS_PERCENTAGE));
+        assertEquals(BigDecimal.valueOf(15), weights.get(Metric.AERIALS_WON));
+        assertEquals(BigDecimal.valueOf(15), weights.get(Metric.TIMES_MAN_OF_THE_MATCH));
     }
 
     @Test
@@ -98,7 +98,7 @@ class SuperuserInitializationServiceTest {
     @Test
     void initializeSuperuserEsIdempotenteCuandoYaExisteEstrategiaActual() {
         StrategyConfigEntity existing = new StrategyConfigEntity(superuser, StrategyType.ESTRATEGIA_A,
-                mapper.write(Map.of(Metric.goals, BigDecimal.valueOf(100))), StrategyStatus.ACTUAL, java.time.Instant.now());
+                mapper.write(Map.of(Metric.GOALS, BigDecimal.valueOf(100))), StrategyStatus.ACTUAL, java.time.Instant.now());
         when(userRepository.findByNombreIgnoreCase("superuser")).thenReturn(Optional.of(superuser));
         when(strategyConfigRepository.findFirstByUserIdAndEstado(999L, StrategyStatus.ACTUAL))
                 .thenReturn(Optional.of(existing));

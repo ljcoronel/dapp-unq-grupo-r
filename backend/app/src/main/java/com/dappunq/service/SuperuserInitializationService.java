@@ -62,11 +62,11 @@ public class SuperuserInitializationService {
         return strategyConfigRepository.findFirstByUserIdAndEstado(superuser.getId(), StrategyStatus.ACTUAL)
                 .orElseGet(() -> {
                     Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
-                    weights.put(Metric.goals, BigDecimal.valueOf(30));
-                    weights.put(Metric.assists, BigDecimal.valueOf(25));
-                    weights.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
-                    weights.put(Metric.aerialsWon, BigDecimal.valueOf(15));
-                    weights.put(Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+                    weights.put(Metric.GOALS, BigDecimal.valueOf(30));
+                    weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
+                    weights.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
+                    weights.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
+                    weights.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
 
                     StrategyConfigEntity config = new StrategyConfigEntity(
                             superuser,

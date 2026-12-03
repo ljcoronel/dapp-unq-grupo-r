@@ -32,11 +32,11 @@ class SuperuserStartupE2ETest {
         StrategyConfigurationServiceImpl strategies = mock(StrategyConfigurationServiceImpl.class);
         HoldingsValuationService holdings = mock(HoldingsValuationService.class);
         Map<Metric, BigDecimal> weights = Map.of(
-                Metric.goals, BigDecimal.valueOf(30),
-                Metric.assists, BigDecimal.valueOf(25),
-                Metric.passSuccessPercentage, BigDecimal.valueOf(15),
-                Metric.aerialsWon, BigDecimal.valueOf(15),
-                Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+                Metric.GOALS, BigDecimal.valueOf(30),
+                Metric.ASSISTS, BigDecimal.valueOf(25),
+                Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15),
+                Metric.AERIALS_WON, BigDecimal.valueOf(15),
+                Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
         when(strategies.get(1L)).thenReturn(new StrategyState(
                 StrategyStatus.ACTUAL,
                 StrategyType.ESTRATEGIA_A,

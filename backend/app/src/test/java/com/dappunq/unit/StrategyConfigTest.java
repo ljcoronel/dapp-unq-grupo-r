@@ -10,7 +10,7 @@ class StrategyConfigTest {
     @Test
     void validaEstrategias() {
         var m = new HashMap<Metric,BigDecimal>();
-        Map<Metric, BigDecimal> pesoInvalido = Map.of(Metric.goals, BigDecimal.ONE);
+        Map<Metric, BigDecimal> pesoInvalido = Map.of(Metric.GOALS, BigDecimal.ONE);
         for (Metric x : Metric.metricsForStrategyA())
             m.put(x, BigDecimal.valueOf(20));
         assertDoesNotThrow(() -> new StrategyConfig(StrategyType.ESTRATEGIA_A, m));

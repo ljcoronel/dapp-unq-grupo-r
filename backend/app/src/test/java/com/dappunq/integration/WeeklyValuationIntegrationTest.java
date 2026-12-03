@@ -113,17 +113,17 @@ class WeeklyValuationIntegrationTest {
         playerRepository.save(new PlayerEntity(11L, "Player 2", team, league, 0, 180, 75, "Forward", 0, 100, 0, 0, 0, 0, 0f, 50f, 1f, 0));
 
         Map<Metric, BigDecimal> weightsA = new EnumMap<>(Metric.class);
-        weightsA.put(Metric.goals, BigDecimal.valueOf(30));
-        weightsA.put(Metric.assists, BigDecimal.valueOf(25));
-        weightsA.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
-        weightsA.put(Metric.aerialsWon, BigDecimal.valueOf(15));
-        weightsA.put(Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+        weightsA.put(Metric.GOALS, BigDecimal.valueOf(30));
+        weightsA.put(Metric.ASSISTS, BigDecimal.valueOf(25));
+        weightsA.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
+        weightsA.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
+        weightsA.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
 
         Map<Metric, BigDecimal> weightsB = new EnumMap<>(Metric.class);
-        weightsB.put(Metric.passSuccessPercentage, BigDecimal.valueOf(35));
-        weightsB.put(Metric.aerialsWon, BigDecimal.valueOf(20));
-        weightsB.put(Metric.minutesPlayed, BigDecimal.valueOf(20));
-        weightsB.put(Metric.appearances, BigDecimal.valueOf(20));
+        weightsB.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(35));
+        weightsB.put(Metric.AERIALS_WON, BigDecimal.valueOf(20));
+        weightsB.put(Metric.MINUTES_PLAYED, BigDecimal.valueOf(20));
+        weightsB.put(Metric.APPEARANCES, BigDecimal.valueOf(20));
 
         // User 1 tiene Estrategia A ACTUAL
         strategyConfigRepository.save(new StrategyConfigEntity(user1, StrategyType.ESTRATEGIA_A, mapper.write(weightsA), StrategyStatus.ACTUAL, Instant.now()));

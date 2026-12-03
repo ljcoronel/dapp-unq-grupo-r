@@ -62,11 +62,11 @@ class PendingStrategyIntegrationTest {
     @Test
     void unicidadDePendienteYFechasDeVigencia() {
         Map<Metric, BigDecimal> weightsA = new EnumMap<>(Metric.class);
-        weightsA.put(Metric.goals, BigDecimal.valueOf(30));
-        weightsA.put(Metric.assists, BigDecimal.valueOf(25));
-        weightsA.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
-        weightsA.put(Metric.aerialsWon, BigDecimal.valueOf(15));
-        weightsA.put(Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+        weightsA.put(Metric.GOALS, BigDecimal.valueOf(30));
+        weightsA.put(Metric.ASSISTS, BigDecimal.valueOf(25));
+        weightsA.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
+        weightsA.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
+        weightsA.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
 
         // 1. Primera configuración -> ACTUAL
         StrategyState first = strategyService.configure(user.getId(), new StrategyConfig(StrategyType.ESTRATEGIA_A, weightsA));
@@ -74,10 +74,10 @@ class PendingStrategyIntegrationTest {
         assertNotNull(first.getVigenteDesdeActual());
 
         Map<Metric, BigDecimal> weightsB = new EnumMap<>(Metric.class);
-        weightsB.put(Metric.passSuccessPercentage, BigDecimal.valueOf(35));
-        weightsB.put(Metric.aerialsWon, BigDecimal.valueOf(20));
-        weightsB.put(Metric.minutesPlayed, BigDecimal.valueOf(20));
-        weightsB.put(Metric.appearances, BigDecimal.valueOf(20));
+        weightsB.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(35));
+        weightsB.put(Metric.AERIALS_WON, BigDecimal.valueOf(20));
+        weightsB.put(Metric.MINUTES_PLAYED, BigDecimal.valueOf(20));
+        weightsB.put(Metric.APPEARANCES, BigDecimal.valueOf(20));
 
         // 2. Segunda configuración -> PENDIENTE
         StrategyState second = strategyService.configure(user.getId(), new StrategyConfig(StrategyType.ESTRATEGIA_B, weightsB));
@@ -85,8 +85,8 @@ class PendingStrategyIntegrationTest {
         assertNotNull(second.getVigenteDesdePendiente());
 
         // 3. Tercera configuración -> Reemplaza PENDIENTE
-        weightsA.put(Metric.goals, BigDecimal.valueOf(40));
-        weightsA.put(Metric.assists, BigDecimal.valueOf(15));
+        weightsA.put(Metric.GOALS, BigDecimal.valueOf(40));
+        weightsA.put(Metric.ASSISTS, BigDecimal.valueOf(15));
         StrategyState third = strategyService.configure(user.getId(), new StrategyConfig(StrategyType.ESTRATEGIA_A, weightsA));
         assertEquals(StrategyStatus.PENDIENTE, third.getEstadoPendiente());
 

@@ -95,11 +95,11 @@ class StrategyControllerE2ETest {
                 {
                   "tipo": "ESTRATEGIA_A",
                   "pesos": {
-                    "goals": 30,
-                    "assists": 25,
-                    "passSuccessPercentage": 15,
-                    "aerialsWon": 15,
-                    "timesManOfTheMatch": 15
+                    "GOALS": 30,
+                    "ASSISTS": 25,
+                    "PASS_SUCCESS_PERCENTAGE": 15,
+                    "AERIALS_WON": 15,
+                    "TIMES_MAN_OF_THE_MATCH": 15
                   }
                 }
                 """;
@@ -116,10 +116,10 @@ class StrategyControllerE2ETest {
                 {
                   "tipo": "ESTRATEGIA_B",
                   "pesos": {
-                    "passSuccessPercentage": 35,
-                    "aerialsWon": 20,
-                    "minutesPlayed": 20,
-                    "appearances": 20
+                    "PASS_SUCCESS_PERCENTAGE": 35,
+                    "AERIALS_WON": 20,
+                    "MINUTES_PLAYED": 20,
+                    "APPEARANCES": 20
                   }
                 }
                 """;
