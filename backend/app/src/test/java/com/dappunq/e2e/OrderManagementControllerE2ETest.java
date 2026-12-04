@@ -98,11 +98,11 @@ class OrderManagementControllerE2ETest {
 
         user = users.save(new UserEntity("market_e2e", "password"));
         Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
-        weights.put(Metric.goals, BigDecimal.valueOf(30));
-        weights.put(Metric.assists, BigDecimal.valueOf(25));
-        weights.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
-        weights.put(Metric.aerialsWon, BigDecimal.valueOf(15));
-        weights.put(Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+        weights.put(Metric.GOALS, BigDecimal.valueOf(30));
+        weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
+        weights.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
+        weights.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
+        weights.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
         strategies.save(new StrategyConfigEntity(user, StrategyType.ESTRATEGIA_A,
                 mapper.write(weights), StrategyStatus.ACTUAL, Instant.now()));
         TeamEntity team = teams.save(new TeamEntity(1L, "Market Team"));
@@ -169,11 +169,11 @@ class OrderManagementControllerE2ETest {
     void endpointsDeVentaEHistorialSonPublicosYRechazanDatosInvalidos() throws Exception {
         UserEntity seller = users.save(new UserEntity("market_seller", "password"));
         Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
-        weights.put(Metric.goals, BigDecimal.valueOf(30));
-        weights.put(Metric.assists, BigDecimal.valueOf(25));
-        weights.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
-        weights.put(Metric.aerialsWon, BigDecimal.valueOf(15));
-        weights.put(Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+        weights.put(Metric.GOALS, BigDecimal.valueOf(30));
+        weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
+        weights.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
+        weights.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
+        weights.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
         strategies.save(new StrategyConfigEntity(seller, StrategyType.ESTRATEGIA_A,
                 mapper.write(weights), StrategyStatus.ACTUAL, Instant.now()));
         holdings.save(new com.dappunq.persistence.HoldingEntity(seller, player, 5));
@@ -222,11 +222,11 @@ class OrderManagementControllerE2ETest {
     void compraE2EConsumeLiquidezPrioritariaYQuedaPendienteAlAgotarse() throws Exception {
         UserEntity superuser = users.save(new UserEntity("superuser", "password"));
         Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
-        weights.put(Metric.goals, BigDecimal.valueOf(30));
-        weights.put(Metric.assists, BigDecimal.valueOf(25));
-        weights.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
-        weights.put(Metric.aerialsWon, BigDecimal.valueOf(15));
-        weights.put(Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+        weights.put(Metric.GOALS, BigDecimal.valueOf(30));
+        weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
+        weights.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
+        weights.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
+        weights.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
         strategies.save(new StrategyConfigEntity(superuser, StrategyType.ESTRATEGIA_A,
                 mapper.write(weights), StrategyStatus.ACTUAL, Instant.now()));
         holdings.save(new com.dappunq.persistence.HoldingEntity(superuser, player, 2));

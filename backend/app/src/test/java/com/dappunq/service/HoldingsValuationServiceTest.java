@@ -46,18 +46,18 @@ class HoldingsValuationServiceTest {
         HoldingEntity holding = new HoldingEntity(user, player, 100, BigDecimal.valueOf(3));
         StrategyConfigEntity config = new StrategyConfigEntity(user,
                 StrategyType.ESTRATEGIA_A,
-                mapper.write(Map.of(Metric.goals, BigDecimal.valueOf(30), Metric.assists, BigDecimal.valueOf(25),
-                        Metric.passSuccessPercentage, BigDecimal.valueOf(15), Metric.aerialsWon, BigDecimal.valueOf(15),
-                        Metric.timesManOfTheMatch, BigDecimal.valueOf(15))),
+                mapper.write(Map.of(Metric.GOALS, BigDecimal.valueOf(30), Metric.ASSISTS, BigDecimal.valueOf(25),
+                        Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15), Metric.AERIALS_WON, BigDecimal.valueOf(15),
+                        Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15))),
                 StrategyStatus.ACTUAL, Instant.now());
         when(holdings.findByUserId(1L)).thenReturn(List.of(holding));
 
         when(normalizationRangeRepository.findCurrentRanges()).thenReturn(List.of(
-                new MetricNormalizationEntity(Metric.goals, BigDecimal.ZERO, BigDecimal.ZERO, Instant.now()),
-                new MetricNormalizationEntity(Metric.assists, BigDecimal.ZERO, BigDecimal.ZERO, Instant.now()),
-                new MetricNormalizationEntity(Metric.passSuccessPercentage, BigDecimal.valueOf(50), BigDecimal.valueOf(50), Instant.now()),
-                new MetricNormalizationEntity(Metric.aerialsWon, BigDecimal.ONE, BigDecimal.ONE, Instant.now()),
-                new MetricNormalizationEntity(Metric.timesManOfTheMatch, BigDecimal.ZERO, BigDecimal.ZERO, Instant.now())
+                new MetricNormalizationEntity(Metric.GOALS, BigDecimal.ZERO, BigDecimal.ZERO, Instant.now()),
+                new MetricNormalizationEntity(Metric.ASSISTS, BigDecimal.ZERO, BigDecimal.ZERO, Instant.now()),
+                new MetricNormalizationEntity(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(50), BigDecimal.valueOf(50), Instant.now()),
+                new MetricNormalizationEntity(Metric.AERIALS_WON, BigDecimal.ONE, BigDecimal.ONE, Instant.now()),
+                new MetricNormalizationEntity(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.ZERO, BigDecimal.ZERO, Instant.now())
         ));
 
         int count = new HoldingsValuationService(holdings, history, players, mapper,

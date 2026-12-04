@@ -76,28 +76,28 @@ public class PlayerValuationCalculator {
     private boolean isMissing(PlayerSnapshot p, Metric m) {
         if (p == null) return true;
         return switch (m) {
-            case goals -> p.getGoals() == null;
-            case assists -> p.getAssists() == null;
-            case passSuccessPercentage -> p.getPassSuccessPercentage() == null;
-            case aerialsWon -> p.getAerialsWon() == null;
-            case timesManOfTheMatch -> p.getTimesManOfTheMatch() == null;
-            case minutesPlayed -> p.getMinutesPlayed() == null;
-            case appearances -> p.getAppearances() == null;
-            case position -> p.getPosition() == null;
+            case GOALS -> p.getGoals() == null;
+            case ASSISTS -> p.getAssists() == null;
+            case PASS_SUCCESS_PERCENTAGE -> p.getPassSuccessPercentage() == null;
+            case AERIALS_WON -> p.getAerialsWon() == null;
+            case TIMES_MAN_OF_THE_MATCH -> p.getTimesManOfTheMatch() == null;
+            case MINUTES_PLAYED -> p.getMinutesPlayed() == null;
+            case APPEARANCES -> p.getAppearances() == null;
+            case POSITION -> p.getPosition() == null;
         };
     }
 
     private double value(PlayerSnapshot p, Metric m) {
         if (p == null) return 0.0;
         return switch (m) {
-            case goals -> nz(p.getGoals());
-            case assists -> nz(p.getAssists());
-            case passSuccessPercentage -> nz(p.getPassSuccessPercentage());
-            case aerialsWon -> nz(p.getAerialsWon());
-            case timesManOfTheMatch -> nz(p.getTimesManOfTheMatch());
-            case minutesPlayed -> nz(p.getMinutesPlayed());
-            case appearances -> nz(p.getAppearances());
-            case position -> "Defender".equals(p.getPosition()) ? 1.0 : 0.0;
+            case GOALS -> nz(p.getGoals());
+            case ASSISTS -> nz(p.getAssists());
+            case PASS_SUCCESS_PERCENTAGE -> nz(p.getPassSuccessPercentage());
+            case AERIALS_WON -> nz(p.getAerialsWon());
+            case TIMES_MAN_OF_THE_MATCH -> nz(p.getTimesManOfTheMatch());
+            case MINUTES_PLAYED -> nz(p.getMinutesPlayed());
+            case APPEARANCES -> nz(p.getAppearances());
+            case POSITION -> "Defender".equals(p.getPosition()) ? 1.0 : 0.0;
         };
     }
 

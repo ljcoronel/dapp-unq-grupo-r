@@ -12,17 +12,17 @@ interface StrategyFormProps {
 
 const fields = {
   ESTRATEGIA_A: [
-    { key: 'goals', label: 'Goles' },
-    { key: 'assists', label: 'Asistencias' },
-    { key: 'passSuccessPercentage', label: 'Porcentaje de pases exitosos' },
-    { key: 'aerialsWon', label: 'Duelos aéreos ganados' },
-    { key: 'timesManOfTheMatch', label: 'Jugador del partido' },
+    { key: 'GOALS', label: 'Goles' },
+    { key: 'ASSISTS', label: 'Asistencias' },
+    { key: 'PASS_SUCCESS_PERCENTAGE', label: 'Porcentaje de pases exitosos' },
+    { key: 'AERIALS_WON', label: 'Duelos aéreos ganados' },
+    { key: 'TIMES_MAN_OF_THE_MATCH', label: 'Jugador del partido' },
   ],
   ESTRATEGIA_B: [
-    { key: 'passSuccessPercentage', label: 'Porcentaje de pases exitosos' },
-    { key: 'aerialsWon', label: 'Duelos aéreos ganados' },
-    { key: 'minutesPlayed', label: 'Minutos jugados' },
-    { key: 'appearances', label: 'Apariciones' },
+    { key: 'PASS_SUCCESS_PERCENTAGE', label: 'Porcentaje de pases exitosos' },
+    { key: 'AERIALS_WON', label: 'Duelos aéreos ganados' },
+    { key: 'MINUTES_PLAYED', label: 'Minutos jugados' },
+    { key: 'APPEARANCES', label: 'Apariciones' },
   ],
 } as const
 

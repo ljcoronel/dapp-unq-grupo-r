@@ -3,6 +3,7 @@ import { NavLink } from 'react-router'
 
 const links = [
   { to: '/app/catalogo', label: 'Catálogo', icon: '⚽' },
+  { to: '/app/ranking', label: 'Ranking', icon: '★' },
   { to: '/app/comerciar', label: 'Comerciar', icon: '↔' },
   { to: '/app/portfolio', label: 'Portfolio', icon: '▤' },
   { to: '/app/estrategia', label: 'Estrategia', icon: '◈' },

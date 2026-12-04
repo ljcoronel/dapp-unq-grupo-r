@@ -11,13 +11,13 @@ public class ValuationTestDataConfig {
     public static final BigDecimal VALOR_INICIAL = BigDecimal.ZERO.setScale(2);
 
     public static Map<Metric, BigDecimal> estrategiaA() {
-        return Map.of(Metric.goals, BigDecimal.valueOf(30), Metric.assists, BigDecimal.valueOf(25),
-                Metric.passSuccessPercentage, BigDecimal.valueOf(15), Metric.aerialsWon, BigDecimal.valueOf(15),
-                Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+        return Map.of(Metric.GOALS, BigDecimal.valueOf(30), Metric.ASSISTS, BigDecimal.valueOf(25),
+                Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15), Metric.AERIALS_WON, BigDecimal.valueOf(15),
+                Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
     }
 
     public static Map<Metric, BigDecimal> estrategiaB() {
-        return Map.of(Metric.passSuccessPercentage, BigDecimal.valueOf(35), Metric.aerialsWon, BigDecimal.valueOf(20),
-                Metric.minutesPlayed, BigDecimal.valueOf(20), Metric.appearances, BigDecimal.valueOf(20));
+        return Map.of(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(35), Metric.AERIALS_WON, BigDecimal.valueOf(20),
+                Metric.MINUTES_PLAYED, BigDecimal.valueOf(20), Metric.APPEARANCES, BigDecimal.valueOf(20));
     }
 }

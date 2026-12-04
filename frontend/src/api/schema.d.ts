@@ -79,10 +79,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * Obtener ranking global paginado de jugadores
-         * @description Consulta unicamente jugadores persistidos por el catalogo existente. No crea ni da de alta jugadores.
-         */
+        /** Obtener ranking global paginado de jugadores */
         get: operations["getPlayerRanking"];
         put?: never;
         post?: never;
@@ -493,25 +490,37 @@ export interface components {
         StrategyRequest: {
             /** @enum {string} */
             tipo: "ESTRATEGIA_A" | "ESTRATEGIA_B";
-            pesos: {
-                [key: string]: number;
-            };
+            pesos: components["schemas"]["MetricWeights"];
+        };
+        MetricWeights: {
+            /** Format: double */
+            GOALS?: number;
+            /** Format: double */
+            ASSISTS?: number;
+            /** Format: double */
+            PASS_SUCCESS_PERCENTAGE?: number;
+            /** Format: double */
+            AERIALS_WON?: number;
+            /** Format: double */
+            TIMES_MAN_OF_THE_MATCH?: number;
+            /** Format: double */
+            MINUTES_PLAYED?: number;
+            /** Format: double */
+            APPEARANCES?: number;
+            /** Format: double */
+            POSITION?: number;
         };
         StrategyConfig: {
             /** @enum {string} */
             estrategia?: "ESTRATEGIA_A" | "ESTRATEGIA_B";
-            pesos?: {
-                [key: string]: number;
-            };
+            pesos?: components["schemas"]["MetricWeights"];
             /** Format: date-time */
             vigenteDesde?: string;
         };
         StrategyStateResponse: {
             /** @enum {string|null} */
             estrategia?: "ESTRATEGIA_A" | "ESTRATEGIA_B" | null;
-            pesos?: {
-                [key: string]: number;
-            };
+            pesos?: components["schemas"]["MetricWeights"];
             estado?: string;
             /** Format: date-time */
             vigenteDesde?: string | null;

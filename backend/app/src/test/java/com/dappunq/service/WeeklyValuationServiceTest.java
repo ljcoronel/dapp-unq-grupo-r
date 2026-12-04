@@ -82,17 +82,17 @@ class WeeklyValuationServiceTest {
         player.setId(10L);
 
         validWeightsA = new HashMap<>();
-        validWeightsA.put(Metric.goals, BigDecimal.valueOf(30));
-        validWeightsA.put(Metric.assists, BigDecimal.valueOf(25));
-        validWeightsA.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
-        validWeightsA.put(Metric.aerialsWon, BigDecimal.valueOf(15));
-        validWeightsA.put(Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+        validWeightsA.put(Metric.GOALS, BigDecimal.valueOf(30));
+        validWeightsA.put(Metric.ASSISTS, BigDecimal.valueOf(25));
+        validWeightsA.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
+        validWeightsA.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
+        validWeightsA.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
 
         validWeightsB = new HashMap<>();
-        validWeightsB.put(Metric.passSuccessPercentage, BigDecimal.valueOf(35));
-        validWeightsB.put(Metric.aerialsWon, BigDecimal.valueOf(20));
-        validWeightsB.put(Metric.minutesPlayed, BigDecimal.valueOf(20));
-        validWeightsB.put(Metric.appearances, BigDecimal.valueOf(20));
+        validWeightsB.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(35));
+        validWeightsB.put(Metric.AERIALS_WON, BigDecimal.valueOf(20));
+        validWeightsB.put(Metric.MINUTES_PLAYED, BigDecimal.valueOf(20));
+        validWeightsB.put(Metric.APPEARANCES, BigDecimal.valueOf(20));
     }
 
     @Test

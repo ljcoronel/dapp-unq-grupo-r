@@ -119,11 +119,11 @@ class HoldingsInvariantE2ETest {
         PlayerEntity player = playerRepository.save(new PlayerEntity(1L, "Player Test", team, league, 24, 180, 75, "Defender", 10, 900, 2, 1, 0, 0, 1.5f, 85f, 3f, 1));
 
         Map<Metric, BigDecimal> weightsA = new EnumMap<>(Metric.class);
-        weightsA.put(Metric.goals, BigDecimal.valueOf(30));
-        weightsA.put(Metric.assists, BigDecimal.valueOf(25));
-        weightsA.put(Metric.passSuccessPercentage, BigDecimal.valueOf(15));
-        weightsA.put(Metric.aerialsWon, BigDecimal.valueOf(15));
-        weightsA.put(Metric.timesManOfTheMatch, BigDecimal.valueOf(15));
+        weightsA.put(Metric.GOALS, BigDecimal.valueOf(30));
+        weightsA.put(Metric.ASSISTS, BigDecimal.valueOf(25));
+        weightsA.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
+        weightsA.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
+        weightsA.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
 
         strategyConfigRepository.save(new StrategyConfigEntity(user, StrategyType.ESTRATEGIA_A, mapper.write(weightsA), StrategyStatus.ACTUAL, Instant.now()));
         holdingRepository.save(new HoldingEntity(user, player, 100));
