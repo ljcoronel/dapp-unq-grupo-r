@@ -19,9 +19,7 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -83,7 +81,7 @@ class EndpointAuditAspectTest {
         try {
             aspect.auditEndpoint(joinPoint);
         } catch (RuntimeException thrown) {
-            assertTrue(thrown == original);
+            assertSame(thrown, original);
             verify(joinPoint).proceed();
             return;
         }
@@ -128,7 +126,7 @@ class EndpointAuditAspectTest {
         try {
             aspect.auditEndpoint(joinPoint);
         } catch (RuntimeException thrown) {
-            assertTrue(thrown == failure);
+            assertSame(thrown, failure);
         }
 
         assertEquals(1.0d, meterRegistry.counter("dapp.scraping.executions.total").count());
@@ -145,7 +143,7 @@ class EndpointAuditAspectTest {
         when(joinPoint.getArgs()).thenReturn(new Object[]{50});
         try {
             when(joinPoint.proceed()).thenReturn(null);
-        } catch (Throwable ignored) {
+        } catch (Throwable _) {
             throw new AssertionError("No deberia ocurrir");
         }
         return joinPoint;
