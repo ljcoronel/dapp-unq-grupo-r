@@ -2,6 +2,7 @@ package com.dappunq.aspect;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.junit.jupiter.api.Test;
@@ -9,6 +10,10 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import com.dappunq.controller.QuoteControllerRest;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.lang.reflect.Method;
 import java.util.List;
@@ -23,7 +28,8 @@ import static org.mockito.Mockito.when;
 
 class EndpointAuditAspectTest {
     private final ObjectMapper objectMapper = new ObjectMapper();
-    private final EndpointAuditAspect aspect = new EndpointAuditAspect();
+    private final SimpleMeterRegistry meterRegistry = new SimpleMeterRegistry();
+    private final EndpointAuditAspect aspect = new EndpointAuditAspect(meterRegistry);
 
     @Test
     void shouldResolveAuthenticatedAndAnonymousUsers() throws Exception {
@@ -82,6 +88,67 @@ class EndpointAuditAspectTest {
             return;
         }
         throw new AssertionError("La excepcion original no fue propagada");
+    }
+
+    @Test
+    void shouldIncrementScrapingCounterExactlyOnceBeforeEffectiveScrape() throws Throwable {
+        ProceedingJoinPoint joinPoint = scrapeJoinPoint();
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/quotes/scrape");
+        RequestContextHolder.setRequestAttributes(new ServletRequestAttributes(request));
+
+        aspect.auditEndpoint(joinPoint);
+
+        assertEquals(1.0d, meterRegistry.counter("dapp.scraping.executions.total").count());
+        verify(joinPoint).proceed();
+        RequestContextHolder.resetRequestAttributes();
+    }
+
+    @Test
+    void shouldNotIncrementScrapingCounterForAnotherRoute() throws Throwable {
+        ProceedingJoinPoint joinPoint = mock(ProceedingJoinPoint.class);
+        MethodSignature signature = mock(MethodSignature.class);
+        when(joinPoint.getSignature()).thenReturn(signature);
+        when(signature.getDeclaringType()).thenReturn(EndpointAuditAspectTest.class);
+        when(signature.getName()).thenReturn("other");
+        when(joinPoint.proceed()).thenReturn(null);
+
+        aspect.auditEndpoint(joinPoint);
+
+        assertEquals(0.0d, meterRegistry.counter("dapp.scraping.executions.total").count());
+    }
+
+    @Test
+    void shouldKeepScrapingCounterIncrementAfterDownstreamFailure() throws Throwable {
+        ProceedingJoinPoint joinPoint = scrapeJoinPoint();
+        RuntimeException failure = new RuntimeException("fallo downstream");
+        when(joinPoint.proceed()).thenThrow(failure);
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/quotes/scrape");
+        RequestContextHolder.setRequestAttributes(new ServletRequestAttributes(request));
+
+        try {
+            aspect.auditEndpoint(joinPoint);
+        } catch (RuntimeException thrown) {
+            assertTrue(thrown == failure);
+        }
+
+        assertEquals(1.0d, meterRegistry.counter("dapp.scraping.executions.total").count());
+        RequestContextHolder.resetRequestAttributes();
+    }
+
+    private ProceedingJoinPoint scrapeJoinPoint() {
+        ProceedingJoinPoint joinPoint = mock(ProceedingJoinPoint.class);
+        MethodSignature signature = mock(MethodSignature.class);
+        when(joinPoint.getSignature()).thenReturn(signature);
+        when(signature.getDeclaringType()).thenReturn(QuoteControllerRest.class);
+        when(signature.getName()).thenReturn("scrape");
+        when(signature.getParameterNames()).thenReturn(new String[]{"numberOfPlayers"});
+        when(joinPoint.getArgs()).thenReturn(new Object[]{50});
+        try {
+            when(joinPoint.proceed()).thenReturn(null);
+        } catch (Throwable ignored) {
+            throw new AssertionError("No deberia ocurrir");
+        }
+        return joinPoint;
     }
 
     private String invokePrivate(String methodName) throws Exception {

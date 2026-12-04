@@ -1,5 +1,6 @@
 package com.dappunq.aspect;
 
+import com.dappunq.controller.QuoteControllerRest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -19,6 +20,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 
 import java.security.Principal;
 import java.time.OffsetDateTime;
@@ -37,6 +40,11 @@ public class EndpointAuditAspect {
     );
 
     private final ObjectMapper objectMapper = new ObjectMapper();
+    private final Counter scrapingExecutions;
+
+    public EndpointAuditAspect(MeterRegistry meterRegistry) {
+        this.scrapingExecutions = meterRegistry.counter("dapp.scraping.executions.total");
+    }
 
     @Pointcut("execution(public * com.dappunq.controller.*.*(..))")
     public void rootRestEndpoints() {
@@ -47,6 +55,9 @@ public class EndpointAuditAspect {
         long startedAt = System.nanoTime();
         OffsetDateTime timestamp = OffsetDateTime.now();
         try {
+            if (isEffectiveScrapeInvocation(joinPoint)) {
+                scrapingExecutions.increment();
+            }
             return joinPoint.proceed();
         } finally {
             long durationMs = Math.max(0L, (System.nanoTime() - startedAt) / 1_000_000L);
@@ -90,6 +101,20 @@ public class EndpointAuditAspect {
         }
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
         return signature.getDeclaringType().getSimpleName() + "." + signature.getName();
+    }
+
+    private boolean isEffectiveScrapeInvocation(ProceedingJoinPoint joinPoint) {
+        if (!(joinPoint.getSignature() instanceof MethodSignature signature)
+                || signature.getDeclaringType() != QuoteControllerRest.class
+                || !"scrape".equals(signature.getName())) {
+            return false;
+        }
+        if (RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attributes) {
+            var request = attributes.getRequest();
+            return "POST".equalsIgnoreCase(request.getMethod())
+                    && "/quotes/scrape".equals(request.getRequestURI());
+        }
+        return false;
     }
 
     private Object resolveParameters(ProceedingJoinPoint joinPoint) {

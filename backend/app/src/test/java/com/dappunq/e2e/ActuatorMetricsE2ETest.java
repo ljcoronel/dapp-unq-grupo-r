@@ -1,6 +1,8 @@
 package com.dappunq.e2e;
 
 import com.dappunq.persistence.UserRepository;
+import com.dappunq.persistence.order.OrdenRepository;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,6 +42,12 @@ class ActuatorMetricsE2ETest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private OrdenRepository ordenRepository;
+
+    @Autowired
+    private MeterRegistry meterRegistry;
+
     private MockMvc mockMvc;
 
     @BeforeEach
@@ -55,7 +63,11 @@ class ActuatorMetricsE2ETest {
         mockMvc.perform(get("/actuator/prometheus"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("# HELP dapp_registered_users")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("# TYPE dapp_registered_users gauge")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("# TYPE dapp_registered_users gauge")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("dapp_market_transactions")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("dapp_market_tokens_traded")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("dapp_market_volume_traded")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("dapp_scraping_executions")));
         mockMvc.perform(get("/actuator/metrics")).andExpect(status().isUnauthorized());
     }
 

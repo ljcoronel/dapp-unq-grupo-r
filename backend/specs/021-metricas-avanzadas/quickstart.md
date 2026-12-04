@@ -30,3 +30,10 @@ Con backend y PostgreSQL activos:
 - Probar una solicitud con parametros invalidos y confirmar que no se incremento el Counter; provocar un fallo posterior al inicio y confirmar que el incremento permanece.
 
 No se deben realizar llamadas a WhoScored en vivo durante las pruebas automatizadas.
+
+## Resultado de la validacion ejecutada
+
+- `.\gradlew test --tests 'com.dappunq.config.MetricsConfigTest' --tests 'com.dappunq.contract.ActuatorMetricsContractTest' --tests 'com.dappunq.aspect.EndpointAuditAspectTest' --tests 'com.dappunq.integration.order.OrderMarketIntegrationTest' --tests 'com.dappunq.e2e.ActuatorMetricsE2ETest' --tests 'com.dappunq.e2e.ScrapingApiKeyE2ETest`: aprobado.
+- `.\gradlew test --tests 'com.dappunq.architecture.ArchitectureRulesTest'`: aprobado.
+- `.\gradlew test`: suite completa aprobada.
+- Las cuatro metricas quedaron registradas con nombre, descripcion y unidad; los tres gauges consultan las compras ejecutadas persistidas y el counter comienza en cero por instancia.
