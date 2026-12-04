@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router'
 
 import { getUserFacingError } from '../api/client'
 import PlayerFilters from '../components/PlayerFilters'
@@ -88,12 +89,20 @@ const CatalogoPage = () => {
 
   return (
     <section className="space-y-6">
-      <header>
-        <p className="text-sm font-semibold uppercase tracking-wide text-sky-700">Mercado</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">Catálogo de jugadores</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Explore y ordene jugadores de todas las ligas disponibles.
-        </p>
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-sky-700">Mercado</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">Catálogo de jugadores</h1>
+          <p className="mt-1 text-sm text-slate-600">
+            Explore y ordene jugadores de todas las ligas disponibles.
+          </p>
+        </div>
+        <Link
+          to="/app/ranking"
+          className="inline-flex shrink-0 items-center justify-center rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-800"
+        >
+          Ver ranking
+        </Link>
       </header>
       <PlayerFilters filters={filters} options={options} onChange={setFilters} />
       <PlayerTable

@@ -1,12 +1,56 @@
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import type { MouseEvent } from 'react'
 
 import AuthForm from '../components/AuthForm'
 import { useAuth } from '../context/AuthContext'
 
+interface RedirectLocation {
+  pathname: string
+  search?: string
+  hash?: string
+}
+
+interface LoginLocationState {
+  from?: RedirectLocation | string
+}
+
+const DEFAULT_AFTER_LOGIN_PATH = '/app/catalogo'
+
+const getPostLoginTarget = (state: unknown): RedirectLocation | string => {
+  if (!state || typeof state !== 'object') {
+    return DEFAULT_AFTER_LOGIN_PATH
+  }
+
+  const { from } = state as LoginLocationState
+
+  if (typeof from === 'string') {
+    return from.startsWith('/') && !from.startsWith('//')
+      ? from
+      : DEFAULT_AFTER_LOGIN_PATH
+  }
+
+  if (
+    from &&
+    typeof from === 'object' &&
+    typeof from.pathname === 'string' &&
+    from.pathname.startsWith('/') &&
+    !from.pathname.startsWith('//')
+  ) {
+    return {
+      pathname: from.pathname,
+      ...(typeof from.search === 'string' && from.search ? { search: from.search } : {}),
+      ...(typeof from.hash === 'string' && from.hash ? { hash: from.hash } : {}),
+    }
+  }
+
+  return DEFAULT_AFTER_LOGIN_PATH
+}
+
 const LoginPage = () => {
+  const location = useLocation()
   const navigate = useNavigate()
   const { login, isLoading, error, setError } = useAuth()
+  const redirectTo = getPostLoginTarget(location.state)
 
   const handleRegisterNavigation = (event: MouseEvent<HTMLAnchorElement>) => {
     if (isLoading) {
@@ -22,7 +66,7 @@ const LoginPage = () => {
 
     try {
       await login(nombre, password)
-      navigate('/app/catalogo', { replace: true })
+      navigate(redirectTo, { replace: true })
     } catch {
       // The AuthContext already stores the user-facing error message.
     }

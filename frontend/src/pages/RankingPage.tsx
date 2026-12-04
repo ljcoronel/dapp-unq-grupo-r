@@ -41,6 +41,7 @@ const RankingPage = () => {
     positions: [],
   })
   const listStartRef = useRef<HTMLDivElement>(null)
+  const shouldFocusListAfterPageChange = useRef(false)
 
   const rawPage = searchParams.get('page')
   const page = parsePositiveInteger(rawPage)
@@ -152,14 +153,18 @@ const RankingPage = () => {
   }
 
   const handlePageChange = (nextPage: number) => {
+    shouldFocusListAfterPageChange.current = true
     updateQuery(filters, nextPage)
   }
 
   useEffect(() => {
-    if (!isLoading && listStartRef.current) {
-      listStartRef.current.focus({ preventScroll: false })
+    if (isLoading || !shouldFocusListAfterPageChange.current) {
+      return
     }
-  }, [page, isLoading])
+
+    shouldFocusListAfterPageChange.current = false
+    listStartRef.current?.focus({ preventScroll: false })
+  }, [isLoading])
 
   const totalPages = ranking
     ? Math.max(1, Math.ceil(ranking.total / ranking.limit))
