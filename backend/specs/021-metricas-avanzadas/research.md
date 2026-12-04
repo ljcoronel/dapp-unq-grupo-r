@@ -2,9 +2,9 @@
 
 ## Persistencia y liquidaciones
 
-- **Decisión**: registrar una entidad de ejecución por fill completado y agregar las métricas desde ese registro.
-- **Rationale**: cada cruce actual actualiza ambas órdenes; agregar las filas de órdenes duplicaría el conteo, los tokens y el volumen. Además, el matching actual requiere cantidades iguales y no tiene un identificador de fill que permita reconstruir parcialidades.
-- **Alternativas consideradas**: dividir órdenes ejecutadas entre dos o deduplicarlas por comprador, vendedor, jugador, fecha, precio y cantidad. Se descartan porque no distinguen de forma robusta varios fills de una misma orden ni ejecuciones parciales concurrentes.
+- **Decisión**: registrar una entidad de ejecución por operación completa y agregar las métricas desde ese registro.
+- **Rationale**: cada cruce actual actualiza ambas órdenes; agregar las filas de órdenes duplicaría el conteo, los tokens y el volumen. La liquidación exige que ambas órdenes cubran la cantidad completa; de lo contrario, la orden permanece pendiente y no se transfieren activos.
+- **Alternativas consideradas**: agregar directamente las filas de órdenes ejecutadas. Se descarta porque representa dos veces cada operación y duplicaría el conteo, los tokens y el volumen.
 - **Atomicidad**: la fila de ejecución y los cambios de órdenes, saldos y tenencias se confirman en la transacción de liquidación.
 - **Histórico**: usar la inicialización SQL ya configurada y diferida hasta después del DDL JPA; un marcador de versión ejecuta el backfill de pares históricos una sola vez y previene su repetición en reinicios.
 

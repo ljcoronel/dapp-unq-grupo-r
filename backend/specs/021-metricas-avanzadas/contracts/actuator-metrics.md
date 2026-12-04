@@ -16,8 +16,8 @@ No modificar `SecurityConfig`.
 
 | Identificador Actuator | Identificador Prometheus | Tipo | Unidad | Semántica |
 |---|---|---|---|---|
-| `dapp.market.transactions.total` | `dapp_market_transactions_total` | Gauge | `transactions` | Fills de mercado liquidados, cada fill una vez. |
-| `dapp.market.tokens.traded.total` | `dapp_market_tokens_traded_total` | Gauge | `tokens` | Unidades transferidas acumuladas en fills liquidados. |
+| `dapp.market.transactions.total` | `dapp_market_transactions_total` | Gauge | `transactions` | Operaciones de mercado completamente liquidadas, cada una contada una vez. |
+| `dapp.market.tokens.traded.total` | `dapp_market_tokens_traded_total` | Gauge | `tokens` | Unidades transferidas acumuladas en operaciones completamente liquidadas. |
 | `dapp.market.volume.traded.total` | `dapp_market_volume_traded_total` | Gauge | `credits` | Suma de cantidad por precio liquidado, calculada en decimal y expuesta como `double`. |
 | `dapp.scraping.executions.total` | `dapp_scraping_executions_total` | Counter | `executions` | Inicios válidos desde `POST /quotes/scrape` durante la vida de la instancia. |
 

@@ -2,7 +2,7 @@
 
 ## Ejecución liquidada
 
-Nuevo registro persistido que representa un solo fill —completo o parcial— entre una orden de compra y una de venta.
+Nuevo registro persistido que representa una operación completamente liquidada entre una orden de compra y una de venta.
 
 | Campo | Tipo lógico | Regla |
 |---|---|---|
@@ -10,15 +10,15 @@ Nuevo registro persistido que representa un solo fill —completo o parcial— e
 | `ordenCompra` | FK a orden | Referencia a la orden compradora participante. |
 | `ordenVenta` | FK a orden | Referencia a la orden vendedora participante. |
 | `jugador` | FK a jugador | Activo intercambiado. |
-| `cantidad` | entero positivo | Unidades de este fill, no cantidad original de la orden. |
+| `cantidad` | entero positivo | Cantidad total ejecutada, igual a la cantidad completa acordada para la operación. |
 | `precioLiquidado` | `NUMERIC(15,2)` / `BigDecimal` | Precio efectivo por unidad. |
 | `fechaEjecucion` | `Instant` | Instante de la liquidación confirmada. |
 
-Una orden puede aparecer en varios fills. Cada fill enlaza dos órdenes distintas del mismo jugador; comprador y vendedor pueden incluir al superusuario. Un fill incompleto, pendiente, cancelado o rechazado no se registra.
+Cada registro enlaza dos órdenes distintas del mismo jugador; comprador y vendedor pueden incluir al superusuario. Solo se registra una operación cuando se liquida la cantidad completa. Una operación sin contraparte suficiente permanece pendiente y no se transfieren cantidades menores.
 
-### Orden y fills parciales
+### Ejecución todo o nada
 
-El matching debe usar cantidades remanentes y mantener la orden ejecutable mientras tenga remanente; queda completada al agotarlo. Las reservas se reducen por fill y el remanente de créditos/tokens se libera al completar o cancelar. El registro del fill es inmutable y constituye la fuente de precio y cantidad liquidada. Cambios de órdenes, activos y fila del fill se confirman atómicamente bajo los bloqueos existentes.
+El matching solo liquida cuando la contraparte cubre la cantidad total de la orden. Si no alcanza, la orden permanece pendiente, no se realiza ninguna transferencia y los acumulados no cambian. El registro de ejecución es inmutable y constituye la fuente de precio y cantidad liquidada. Cambios de órdenes, activos y registro de ejecución se confirman atómicamente bajo los bloqueos existentes.
 
 ## Métricas
 
@@ -37,7 +37,8 @@ La base actual conserva cada cruce como dos órdenes ejecutadas. Extender la ini
 
 ## Reglas
 
-- Una fila por fill: no duplicar por la perspectiva de compra/venta.
-- Los fills parciales se cuentan individualmente.
+- Una fila por operación completa: no duplicar por la perspectiva de compra/venta.
+- Una operación solo se cuenta cuando la cantidad total de la orden se liquida.
+- Una orden pendiente por falta de liquidez completa no genera registro ni altera agregados.
 - Pendientes, cancelaciones previas al cruce y rechazos no alteran agregados.
 - Consultas de agregación devuelven `COUNT`, `SUM(cantidad)` y `SUM(cantidad * precioLiquidado)`, con `COALESCE` para acumulados vacíos.

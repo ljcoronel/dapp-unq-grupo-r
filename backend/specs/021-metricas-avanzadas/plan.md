@@ -6,7 +6,7 @@
 
 ## Summary
 
-Incorporar tres acumulados durables de liquidaciones y un counter por instancia para inicios de `POST /quotes/scrape`, preservando las capas y reglas de acceso. La persistencia actual representa cada cruce con dos órdenes ejecutadas y no soporta cantidades parciales; por eso el diseño agrega un registro de ejecución por fill, adapta matching/liquidación y reconstruye una sola vez el histórico. `MetricsConfig` expone gauges mediante agregaciones PostgreSQL, mientras el aspecto REST centralizado cuenta el inicio del endpoint de scraping.
+Incorporar tres acumulados durables de operaciones liquidadas y un counter por instancia para inicios de `POST /quotes/scrape`, preservando las capas y reglas de acceso. El mercado liquida cada orden solo por su cantidad completa; si no hay liquidez suficiente, la orden permanece pendiente sin transferencia. Para evitar duplicar las métricas por las dos órdenes participantes, el diseño agrega un registro por operación completa y reconstruye una sola vez el histórico. `MetricsConfig` expone gauges mediante agregaciones PostgreSQL, mientras el aspecto REST centralizado cuenta el inicio del endpoint de scraping.
 
 ## Technical Context
 
@@ -17,8 +17,9 @@ Incorporar tres acumulados durables de liquidaciones y un counter por instancia 
 **Target Platform**: Servicio backend Spring Boot en el monorepo  
 **Project Type**: Backend web/API  
 **Performance Goals**: No se especifica un SLO; mantener agregaciones en PostgreSQL y evitar lógica de métricas en controladores  
-**Constraints**: Persistir solo fills liquidados; precisión decimal en PostgreSQL hasta la conversión a `double` requerida por Micrometer; counter de scraping en memoria por instancia; no cambiar `SecurityConfig`, rutas ni respuestas existentes  
-**Scale/Scope**: Cuatro métricas de negocio y soporte de fills parciales en el flujo actual de órdenes; no se incorporan Prometheus/Grafana externos
+**Constraints**: Persistir solo operaciones liquidadas por su cantidad completa; precisión decimal en PostgreSQL hasta la conversión a `double` requerida por Micrometer; counter de scraping en memoria por instancia; no cambiar `SecurityConfig`, rutas ni respuestas existentes
+
+**Scale/Scope**: Cuatro métricas de negocio y ejecución estricta de órdenes completas todo o nada; no se incorporan golden metrics técnicas ni Prometheus/Grafana externos
 
 ## Constitution Check
 
@@ -76,8 +77,8 @@ backend/app/src/test/java/com/dappunq/
 
 ## Implementation Sequence
 
-1. Persistir una ejecución por fill y preparar un backfill único del histórico de pares de órdenes ejecutadas.
-2. Adaptar matching/liquidación a cantidades remanentes y fills parciales, manteniendo reservas y escrituras atómicas.
+1. Persistir una ejecución por operación completa y preparar un backfill único del histórico de pares de órdenes ejecutadas.
+2. Mantener el matching y la liquidación bajo la regla todo o nada: ejecutar la cantidad completa o conservar la orden pendiente, con reservas y escrituras atómicas.
 3. Agregar consultas de agregación en persistencia y gauges de `MetricsConfig`.
 4. Registrar el Counter e incrementarlo desde `EndpointAuditAspect` exclusivamente al entrar en `POST /quotes/scrape`.
 5. Añadir pruebas focalizadas; cargar jugadores de prueba invocando o simulando el scraping, nunca desde un fixture manual de órdenes.
@@ -85,7 +86,7 @@ backend/app/src/test/java/com/dappunq/
 
 ## Important Decisions
 
-- **Partial fills**: agregar un registro persistido por ejecución. Las filas de órdenes existentes duplican ambos lados del cruce y exigen cantidades iguales, así que no son una base fiable para deducir fills.
+- **Ejecución completa**: registrar una operación solo cuando las órdenes contrapuestas cubren la cantidad total; si no, no transferir activos ni cambiar los acumulados y mantener la orden pendiente.
 - **Legacy totals**: ejecutar el backfill después del DDL JPA mediante el mecanismo SQL existente, con marcador de versión que impida reimportar en cada reinicio.
 - **Scraping counter scope**: contar solo inicios válidos del endpoint `POST /quotes/scrape`, no llamadores de scraping por recalculo o planificación.
 - **OpenAPI**: no hay rutas nuevas; mantener el OpenAPI existente y documentar Actuator en el contrato de observabilidad y Postman.
@@ -96,7 +97,7 @@ backend/app/src/test/java/com/dappunq/
 | Riesgo | Mitigación |
 |---|---|
 | Contar por duplicado las órdenes compradora/vendedora históricas | Emparejar cada ejecución una vez en backfill; verificar importación única y reinicios. |
-| Errores de reservas al introducir fills parciales | Actualizar órdenes, activos y fila de ejecución dentro de la misma transacción; probar concurrencia y cancelaciones. |
+| Desajuste entre órdenes, activos y acumulados durante una liquidación completa | Actualizar las órdenes, activos y registro de ejecución dentro de la misma transacción; probar concurrencia y cancelaciones. |
 | Nombres Prometheus normalizados de forma inesperada | Verificar nombres, HELP/TYPE, unidad y valor exactos desde el registry real. |
 | Flakiness por integración externa | Mockear/simular scraping en E2E y cargar fixtures mediante esa vía. |
 

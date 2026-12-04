@@ -9,7 +9,8 @@
 
 1. Pruebas unitarias de métricas/aspecto: Counter inicial en cero, incremento único en scraping exitoso y fallido después del inicio, y ausencia de duplicados en agregados.
 2. Pruebas de integración PostgreSQL/Testcontainers:
-   - cruce completo y varios fills parciales crean una ejecución por fill;
+   - una operación con cantidades coincidentes se liquida completamente y crea un registro de ejecución;
+   - si la liquidez no cubre toda la cantidad de la orden, esta permanece pendiente sin transferencia ni cambio en las métricas;
    - órdenes pendientes, canceladas o rechazadas quedan excluidas;
    - una contraparte superusuario se incluye;
    - conteo, tokens y volumen coinciden con la agregación decimal;

@@ -18,6 +18,7 @@
 - [x] Los criterios de éxito son medibles.
 - [x] Los criterios de éxito describen resultados y no dependen de una tecnología específica.
 - [x] Están definidos los escenarios de aceptación de los flujos principales.
+- [x] La regla de ejecución completa todo o nada está explícita y es verificable.
 - [x] Se identifican casos borde, errores y reinicios.
 - [x] El alcance y las exclusiones están delimitados.
 - [x] Se identifican dependencias y supuestos.
@@ -32,6 +33,6 @@
 ## Notas
 
 - Revisión completada sin hallazgos que requieran corrección.
-- Evidencia: «Cada cruce parcial liquidado DEBE contar como una transacción independiente» (FR-004); «DEBE informar los acumulados históricos reales» (FR-008); «el incremento DEBE mantenerse aunque la extracción falle» (FR-010).
+- Evidencia: FR-004 prohíbe expresamente liquidar una fracción y mantiene pendiente la orden si no se puede ejecutar por su cantidad total; el escenario de aceptación 3 y SC-003 verifican que las métricas no cambian si la liquidez es insuficiente. FR-008 define los acumulados históricos; FR-010 conserva el incremento del contador si el scraping falla después de iniciarse.
 - Evidencia de límites: FR-012 a FR-015 fijan exposición, seguridad y exclusiones; los casos borde cubren órdenes no liquidadas, precisión decimal y reinicios.
 - Las rutas y convenciones de nombres aparecen porque el usuario las definió como requisitos funcionales de exposición, no como decisiones de implementación.

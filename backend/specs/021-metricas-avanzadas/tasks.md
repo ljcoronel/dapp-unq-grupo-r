@@ -28,16 +28,16 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Add remaining-fill and fill lifecycle fields or methods needed by partial settlements to `backend/app/src/main/java/com/dappunq/model/order/Orden.java`
-- [ ] T005 Create the immutable execution model for one fill in `backend/app/src/main/java/com/dappunq/model/order/EjecucionLiquidada.java`
+- [ ] T004 Add order-level invariants that permit settlement only for the complete order quantity in `backend/app/src/main/java/com/dappunq/model/order/Orden.java`
+- [ ] T005 Create the immutable execution model for one fully settled transaction in `backend/app/src/main/java/com/dappunq/model/order/EjecucionLiquidada.java`
 - [ ] T006 Create `EjecucionLiquidadaEntity` with JPA mappings and indexes in `backend/app/src/main/java/com/dappunq/persistence/order/EjecucionLiquidadaEntity.java`
 - [ ] T007 [P] Create the execution repository interface in `backend/app/src/main/java/com/dappunq/persistence/order/EjecucionLiquidadaRepository.java`
 - [ ] T008 [P] Create the Spring Data repository in `backend/app/src/main/java/com/dappunq/persistence/order/JpaEjecucionLiquidadaEntityRepository.java`
-- [ ] T009 Implement fill persistence and aggregate queries in `backend/app/src/main/java/com/dappunq/persistence/order/EjecucionLiquidadaRepositoryImpl.java`
+- [ ] T009 Implement complete-execution persistence and aggregate queries in `backend/app/src/main/java/com/dappunq/persistence/order/EjecucionLiquidadaRepositoryImpl.java`
 - [ ] T010 Add the versioned historical backfill and marker for existing executed order pairs to `backend/app/src/main/resources/schema.sql`
-- [ ] T011 Add baseline unit tests for remaining quantity and fill invariants in `backend/app/src/test/java/com/dappunq/unit/order/OrdenLiquidacionTest.java`
+- [ ] T011 Add baseline unit tests for full-quantity settlement and all-or-nothing invariants in `backend/app/src/test/java/com/dappunq/unit/order/OrdenLiquidacionTest.java`
 
-**Checkpoint**: Foundation ready - persisted fills, aggregate queries, and partial-fill model support are available
+**Checkpoint**: Foundation ready - fully settled transactions, aggregate queries, and all-or-nothing order invariants are available
 
 ---
 
@@ -45,24 +45,24 @@
 
 **Goal**: Expose durable, historically reconstructed totals for transactions, transferred tokens, and monetary volume
 
-**Independent Test**: Start with a known historical database, create pending/rejected/cancelled orders, execute complete and partial fills including superuser liquidity, and verify exactly one execution record and exact PostgreSQL aggregates per fill.
+**Independent Test**: Start with a known historical database, create pending/rejected/cancelled orders, execute complete transactions including superuser liquidity, and verify exactly one execution record and exact PostgreSQL aggregates per settled transaction. Confirm that insufficient counterpart quantity leaves the order pending with no transfer or metric change.
 
 ### Tests for User Story 1
 
-- [ ] T012 [P] [US1] Add matching integration tests for full and partial fills in `backend/app/src/test/java/com/dappunq/integration/order/OrderMarketIntegrationTest.java`
+- [ ] T012 [P] [US1] Add matching integration tests for complete execution and insufficient counterpart quantity in `backend/app/src/test/java/com/dappunq/integration/order/OrderMarketIntegrationTest.java`
 - [ ] T013 [US1] Add integration tests for pending, cancelled, rejected, and superuser settlements in `backend/app/src/test/java/com/dappunq/integration/order/OrderMarketIntegrationTest.java`
 - [ ] T014 [P] [US1] Add repository tests for count, token sum, decimal volume sum, empty history, and backfill in `backend/app/src/test/java/com/dappunq/integration/order/EjecucionLiquidadaRepositoryIntegrationTest.java`
-- [ ] T015 [P] [US1] Add end-to-end order tests for complete and partial liquidations in `backend/app/src/test/java/com/dappunq/e2e/OrderManagementControllerE2ETest.java`
+- [ ] T015 [P] [US1] Add end-to-end order tests for complete liquidations and pending orders without sufficient counterpart quantity in `backend/app/src/test/java/com/dappunq/e2e/OrderManagementControllerE2ETest.java`
 
 ### Implementation for User Story 1
 
-- [ ] T016 [US1] Update `OrderMatchingService.intentarCoincidencia` to match against remaining quantities and continue only with executable fills in `backend/app/src/main/java/com/dappunq/service/order/OrderMatchingService.java`
-- [ ] T017 [US1] Update `OrderSettlementService.liquidar` to calculate fill quantity, execution price, update remaining quantities, and atomically persist one execution in `backend/app/src/main/java/com/dappunq/service/order/OrderSettlementService.java`
-- [ ] T018 [P] [US1] Update order persistence to save and lock remaining quantities consistently in `backend/app/src/main/java/com/dappunq/persistence/order/OrdenRepositoryImpl.java`
-- [ ] T019 [US1] Integrate fill persistence with asset reservation and settlement in `backend/app/src/main/java/com/dappunq/service/order/OrderAssetService.java`
+- [ ] T016 [US1] Update `OrderMatchingService.intentarCoincidencia` to settle only when the counterpart supports the complete order quantity and otherwise leave the order pending in `backend/app/src/main/java/com/dappunq/service/order/OrderMatchingService.java`
+- [ ] T017 [US1] Update `OrderSettlementService.liquidar` to settle the complete order quantity at the execution price and atomically persist one execution in `backend/app/src/main/java/com/dappunq/service/order/OrderSettlementService.java`
+- [ ] T018 [P] [US1] Update order persistence to save and lock complete-order settlement state consistently in `backend/app/src/main/java/com/dappunq/persistence/order/OrdenRepositoryImpl.java`
+- [ ] T019 [US1] Integrate complete-execution persistence with asset reservation and settlement in `backend/app/src/main/java/com/dappunq/service/order/OrderAssetService.java`
 - [ ] T020 [P] [US1] Add persistence methods for transaction count and `COALESCE` sums in `backend/app/src/main/java/com/dappunq/persistence/order/EjecucionLiquidadaRepository.java`
 - [ ] T021 [US1] Register the transaction, tokens, and volume gauges in `backend/app/src/main/java/com/dappunq/config/MetricsConfig.java`
-- [ ] T022 [US1] Preserve the three historical totals across application restarts through persisted fill aggregation in `backend/app/src/main/resources/schema.sql`
+- [ ] T022 [US1] Preserve the three historical totals across application restarts through persisted complete-execution aggregation in `backend/app/src/main/resources/schema.sql`
 - [ ] T023 [US1] Verify decimal volume calculation without extra rounding in `backend/app/src/test/java/com/dappunq/integration/order/EjecucionLiquidadaRepositoryIntegrationTest.java`
 
 **Checkpoint**: User Story 1 is fully functional and independently testable
@@ -161,9 +161,9 @@
 ### Parallel Example: User Story 1
 
 ```text
-T012 [P] [US1] Matching integration tests
+T012 [P] [US1] Complete-execution and insufficient-liquidity integration tests
 T014 [P] [US1] Repository aggregate/backfill tests
-T015 [P] [US1] MockMvc order tests
+T015 [P] [US1] Complete settlement and pending-order E2E tests
 T018 [P] [US1] Order persistence remaining-quantity update
 T020 [P] [US1] Repository aggregate methods
 ```
@@ -194,7 +194,7 @@ T033 [P] [US3] OpenAPI contract tests
 1. Complete Phase 1: Setup
 2. Complete Phase 2: Foundational
 3. Complete Phase 3: User Story 1
-4. Stop and validate historical, partial-fill, superuser, rejected/cancelled, and decimal-volume behavior independently
+4. Stop and validate historical, all-or-nothing, superuser, rejected/cancelled, and decimal-volume behavior independently
 5. Deploy or demo the three durable transaction gauges
 
 ### Incremental Delivery
@@ -221,5 +221,5 @@ T033 [P] [US3] OpenAPI contract tests
 - [P] tasks affect different files or independent workstreams
 - [Story] labels map implementation and tests to their traceable user story
 - Every task is specific to a file or runnable command
-- The full historical metric gauges come from persisted executions, not in-memory counters
+- The full historical metric gauges come from persisted complete executions, not in-memory counters
 - The scraping counter is instance-local and instrumented only through centralized AOP
