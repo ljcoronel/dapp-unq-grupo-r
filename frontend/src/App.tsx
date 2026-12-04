@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 
 import AppLayout from './components/AppLayout'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -18,6 +18,11 @@ const HomeRedirect = () => {
   return <Navigate to={isAuthenticated ? '/app/catalogo' : '/login'} replace />
 }
 
+const LegacyRankingRedirect = () => {
+  const location = useLocation()
+  return <Navigate to={`/app/ranking${location.search}`} replace />
+}
+
 const App = () => {
   return (
     <div className="min-h-screen text-slate-900">
@@ -25,7 +30,7 @@ const App = () => {
         <Route path="/" element={<HomeRedirect />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/ranking" element={<RankingPage />} />
+        <Route path="/ranking" element={<LegacyRankingRedirect />} />
         <Route
           path="/app"
           element={
@@ -36,6 +41,7 @@ const App = () => {
         >
           <Route index element={<Navigate to="catalogo" replace />} />
           <Route path="catalogo" element={<CatalogoPage />} />
+          <Route path="ranking" element={<RankingPage />} />
           <Route path="comerciar" element={<ComerciarPage />} />
           <Route path="portfolio" element={<PortfolioPage />} />
           <Route path="estrategia" element={<EstrategiaPage />} />

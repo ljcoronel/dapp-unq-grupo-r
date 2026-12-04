@@ -16,8 +16,8 @@
 
 **Purpose**: Confirm the feature inputs and existing implementation before changing routes or navigation
 
-- [ ] T001 Review the feature scope and constraints in `frontend/specs/005-integrate-ranking-navigation/plan.md` and `frontend/specs/005-integrate-ranking-navigation/spec.md`
-- [ ] T002 Confirm the existing route, layout, navigation, auth, and ranking components described by `frontend/specs/005-integrate-ranking-navigation/research.md`
+- [X] T001 Review the feature scope and constraints in `frontend/specs/005-integrate-ranking-navigation/plan.md` and `frontend/specs/005-integrate-ranking-navigation/spec.md`
+- [X] T002 Confirm the existing route, layout, navigation, auth, and ranking components described by `frontend/specs/005-integrate-ranking-navigation/research.md`
 
 ---
 
@@ -27,8 +27,8 @@
 
 **CRITICAL**: Complete these tasks before implementation across the user stories
 
-- [ ] T003 Run the existing baseline static checks with `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/package.json`
-- [ ] T004 [P] Preserve `frontend/src/pages/RankingPage.tsx`, `frontend/src/components/Ranking*.tsx`, ranking services, API modules, and backend contracts as unchanged implementation sources
+- [X] T003 Run the existing baseline static checks with `npm run lint`, `npm run typecheck`, and `npm run build` from `frontend/package.json`
+- [X] T004 [P] Preserve `frontend/src/pages/RankingPage.tsx`, `frontend/src/components/Ranking*.tsx`, ranking services, API modules, and backend contracts as unchanged implementation sources
 
 **Checkpoint**: Route/navigation changes can proceed without altering ranking domain logic or backend behavior
 
@@ -42,10 +42,10 @@
 
 ### Implementation for User Story 1
 
-- [ ] T005 [US1] Add a protected nested `/app/ranking` route rendering `frontend/src/pages/RankingPage.tsx` inside `frontend/src/components/AppLayout.tsx` in `frontend/src/App.tsx`
-- [ ] T006 [P] [US1] Add a visible “Ranking” destination and existing active `NavLink` styling in `frontend/src/components/Sidebar.tsx`
-- [ ] T007 [P] [US1] Add a visible React Router ranking entry in `frontend/src/pages/CatalogoPage.tsx`
-- [ ] T008 [US1] Verify `/app/ranking` remains inside the shared layout and that Home/sidebar destinations use SPA navigation in `frontend/src/App.tsx`, `frontend/src/components/AppLayout.tsx`, and `frontend/src/components/Sidebar.tsx`
+- [X] T005 [US1] Add a protected nested `/app/ranking` route rendering `frontend/src/pages/RankingPage.tsx` inside `frontend/src/components/AppLayout.tsx` in `frontend/src/App.tsx`
+- [X] T006 [P] [US1] Add a visible “Ranking” destination and existing active `NavLink` styling in `frontend/src/components/Sidebar.tsx`
+- [X] T007 [P] [US1] Add a visible React Router ranking entry in `frontend/src/pages/CatalogoPage.tsx`
+- [X] T008 [US1] Verify `/app/ranking` remains inside the shared layout and that Home/sidebar destinations use SPA navigation in `frontend/src/App.tsx`, `frontend/src/components/AppLayout.tsx`, and `frontend/src/components/Sidebar.tsx`
 
 **Checkpoint**: User Story 1 is complete and independently testable from Home and other `/app` destinations
 
@@ -59,9 +59,9 @@
 
 ### Implementation for User Story 2
 
-- [ ] T009 [US2] Replace the standalone `/ranking` route with a declarative history-replacement redirect to `/app/ranking` in `frontend/src/App.tsx`
-- [ ] T010 [US2] Append `location.search` unchanged to the `/app/ranking` redirect so repeated, blank, encoded, page, filter, and unknown parameters are preserved in `frontend/src/App.tsx`
-- [ ] T011 [US2] Verify the redirect does not parse or reconstruct query parameters and that `/ranking` is replaced rather than added to browser history in `frontend/src/App.tsx`
+- [X] T009 [US2] Replace the standalone `/ranking` route with a declarative history-replacement redirect to `/app/ranking` in `frontend/src/App.tsx`
+- [X] T010 [US2] Append `location.search` unchanged to the `/app/ranking` redirect so repeated, blank, encoded, page, filter, and unknown parameters are preserved in `frontend/src/App.tsx`
+- [X] T011 [US2] Verify the redirect does not parse or reconstruct query parameters and that `/ranking` is replaced rather than added to browser history in `frontend/src/App.tsx`
 
 **Checkpoint**: Legacy URLs resolve at `/app/ranking` with complete query-string preservation
 
@@ -75,9 +75,9 @@
 
 ### Implementation for User Story 3
 
-- [ ] T012 [US3] Update `frontend/src/components/ProtectedRoute.tsx` to record the complete requested internal location in React Router state, including `pathname`, `search`, and optional `hash`
-- [ ] T013 [US3] Update `frontend/src/pages/LoginPage.tsx` to return to the recorded requested location after successful sign-in and retain `/app/catalogo` when no location was recorded
-- [ ] T014 [US3] Confirm `frontend/src/pages/RankingPage.tsx` remains URL-backed through `useSearchParams` and add no route-specific ranking state or API changes
+- [X] T012 [US3] Update `frontend/src/components/ProtectedRoute.tsx` to record the complete requested internal location in React Router state, including `pathname`, `search`, and optional `hash`
+- [X] T013 [US3] Update `frontend/src/pages/LoginPage.tsx` to return to the recorded requested location after successful sign-in and retain `/app/catalogo` when no location was recorded
+- [X] T014 [US3] Confirm `frontend/src/pages/RankingPage.tsx` remains URL-backed through `useSearchParams` and add no route-specific ranking state or API changes
 - [ ] T015 [US3] Validate that existing filter, pagination, loading, error, empty, and responsive behavior remains available at `/app/ranking` using `frontend/specs/005-integrate-ranking-navigation/quickstart.md`
 
 **Checkpoint**: `/app/ranking` has inherited access behavior and retains ranking state, history, feedback, and responsive presentation
@@ -88,12 +88,12 @@
 
 **Purpose**: Complete static validation and manual acceptance checks across the integrated feature
 
-- [ ] T016 [P] Run `npm run lint` from `frontend/` and resolve all lint failures caused by the route and navigation changes
-- [ ] T017 [P] Run `npm run typecheck` from `frontend/` and resolve all TypeScript failures caused by the route and navigation changes
-- [ ] T018 [P] Run `npm run build` from `frontend/` and confirm the production bundle succeeds
+- [X] T016 [P] Run `npm run lint` from `frontend/` and resolve all lint failures caused by the route and navigation changes
+- [X] T017 [P] Run `npm run typecheck` from `frontend/` and resolve all TypeScript failures caused by the route and navigation changes
+- [X] T018 [P] Run `npm run build` from `frontend/` and confirm the production bundle succeeds
 - [ ] T019 Verify desktop and 320px navigation, legacy redirect query preservation, ranking feedback states, and session return behavior from `frontend/specs/005-integrate-ranking-navigation/quickstart.md`
 - [ ] T020 Verify browser Back/Forward across ranking filters, pagination, and `/app` destinations using `frontend/specs/005-integrate-ranking-navigation/quickstart.md`
-- [ ] T021 Confirm no files under ranking API/service/components or backend contracts were changed and no backend endpoints or ranking presentation were redesigned
+- [X] T021 Confirm no files under ranking API/service/components or backend contracts were changed and no backend endpoints or ranking presentation were redesigned
 
 ---
 
