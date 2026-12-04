@@ -1,28 +1,34 @@
-# Contrato de métricas de negocio
+# Contrato de metricas de negocio
 
 ## Endpoints existentes
 
-No se agregan rutas HTTP.
+No se agregan rutas HTTP ni se modifica el contrato OpenAPI de negocio.
 
-- `GET /actuator/prometheus`: público; exporta nombre, tipo, descripción y valor.
-- `GET /actuator/metrics/{nombre}`: requiere JWT.
-- `GET /actuator/metrics`: catálogo protegido con JWT.
-- `GET /actuator/health`: público.
-- `POST /quotes/scrape`: continúa público, sin JWT ni API Key.
+| Endpoint | Acceso vigente | Uso |
+|---|---|---|
+| `GET /actuator/prometheus` | Publico | Exporta las cuatro metricas para recoleccion. |
+| `GET /actuator/health` | Publico | Estado de salud existente. |
+| `GET /actuator/metrics` | JWT | Catalogo de medidores. |
+| `GET /actuator/metrics/{nombre}` | JWT | Detalle de una metrica. |
+| `POST /quotes/scrape` | Publico, sin JWT ni API Key | Inicio del scraping contado por instancia. |
 
-No modificar `SecurityConfig`.
+`SecurityConfig` permanece intacto. No se cambian permisos de rutas de negocio, JWT, API Key ni el resultado HTTP del endpoint de scraping.
 
-## Métricas
+## Metricas
 
-| Identificador Actuator | Identificador Prometheus | Tipo | Unidad | Semántica |
+| Identificador Actuator | Identificador Prometheus esperado | Tipo | Unidad | Semantica |
 |---|---|---|---|---|
-| `dapp.market.transactions.total` | `dapp_market_transactions_total` | Gauge | `transactions` | Operaciones de mercado completamente liquidadas, cada una contada una vez. |
-| `dapp.market.tokens.traded.total` | `dapp_market_tokens_traded_total` | Gauge | `tokens` | Unidades transferidas acumuladas en operaciones completamente liquidadas. |
-| `dapp.market.volume.traded.total` | `dapp_market_volume_traded_total` | Gauge | `credits` | Suma de cantidad por precio liquidado, calculada en decimal y expuesta como `double`. |
-| `dapp.scraping.executions.total` | `dapp_scraping_executions_total` | Counter | `executions` | Inicios válidos desde `POST /quotes/scrape` durante la vida de la instancia. |
+| `dapp.market.transactions.total` | `dapp_market_transactions_total` | Gauge | `transactions` | Cruces completamente ejecutados contados una vez mediante la fila de compra. |
+| `dapp.market.tokens.traded.total` | `dapp_market_tokens_traded_total` | Gauge | `tokens` | Suma de unidades de las filas compradoras ejecutadas. |
+| `dapp.market.volume.traded.total` | `dapp_market_volume_traded_total` | Gauge | `credits` | Suma decimal de cantidad por precio liquidado de las compras ejecutadas. |
+| `dapp.scraping.executions.total` | `dapp_scraping_executions_total` | Counter | `executions` | Inicios de `POST /quotes/scrape` desde que inicio la instancia. |
 
-Las descripciones y nombres normalizados deben verificarse contra la salida real del registry, especialmente la normalización del Counter.
+Cada metrica debe tener descripcion clara y unidad. Las tres metricas de mercado consultan `ordenes` con `estado = EJECUTADA` y `tipoOperacion = COMPRA`; los agregados vacios se informan como cero. El Counter se registra en `MetricsConfig` y solo `EndpointAuditAspect` lo incrementa al interceptar el request/metodo exacto, antes de continuar al scraping.
 
-## Errores y compatibilidad
+## Criterios de contrato
 
-Los fallos externos posteriores al inicio del scraping no revierten el incremento del Counter. La instrumentación no altera la respuesta HTTP ni otras reglas de acceso. El contrato OpenAPI existente debe seguir validando; estas métricas se documentan aquí y en la colección Postman porque no requieren nuevas rutas de negocio.
+- Confirmar nombres Actuator, normalizacion Prometheus, `HELP`, `TYPE`, descripcion, unidad y valores desde el registry real.
+- Confirmar que `/actuator/prometheus` y `/actuator/health` se leen sin JWT y que catalogo/detalle de metricas conservan autenticacion.
+- Confirmar que `POST /quotes/scrape` continua disponible sin credenciales y que un fallo posterior al inicio conserva el incremento.
+- Confirmar que solicitudes que no invocan el metodo (por ejemplo, parametros invalidos) no incrementan el Counter.
+- No crear rutas nuevas, modificar OpenAPI de negocio, ni alterar `SecurityConfig`.

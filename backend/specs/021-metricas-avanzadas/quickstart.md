@@ -1,35 +1,32 @@
-# Validación rápida: métricas avanzadas
+# Validacion rapida: metricas avanzadas
 
 ## Requisitos
 
 - JDK 25 y Docker disponibles para los tests con Testcontainers.
 - Ejecutar comandos desde `backend/`.
+- No se requiere un servidor externo de Prometheus/Grafana ni acceso en vivo a WhoScored.
 
-## Suite automatizada
+## Validacion automatizada
 
-1. Pruebas unitarias de métricas/aspecto: Counter inicial en cero, incremento único en scraping exitoso y fallido después del inicio, y ausencia de duplicados en agregados.
-2. Pruebas de integración PostgreSQL/Testcontainers:
-   - una operación con cantidades coincidentes se liquida completamente y crea un registro de ejecución;
-   - si la liquidez no cubre toda la cantidad de la orden, esta permanece pendiente sin transferencia ni cambio en las métricas;
-   - órdenes pendientes, canceladas o rechazadas quedan excluidas;
-   - una contraparte superusuario se incluye;
-   - conteo, tokens y volumen coinciden con la agregación decimal;
-   - el reinicio del contexto restaura los tres acumulados y reinicia el Counter.
-3. Pruebas E2E MockMvc: obtener jugadores mediante `POST /quotes/scrape` simulado, ejecutar órdenes, consultar Prometheus sin JWT y consultar métricas Actuator con JWT. Confirmar que seguridad no cambia.
-4. Verificar los contratos OpenAPI y Postman.
-5. Ejecutar toda la suite, incluyendo `ArchitectureRulesTest`:
+1. **Pruebas unitarias**: verificar los tres Gauge con resultados de repositorio conocidos, historico vacio y precision de volumen; comprobar que `EndpointAuditAspect` incrementa el Counter una vez solo para `QuoteControllerRest` en `POST /quotes/scrape`, tambien si `proceed()` falla despues del inicio.
+2. **Integracion PostgreSQL/Testcontainers**: consultar datos de ordenes persistidas y comprobar conteo, tokens y volumen usando solo filas `EJECUTADA` de compra. Incluir operaciones con proveedor superusuario y excluir ordenes pendientes/canceladas/rechazadas. Confirmar que el historico se recupera al recrear el contexto sin entidad, tabla ni backfill nuevos.
+3. **Datos de jugadores de prueba**: cuando una prueba de esta feature requiera jugadores, invocar `POST /quotes/scrape` con un sustituto local determinista en la frontera de scraping; obtener luego los jugadores persistidos por ese flujo. No insertar jugadores directamente desde fixtures de ordenes ni usar WhoScored en vivo.
+4. **E2E MockMvc**: verificar health y Prometheus sin JWT, catalogo/detalle Actuator con y sin JWT, scrape sin credenciales, incremento exacto del Counter ante un inicio efectivo y ausencia de incremento cuando la validacion evita invocar el metodo.
+5. **Contrato y arquitectura**: comprobar nombres, tipos, descripciones, unidades y nombres Prometheus normalizados; ejecutar `ArchitectureRulesTest`. Verificar que `SecurityConfig` y el contrato HTTP de negocio no cambian.
+6. Ejecutar la suite de backend:
 
 ```powershell
 .\gradlew test
 ```
 
-## Inspección manual opcional
+## Inspeccion opcional
 
-Con el backend y PostgreSQL activos:
+Con backend y PostgreSQL activos:
 
-- Consultar `/actuator/prometheus` sin JWT y confirmar los cuatro nombres, HELP/TYPE y valores.
-- Consultar cada `/actuator/metrics/{nombre}` con JWT y confirmar nombre, descripción, unidad y valor.
-- Comprobar `401` para detalles sin JWT; confirmar acceso público a `/actuator/health` y `POST /quotes/scrape` sin credenciales.
-- Reiniciar la aplicación: los tres gauges conservan el acumulado y el Counter vuelve a cero.
+- Leer `/actuator/prometheus` sin JWT y confirmar los tres gauges y el Counter con sus valores.
+- Leer `/actuator/metrics/{nombre}` con JWT y verificar descripciones y unidades.
+- Confirmar `401` para catalogo/detalle sin JWT, y acceso publico a health, Prometheus y `POST /quotes/scrape`.
+- Crear/reiniciar el contexto con ordenes ejecutadas persistidas: los tres Gauge deben reflejar el mismo acumulado; el Counter de scraping debe volver a cero en una instancia nueva.
+- Probar una solicitud con parametros invalidos y confirmar que no se incremento el Counter; provocar un fallo posterior al inicio y confirmar que el incremento permanece.
 
-No utilizar WhoScored en vivo durante las pruebas automatizadas.
+No se deben realizar llamadas a WhoScored en vivo durante las pruebas automatizadas.

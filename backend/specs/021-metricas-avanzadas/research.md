@@ -1,30 +1,30 @@
-# Investigación y decisiones
+# Investigacion y decisiones
 
-## Persistencia y liquidaciones
+## Agregados transaccionales desde ordenes existentes
 
-- **Decisión**: registrar una entidad de ejecución por operación completa y agregar las métricas desde ese registro.
-- **Rationale**: cada cruce actual actualiza ambas órdenes; agregar las filas de órdenes duplicaría el conteo, los tokens y el volumen. La liquidación exige que ambas órdenes cubran la cantidad completa; de lo contrario, la orden permanece pendiente y no se transfieren activos.
-- **Alternativas consideradas**: agregar directamente las filas de órdenes ejecutadas. Se descarta porque representa dos veces cada operación y duplicaría el conteo, los tokens y el volumen.
-- **Atomicidad**: la fila de ejecución y los cambios de órdenes, saldos y tenencias se confirman en la transacción de liquidación.
-- **Histórico**: usar la inicialización SQL ya configurada y diferida hasta después del DDL JPA; un marcador de versión ejecuta el backfill de pares históricos una sola vez y previene su repetición en reinicios.
+- **Decision**: consultar las filas de `OrdenEntity` cuyo estado sea `EJECUTADA` y cuyo tipo sea `COMPRA`, exponiendo los agregados a traves de `JpaOrdenEntityRepository` y `OrdenRepository`.
+- **Evidencia**: `MetricsConfig` ya crea el Gauge `dapp.registered.users.total` usando un metodo de repositorio. `OrdenEntity` contiene `tipoOperacion`, `cantidad` (`Integer`), `precioLiquidado` (`BigDecimal`) y `estado`. El flujo de ordenes persiste ambas partes de un cruce como ejecutadas.
+- **Rationale**: seleccionar solo compras cuenta cada cruce una vez sin persistir otra representacion ni tocar la liquidacion.
+- **Agregados**: `COUNT` para cruces, `SUM(cantidad)` para tokens y `SUM(cantidad * precioLiquidado)` para volumen; resolver el historial vacio como cero.
+- **Alternativas descartadas**: sumar ambos lados de `ordenes` duplicaria todas las metricas. Crear entidad, tabla o backfill duplicaria informacion y no es necesario para reconstruir el total desde el estado persistido.
 
-## Agregación Micrometer/PostgreSQL
+## Registro de Gauge con Micrometer
 
-- **Decisión**: extender `MetricsConfig` con tres gauges respaldados por consultas de persistencia sobre las ejecuciones.
-- **Rationale**: PostgreSQL es fuente de verdad durable; el recálculo por agregación restaura automáticamente los acumulados tras un reinicio.
-- **Agregados**: `COUNT(*)`, `COALESCE(SUM(cantidad), 0)` y `COALESCE(SUM(cantidad * precio_liquidado), 0)`.
-- **Precisión**: conservar el volumen como `BigDecimal` en consulta/acumulación y convertirlo a `double` solo al exponer el gauge.
-- **Alternativa descartada**: counters de memoria incrementados al liquidar, porque se perdería el histórico tras reinicios.
+- **Decision**: registrar tres Gauge en `MetricsConfig`, enlazados a consultas del repositorio. Mantener el volumen en `BigDecimal` en persistencia y convertirlo a `double` solo en la funcion de lectura del Gauge.
+- **Rationale**: las consultas a la base son el patron existente para valores historicos; la lectura devuelve inmediatamente los acumulados actuales y sobrevive reinicios sin counters en memoria para transacciones.
+- **Alternativa descartada**: actualizar counters al liquidar acoplaria la metrica al servicio de negocio prohibido y perderia historico al reiniciar.
 
-## Instrumentación de scraping
+## Conteo AOP de scraping
 
-- **Decisión**: registrar el Counter Micrometer en `MetricsConfig` e incrementarlo en `EndpointAuditAspect` al entrar al método REST de `POST /quotes/scrape`, antes de continuar hacia el servicio y la comunicación externa.
-- **Rationale**: la instrumentación transversal se centraliza en AOP, cuenta éxitos y fallos posteriores de integración, y no incluye otros callers del servicio.
-- **Alcance**: solo ese endpoint, como confirmó el usuario. El binding/validación HTTP precede a la ejecución del método, por lo que las solicitudes que no llegan a iniciarlo no cuentan. El counter reinicia en cero por instancia.
-- **Alternativas descartadas**: instrumentar el controlador mezcla la preocupación transversal con el endpoint; instrumentar `WhoScoredScrapingService` incluiría otros llamadores como recálculos.
+- **Decision**: registrar `dapp.scraping.executions.total` como `Counter` en `MetricsConfig` e inyectarlo a `EndpointAuditAspect`. Incrementar antes de `proceed()` solo si la invocacion interceptada corresponde al metodo `scrape` de `QuoteControllerRest` y al request `POST /quotes/scrape`.
+- **Rationale**: el metodo del controlador es el limite observable del inicio efectivo. El incremento previo a la continuacion permanece si el scraping falla posteriormente. Binding/validacion que impide invocar el metodo no incrementa el contador.
+- **Alternativas descartadas**: modificar el controlador duplica instrumentacion transversal; instrumentar `WhoScoredScrapingService` incluiria llamadores ajenos al endpoint publico. No se modifica esa clase.
+- **Ciclo de vida**: el `Counter` es local al registry de la instancia y arranca en cero al iniciar una instancia nueva.
 
-## Scraping en pruebas y contratos
+## Pruebas, scraping y seguridad
 
-- **Decisión**: las pruebas que necesiten jugadores invocan `/quotes/scrape` o simulan su flujo con el servicio mockeado y persistencia de datos de prueba. La suite no depende de la fuente WhoScored en vivo.
-- **Rationale**: scraping es la vía exclusiva para obtener jugadores; los fixtures no deben crear jugadores por fuera de ese flujo.
-- **OpenAPI**: no se agregan rutas, parámetros o respuestas; verificar que el OpenAPI existente no tenga regresiones. El contrato de nombres, tipos, unidades y permisos de Actuator queda en `contracts/actuator-metrics.md` y en Postman.
+- **Decision**: las pruebas que requieren jugadores invocan `POST /quotes/scrape` con un sustituto local determinista para producir/persistir el catalogo de prueba; no construyen jugadores manualmente en las pruebas de ordenes ni usan la fuente WhoScored en vivo.
+- **Rationale**: mantiene el flujo de provision de jugadores alineado con el requisito, a la vez que evita red externa e inestabilidad. No requiere cambiar `WhoScoredScrapingService`.
+- **Pruebas**: cubrir consulta de agregados con PostgreSQL/Testcontainers, lectura de gauges y filtro AOP con pruebas unitarias, canales Actuator/Prometheus mediante MockMvc, contrato de nombres/tipos/descripciones/unidades y `ArchitectureRulesTest`.
+- **Seguridad**: no hay endpoints nuevos. Se conservan sin cambios `SecurityConfig`, el acceso publico a health/Prometheus y scrape, y el acceso JWT a `/actuator/metrics` y su detalle.
+- **Contrato HTTP**: no se modifican rutas ni OpenAPI de negocio; el contrato de observabilidad documenta las cuatro metricas y sus permisos.

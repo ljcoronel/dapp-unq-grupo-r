@@ -1,45 +1,44 @@
-# Implementation Plan: Métricas de negocio ampliadas
+# Plan de implementacion: metricas avanzadas
 
-**Branch**: `021-metricas-avanzadas` | **Date**: 2026-12-03 | **Spec**: [spec.md](./spec.md)
+**Branch de trabajo**: `feature/mas-metricas` | **Fecha**: 2026-12-04 | **Spec**: [spec.md](./spec.md)
 
-**Input**: `backend/specs/021-metricas-avanzadas/spec.md`
+**Entrada**: `backend/specs/021-metricas-avanzadas/spec.md` y los requisitos de alcance confirmados para esta revision.
 
-## Summary
+## Resumen
 
-Incorporar tres acumulados durables de operaciones liquidadas y un counter por instancia para inicios de `POST /quotes/scrape`, preservando las capas y reglas de acceso. El mercado liquida cada orden solo por su cantidad completa; si no hay liquidez suficiente, la orden permanece pendiente sin transferencia. Para evitar duplicar las métricas por las dos órdenes participantes, el diseño agrega un registro por operación completa y reconstruye una sola vez el histórico. `MetricsConfig` expone gauges mediante agregaciones PostgreSQL, mientras el aspecto REST centralizado cuenta el inicio del endpoint de scraping.
+Exponer cuatro metricas de negocio sin alterar el flujo de ordenes ni agregar persistencia: tres `Gauge` consultaran agregados de solo lectura sobre las ordenes existentes en estado `EJECUTADA`, filtrando `tipoOperacion = COMPRA` para contar cada cruce una sola vez; un `Counter` por instancia registrara el inicio de `POST /quotes/scrape`. `MetricsConfig` registrara los medidores y `EndpointAuditAspect` incrementara el contador exclusivamente al interceptar la ejecucion de `QuoteControllerRest.scrape`.
 
-## Technical Context
+No se crearan entidades ni tablas, no se incorporara backfill y no se cambiara codigo de dominio, servicios de ordenes, controladores, `WhoScoredScrapingService` o `SecurityConfig`. El matching y la liquidacion existentes permaneceran intactos.
 
-**Language/Version**: Java 25  
-**Primary Dependencies**: Spring Boot 4, Spring Data JPA, Micrometer, `micrometer-registry-prometheus`, Actuator, Spring AOP/AspectJ  
-**Storage**: PostgreSQL; Hibernate `ddl-auto=update`; `schema.sql` se ejecuta después de JPA mediante `spring.jpa.defer-datasource-initialization=true`  
-**Testing**: JUnit 5, Mockito, Testcontainers PostgreSQL, MockMvc, ArchUnit  
-**Target Platform**: Servicio backend Spring Boot en el monorepo  
-**Project Type**: Backend web/API  
-**Performance Goals**: No se especifica un SLO; mantener agregaciones en PostgreSQL y evitar lógica de métricas en controladores  
-**Constraints**: Persistir solo operaciones liquidadas por su cantidad completa; precisión decimal en PostgreSQL hasta la conversión a `double` requerida por Micrometer; counter de scraping en memoria por instancia; no cambiar `SecurityConfig`, rutas ni respuestas existentes
+## Contexto tecnico
 
-**Scale/Scope**: Cuatro métricas de negocio y ejecución estricta de órdenes completas todo o nada; no se incorporan golden metrics técnicas ni Prometheus/Grafana externos
+**Lenguaje/version**: Java 25
+**Dependencias principales**: Spring Boot 4, Spring Data JPA, Micrometer, Actuator, `micrometer-registry-prometheus`, Spring AOP, ArchUnit
+**Persistencia**: PostgreSQL; tabla existente `ordenes` y entidad `OrdenEntity`
+**Pruebas**: JUnit 5, Mockito, Testcontainers PostgreSQL, MockMvc, pruebas de contrato y `ArchitectureRulesTest`
+**Plataforma**: backend Spring Boot del monorepo
+**Tipo de proyecto**: servicio web/API
+**Metas de rendimiento**: sin SLO especificado; usar agregados SQL y no cargar ordenes para calcular metricas
+**Restricciones**: cambios de lectura solamente en persistencia para metricas; sin entidad/tabla adicional; conservar exactitud decimal del agregado de volumen hasta la conversion requerida por Micrometer; contador solo en memoria por instancia; mantener intactos los componentes excluidos y las reglas de seguridad
+**Alcance**: tres metricas transaccionales historicas, una metrica de ejecuciones de scraping y sus pruebas/documentacion; sin endpoints nuevos ni infraestructura externa de Prometheus/Grafana
 
-## Constitution Check
+## Verificacion constitucional
 
-*GATE: Checked before research and after design.*
-
-| Principio / gate | Resultado | Aplicación |
+| Principio | Resultado | Aplicacion |
 |---|---|---|
-| Monorepo y capas | PASS | La configuración consume agregaciones de persistencia; el controlador no consulta repositorios ni calcula métricas. |
-| Dominio aislado | PASS | El modelo de ejecución sigue siendo Java puro; JPA/Micrometer permanecen en persistencia/configuración. |
-| Paquetes y sufijos | PASS | Entidades en `persistence` con sufijo `Entity`; repositorios terminados en `Repository`; servicios con sufijo `Service`. |
-| Calidad de pruebas | PASS | Pruebas unitarias, integración con PostgreSQL real, E2E MockMvc separado y `ArchitectureRulesTest`. |
-| Auditoría/salvaguardas AOP | PASS | El contador se incrementa en el aspecto centralizado, sin instrumentación duplicada en el controlador. |
-| Seguridad | PASS | No modificar `SecurityConfig`; conservar acceso público/protegido actual y `/quotes/scrape` sin autenticación/API Key. |
-| Entregables | PASS | Actualizar Postman; verificar OpenAPI y contratos de observabilidad. |
+| Monorepo y capas | PASS | `MetricsConfig` consume el repositorio de ordenes existente, sin llevar calculos a controladores o servicios de negocio. |
+| Aislamiento del dominio | PASS | No se modifican clases bajo `model/order`; Micrometer y JPA permanecen fuera del dominio. |
+| Persistencia y convenciones | PASS | Se agregan consultas de lectura a los repositorios existentes; no hay entidad ni tabla nueva. |
+| Pruebas | PASS | Se cubren unidad, PostgreSQL/Testcontainers, E2E MockMvc, contrato y `ArchitectureRulesTest`. |
+| Auditoria centralizada | PASS | El `Counter` se incrementa solo en `EndpointAuditAspect` al comenzar el endpoint indicado. |
+| Seguridad | PASS | `SecurityConfig`, JWT, API Key y respuestas/rutas existentes no se alteran. |
+| Entregables | PASS | Se actualizan el contrato de observabilidad y la guia de validacion. No hay endpoint nuevo que requiera un cambio de Postman. |
 
-No hay violaciones constitucionales que requieran justificación.
+No hay violaciones constitucionales que requieran justificacion.
 
-## Project Structure
+## Estructura del proyecto
 
-### Documentation (this feature)
+### Documentacion de esta feature
 
 ```text
 backend/specs/021-metricas-avanzadas/
@@ -51,58 +50,58 @@ backend/specs/021-metricas-avanzadas/
 └── quickstart.md
 ```
 
-### Source Code
+### Codigo y pruebas previstos para implementacion
 
 ```text
 backend/app/src/main/java/com/dappunq/
-├── aspect/EndpointAuditAspect.java
 ├── config/MetricsConfig.java
-├── persistence/order/
-│   ├── OrdenEntity.java
-│   ├── JpaOrdenEntityRepository.java
-│   ├── OrdenRepository.java
-│   └── nueva entidad/repositorio de ejecuciones
-└── service/order/
-    ├── OrderMatchingService.java
-    ├── OrderSettlementService.java
-    └── OrderAssetService.java
+├── aspect/EndpointAuditAspect.java
+└── persistence/order/
+    ├── JpaOrdenEntityRepository.java
+    ├── OrdenRepository.java
+    └── OrdenRepositoryImpl.java
 
 backend/app/src/test/java/com/dappunq/
-├── unit/
-├── integration/order/
-└── e2e/
+├── aspect/EndpointAuditAspectTest.java
+├── config/MetricsConfigTest.java
+├── integration/order/OrderMetricsIntegrationTest.java
+├── e2e/ActuatorMetricsE2ETest.java
+├── contract/ActuatorMetricsContractTest.java
+└── architecture/ArchitectureRulesTest.java
 ```
 
-**Structure Decision**: Backend web existente en `backend/app`; documentación de feature en `backend/specs/021-metricas-avanzadas`. Las pruebas MockMvc permanecen en `e2e`; las de repositorio/servicios en `integration`.
+**Decision de estructura**: mantener la configuracion de medidores en `config`, la instrumentacion transversal en el aspecto existente, y los agregados en las interfaces/implementacion de persistencia existentes. Las pruebas E2E permanecen en `e2e`; las de base de datos en `integration`.
 
-## Implementation Sequence
+## Secuencia de implementacion
 
-1. Persistir una ejecución por operación completa y preparar un backfill único del histórico de pares de órdenes ejecutadas.
-2. Mantener el matching y la liquidación bajo la regla todo o nada: ejecutar la cantidad completa o conservar la orden pendiente, con reservas y escrituras atómicas.
-3. Agregar consultas de agregación en persistencia y gauges de `MetricsConfig`.
-4. Registrar el Counter e incrementarlo desde `EndpointAuditAspect` exclusivamente al entrar en `POST /quotes/scrape`.
-5. Añadir pruebas focalizadas; cargar jugadores de prueba invocando o simulando el scraping, nunca desde un fixture manual de órdenes.
-6. Actualizar Postman, verificar contrato OpenAPI y ejecutar `./gradlew test`, incluido ArchUnit.
+1. Agregar metodos de consulta de solo lectura a `JpaOrdenEntityRepository` y exponerlos a `MetricsConfig` mediante `OrdenRepository`/`OrdenRepositoryImpl`.
+2. Calcular conteo, unidades y volumen exclusivamente sobre filas con `estado = EJECUTADA` y `tipoOperacion = COMPRA`. Usar `COUNT`, `SUM(cantidad)` y `SUM(cantidad * precioLiquidado)`, con resultados vacios equivalentes a cero. Mantener el calculo monetario decimal hasta su conversion a `double` para el Gauge.
+3. Registrar los tres Gauge en `MetricsConfig`, siguiendo el patron existente de `dapp.registered.users.total`; consultar de nuevo el agregado al leer el medidor para reflejar el historico persistido y nuevas liquidaciones.
+4. Registrar `dapp.scraping.executions.total` como `Counter` en `MetricsConfig` y proveerlo al aspecto. En `EndpointAuditAspect`, incrementarlo una sola vez antes de `proceed()` unicamente cuando se intercepta `POST /quotes/scrape` en `QuoteControllerRest.scrape`.
+5. Agregar pruebas unitarias, de integracion PostgreSQL/Testcontainers, E2E MockMvc, de contrato y ejecutar `ArchitectureRulesTest`. En las pruebas de esta feature que necesiten jugadores, obtenerlos invocando el flujo `POST /quotes/scrape` con un sustituto determinista del scraping; no crear jugadores directamente en los fixtures de ordenes ni depender de WhoScored en vivo.
+6. Verificar los nombres, unidades, descripciones, valores y permisos desde las respuestas Actuator/Prometheus. No modificar `SecurityConfig` ni los contratos de endpoints existentes.
 
-## Important Decisions
+## Decisiones importantes
 
-- **Ejecución completa**: registrar una operación solo cuando las órdenes contrapuestas cubren la cantidad total; si no, no transferir activos ni cambiar los acumulados y mantener la orden pendiente.
-- **Legacy totals**: ejecutar el backfill después del DDL JPA mediante el mecanismo SQL existente, con marcador de versión que impida reimportar en cada reinicio.
-- **Scraping counter scope**: contar solo inicios válidos del endpoint `POST /quotes/scrape`, no llamadores de scraping por recalculo o planificación.
-- **OpenAPI**: no hay rutas nuevas; mantener el OpenAPI existente y documentar Actuator en el contrato de observabilidad y Postman.
-- **Tests needing players**: obtener jugadores por el flujo real o simulado de scraping, sin depender de WhoScored en vivo.
+- **Un cruce contado una vez**: cada cruce liquidado existente deja una fila compradora y una vendedora ejecutadas. El filtro de compras selecciona un solo lado. Los casos con liquidez del superusuario quedan incluidos si su orden compradora ejecutada pertenece a ese lado.
+- **Fuente historica**: las ordenes ejecutadas existentes son la fuente de verdad; los Gauge se recalculan por consulta y no necesitan inicializacion, backfill, marcador ni estado duplicado.
+- **Volumen**: se agrega `cantidad * precioLiquidado` en decimal desde la persistencia, una vez por orden compradora ejecutada; se convierte a `double` solamente al publicar el Gauge.
+- **Ambito del contador**: solo la entrada efectiva al metodo de `POST /quotes/scrape` se cuenta. El incremento ocurre antes de continuar al scraping, por lo que un fallo posterior no lo revierte; solicitudes rechazadas antes de invocar el metodo no cuentan.
+- **Aislamiento de pruebas**: los tests de ordenes que necesitan jugadores pasan por el flujo de scraping con una respuesta/sustituto local determinista; no se cambia `WhoScoredScrapingService` ni se usa la fuente externa en pruebas automatizadas.
+- **Compatibilidad HTTP**: no se agregan rutas. Se mantienen los permisos vigentes: health y Prometheus publicos, catalogo/detalle Actuator protegidos y scrape publico.
+- **Alcance documental**: `tasks.md` es un artefacto de la fase `/speckit-tasks` y todavia contiene tareas anteriores que proponen entidad, cambios de dominio y servicios. Debe regenerarse con esa fase antes de implementar para que no contradiga este plan.
 
-## Risks and Mitigations
+## Riesgos y mitigaciones
 
-| Riesgo | Mitigación |
+| Riesgo | Mitigacion |
 |---|---|
-| Contar por duplicado las órdenes compradora/vendedora históricas | Emparejar cada ejecución una vez en backfill; verificar importación única y reinicios. |
-| Desajuste entre órdenes, activos y acumulados durante una liquidación completa | Actualizar las órdenes, activos y registro de ejecución dentro de la misma transacción; probar concurrencia y cancelaciones. |
-| Nombres Prometheus normalizados de forma inesperada | Verificar nombres, HELP/TYPE, unidad y valor exactos desde el registry real. |
-| Flakiness por integración externa | Mockear/simular scraping en E2E y cargar fixtures mediante esa vía. |
+| Contar ambas filas del cruce | Filtrar por `tipoOperacion = COMPRA` y probar cruces normales y con superusuario. |
+| Incluir ordenes pendientes o canceladas | Aplicar explicitamente `estado = EJECUTADA` en cada agregado y probar estados excluidos. |
+| Agregado vacio o volumen sin precision | Probar cero para historial vacio y comparar un volumen decimal conocido en PostgreSQL antes de conversion a `double`. |
+| Contador incrementado por otra ruta o varias veces | Acotar el punto de incremento al metodo y request exactos; probar `recalculate`, requests invalidas, exito y fallo posterior. |
+| Cambiar accidentalmente seguridad o resultado HTTP | No editar `SecurityConfig` ni controladores; mantener verificaciones MockMvc de acceso y respuesta. |
+| Datos de jugadores inestables o externos en pruebas | Pasar por el endpoint de scraping con sustituto determinista del flujo, sin red externa. |
 
-## Complexity Tracking
+## Seguimiento de complejidad
 
-No se identifican violaciones constitucionales ni complejidad adicional que requiera justificación.
-
-**Branch**: Spec Kit resolvió `021-metricas-avanzadas`. El checkout al momento de planificar es `feature/mas-metricas`; no se cambió la rama.
+No se agregan modulos, entidades, tablas ni servicios de negocio. No se identifican violaciones constitucionales ni complejidad adicional que requiera justificacion.
