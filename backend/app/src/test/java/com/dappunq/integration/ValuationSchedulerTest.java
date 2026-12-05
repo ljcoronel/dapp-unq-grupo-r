@@ -31,12 +31,12 @@ class ValuationSchedulerTest {
 
     @Test
     void delegaAlServicioDeValuacionSemanalConTipoDominical() {
-        when(weeklyValuationService.execute(eq(ExecutionType.DOMINICAL)))
+        when(weeklyValuationService.execute(ExecutionType.DOMINICAL))
                 .thenReturn(new RecalculationSummary("COMPLETED", 50, 10, Instant.now()));
 
         valuationScheduler.executeWeeklyValuation();
 
-        verify(weeklyValuationService).execute(eq(ExecutionType.DOMINICAL));
+        verify(weeklyValuationService).execute(ExecutionType.DOMINICAL);
     }
 
     @Test

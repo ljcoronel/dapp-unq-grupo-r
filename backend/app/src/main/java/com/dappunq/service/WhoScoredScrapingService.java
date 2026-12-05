@@ -33,7 +33,7 @@ public class WhoScoredScrapingService implements ScrapingService {
     @Override
     public void scrape(String numberOfPlayers) {
         validateNumberOfPlayers(numberOfPlayers);
-        String URL = "https://www.whoscored.com/statisticsfeed/1/getplayerstatistics?category=summary&subcategory=all&statsAccumulationType=" +
+        String url = "https://www.whoscored.com/statisticsfeed/1/getplayerstatistics?category=summary&subcategory=all&statsAccumulationType=" +
             "0&isCurrent=true&playerId=&teamIds=&matchId=&stageId=&tournamentOptions=2,3,4,5,22&sortBy=Rating&sortAscending=&age=" +
             "&ageComparisonType=&appearances=&appearancesComparisonType=&field=Overall&nationality=&positionOptions=&timeOfTheGameEnd=" +
             "&timeOfTheGameStart=&isMinApp=true&page=&includeZeroValues=&numberOfPlayersToPick=" + numberOfPlayers + "&incPens=";
@@ -46,7 +46,7 @@ public class WhoScoredScrapingService implements ScrapingService {
                 .setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"));
 
             Page page = context.newPage();
-            page.navigate(URL);
+            page.navigate(url);
 
             ObjectMapper mapper = new ObjectMapper();
             String json = page.textContent("body");

@@ -66,13 +66,13 @@ public class EndpointAuditAspect {
                 String operation = resolveOperation(joinPoint);
                 Object parameters = resolveParameters(joinPoint);
                 AUDIT_LOG.info("<{}, {}, {}, {}, {}>",
-                        timestamp.toString(), user, operation, parameters, durationMs);
-            } catch (RuntimeException | Error loggingFailure) {
+                        timestamp, user, operation, parameters, durationMs);
+            } catch (RuntimeException | Error _) {
                 try {
                     AUDIT_LOG.info("<{}, {}, {}, [PARAMETROS NO DISPONIBLES], {}>",
                             timestamp, "anonymous", "operacion no disponible",
                             Math.max(0L, durationMs));
-                } catch (RuntimeException | Error ignored) {
+                } catch (RuntimeException | Error _) {
                     // Audit failures must never replace the endpoint result or exception.
                 }
             }
@@ -141,7 +141,7 @@ public class EndpointAuditAspect {
                 }
             }
             return redactJson(objectMapper.valueToTree(parameters));
-        } catch (RuntimeException | Error exception) {
+        } catch (RuntimeException | Error _) {
             return "[PARAMETROS NO DISPONIBLES]";
         }
     }
@@ -163,12 +163,11 @@ public class EndpointAuditAspect {
             return enumValue.name();
         }
         if (value.getClass().isArray()) {
-            Object[] array = java.lang.reflect.Array.getLength(value) == 0
+            return java.lang.reflect.Array.getLength(value) == 0
                     ? new Object[0]
                     : java.util.stream.IntStream.range(0, java.lang.reflect.Array.getLength(value))
                     .mapToObj(i -> java.lang.reflect.Array.get(value, i))
                     .toArray(Object[]::new);
-            return array;
         }
         return value;
     }
