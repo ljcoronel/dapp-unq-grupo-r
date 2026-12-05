@@ -71,7 +71,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"nuevoUsuario\",\"password\":\"secreto123\"}"
+              "raw": "{\"nombre\":\"nuevoUsuario\",\"email\":\"usuario@example.com\",\"password\":\"secreto123\"}"
             },
             "url": "{{baseUrl}}/register"
           }

@@ -331,9 +331,23 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        UserRequest: {
+        LoginRequest: {
             /** @example usuario1 */
             nombre: string;
+            /**
+             * Format: password
+             * @example secreto123
+             */
+            password: string;
+        };
+        RegistrationRequest: {
+            /** @example usuario1 */
+            nombre: string;
+            /**
+             * Format: email
+             * @example usuario@example.com
+             */
+            email: string;
             /**
              * Format: password
              * @example secreto123
@@ -617,7 +631,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UserRequest"];
+                "application/json": components["schemas"]["LoginRequest"];
             };
         };
         responses: {
@@ -643,7 +657,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UserRequest"];
+                "application/json": components["schemas"]["RegistrationRequest"];
             };
         };
         responses: {
