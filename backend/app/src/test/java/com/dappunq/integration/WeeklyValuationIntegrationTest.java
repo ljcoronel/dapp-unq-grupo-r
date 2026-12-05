@@ -133,10 +133,8 @@ class WeeklyValuationIntegrationTest {
         strategyConfigRepository.save(new StrategyConfigEntity(user2, StrategyType.ESTRATEGIA_B, mapper.write(weightsB), StrategyStatus.PENDIENTE, Instant.now()));
 
         // Holdings
-        // TODO: no debería permitirse que haya más de 100 tokens por jugador. ¿Usar Service?
         holdingRepository.save(new HoldingEntity(user1, player, 100));
         holdingRepository.save(new HoldingEntity(user2, player, 100));
-        // TODO: no debería permitirse que un usuario común tenga un Holding sin Estrategia configurada. ¿Usar Service?
         holdingRepository.save(new HoldingEntity(userWithoutStrategy, player, 100));
 
         // Valuation

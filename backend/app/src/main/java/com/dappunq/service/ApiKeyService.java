@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
@@ -37,16 +38,16 @@ public class ApiKeyService {
         ApiKeyEntity existing = apiKeyRepository.findByPermissionForUpdate(SCRAPING_PERMISSION).orElse(null);
 
         if (existing == null) {
-            ApiKeyEntity created = new ApiKeyEntity(SCRAPING_PERMISSION, keyHash, true, LocalDateTime.now(), LocalDateTime.now());
+            ApiKeyEntity created = new ApiKeyEntity(SCRAPING_PERMISSION, keyHash, true, LocalDateTime.now(ZoneOffset.UTC), LocalDateTime.now(ZoneOffset.UTC));
             apiKeyRepository.save(created);
             return plainKey;
         }
 
         existing.setKeyHash(keyHash);
         existing.setActive(true);
-        existing.setUpdatedAt(LocalDateTime.now());
+        existing.setUpdatedAt(LocalDateTime.now(ZoneOffset.UTC));
         if (existing.getCreatedAt() == null) {
-            existing.setCreatedAt(LocalDateTime.now());
+            existing.setCreatedAt(LocalDateTime.now(ZoneOffset.UTC));
         }
 
         ApiKeyEntity saved = apiKeyRepository.save(existing);
