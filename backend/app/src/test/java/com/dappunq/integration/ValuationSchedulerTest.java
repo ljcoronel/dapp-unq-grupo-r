@@ -16,7 +16,6 @@ import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -31,12 +30,12 @@ class ValuationSchedulerTest {
 
     @Test
     void delegaAlServicioDeValuacionSemanalConTipoDominical() {
-        when(weeklyValuationService.execute(eq(ExecutionType.DOMINICAL)))
+        when(weeklyValuationService.execute(ExecutionType.DOMINICAL))
                 .thenReturn(new RecalculationSummary("COMPLETED", 50, 10, Instant.now()));
 
         valuationScheduler.executeWeeklyValuation();
 
-        verify(weeklyValuationService).execute(eq(ExecutionType.DOMINICAL));
+        verify(weeklyValuationService).execute(ExecutionType.DOMINICAL);
     }
 
     @Test

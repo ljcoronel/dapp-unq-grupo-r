@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -184,11 +185,7 @@ class UserTest {
         @Test
         @DisplayName("User should not implement Spring Security UserDetails")
         void userShouldNotImplementUserDetails() {
-            Class<?>[] interfaces = User.class.getInterfaces();
-            boolean implementsUserDetails = Arrays.stream(interfaces)
-                    .anyMatch(i -> i.getName().equals("org.springframework.security.core.userdetails.UserDetails"));
-
-            assertThat(implementsUserDetails).isFalse();
+            assertThat(UserDetails.class.isAssignableFrom(User.class)).isFalse();
         }
 
         @Test
@@ -212,7 +209,7 @@ class UserTest {
             User user2 = new User(1L, "usuario", "hash2");
 
             assertThat(user1).isEqualTo(user2);
-            assertThat(user1.hashCode()).isEqualTo(user2.hashCode());
+            assertThat(user1.hashCode()).hasSameHashCodeAs(user2.hashCode());
         }
 
         @Test
@@ -222,8 +219,7 @@ class UserTest {
             User user2 = new User(2L, "usuario1", "hash");
             User user3 = new User(1L, "usuario2", "hash");
 
-            assertThat(user1).isNotEqualTo(user2);
-            assertThat(user1).isNotEqualTo(user3);
+            assertThat(user1).isNotEqualTo(user2).isNotEqualTo(user3);
         }
     }
 }

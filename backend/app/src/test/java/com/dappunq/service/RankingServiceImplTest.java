@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.times;
 
 class RankingServiceImplTest {
     @Test
@@ -25,7 +26,7 @@ class RankingServiceImplTest {
 
         assertSame(primera, service.consultar(filtros));
         assertSame(segunda, service.consultar(filtros));
-        verify(repository, org.mockito.Mockito.times(2)).buscar(filtros);
+        verify(repository, times(2)).buscar(filtros);
     }
 
     @Test

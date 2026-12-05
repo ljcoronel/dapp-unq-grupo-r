@@ -21,7 +21,7 @@ public class ValuationPersistenceMapper {
     public String write(Map<Metric, BigDecimal> m) {
         try {
             return mapper.writeValueAsString(m);
-        } catch (Exception e) {
+        } catch (Exception _) {
             throw new ValuationDomainException("Pesos invalidos");
         }
     }
@@ -30,7 +30,7 @@ public class ValuationPersistenceMapper {
         try {
             return mapper.readValue(s, new TypeReference<>() {
             });
-        } catch (Exception e) {
+        } catch (Exception _) {
             throw new ValuationDomainException("Pesos invalidos");
         }
     }

@@ -39,7 +39,7 @@ public class JwtService {
     public String extractUsername(String token) {
         try {
             return parseAllClaims(token).getSubject();
-        } catch (Exception ex) {
+        } catch (Exception _) {
             return null;
         }
     }
@@ -54,7 +54,7 @@ public class JwtService {
             return username != null
                     && username.equals(userDetails.getUsername())
                     && !isTokenExpired(token);
-        } catch (Exception ex) {
+        } catch (Exception _) {
             return false;
         }
     }
