@@ -20,7 +20,7 @@ Un usuario que ya realizó al menos una compra invita a otra persona ingresando 
 
 **Acceptance Scenarios**:
 
-1. **Given** un usuario que ya ejecutó al menos una compra, **When** envía una invitación con una dirección de correo de formato válido, **Then** la plataforma registra la dirección y envía un correo con una descripción breve y un enlace de acceso.
+1. **Given** un usuario que ya ejecutó al menos una compra, **When** envía una invitación con una dirección de correo de formato válido, **Then** la plataforma registra la dirección y envía un correo de texto plano con una descripción breve y un enlace de acceso.
 2. **Given** un usuario que no ejecutó ninguna compra, **When** intenta enviar una invitación, **Then** la plataforma rechaza la acción y no registra ni envía la invitación.
 3. **Given** un usuario elegible, **When** ingresa una dirección con formato inválido, **Then** la plataforma informa el error y no envía la invitación.
 
@@ -57,7 +57,7 @@ Después de que la persona invitada ejecuta su primera compra, el usuario que la
 
 - Una invitación con correo inválido, un usuario no elegible o un error al enviar el correo no debe generar una invitación utilizable ni habilitar descuentos.
 - Las direcciones de correo se comparan sin distinguir mayúsculas y minúsculas y sin espacios externos.
-- Si una dirección recibe varias invitaciones, la primera invitación registrada determina al invitador; los reenvíos no crean beneficios adicionales.
+- Una dirección de correo normalizada solo puede tener una invitación. Todo intento posterior se rechaza y no cambia la atribución original.
 - Las órdenes pendientes, canceladas o fallidas no consumen el beneficio; solo una compra efectivamente ejecutada lo consume.
 - Una venta del invitado o del invitador no consume ni aplica el beneficio, independientemente de quién sea la contraparte.
 - No hay restricción por la identidad del vendedor en una compra con descuento: el invitador, el invitado o el superusuario pueden ser la contraparte vendedora.
@@ -69,9 +69,9 @@ Después de que la persona invitada ejecuta su primera compra, el usuario que la
 
 - **FR-001**: La plataforma MUST permitir enviar invitaciones únicamente a usuarios que hayan ejecutado al menos una compra antes de realizar la invitación.
 - **FR-002**: La plataforma MUST validar que el correo ingresado tenga un formato válido sin exigir comprobar la existencia del buzón.
-- **FR-003**: Al enviar una invitación, la plataforma MUST registrar el correo invitado y enviar un correo con una descripción breve del programa y un enlace de acceso a la plataforma.
+- **FR-003**: Al enviar una invitación, la plataforma MUST registrar el correo invitado y enviar un correo compuesto únicamente por texto, con una descripción breve del programa y un enlace de acceso a la plataforma.
 - **FR-004**: La plataforma MUST reconocer como invitado a quien se registre con un correo que coincida, sin distinguir mayúsculas ni espacios externos, con una invitación registrada y todavía no atribuida a otra cuenta.
-- **FR-005**: La plataforma MUST vincular cada cuenta invitada con el invitador establecido por la primera invitación registrada para ese correo; los reenvíos no deben crear otra atribución ni beneficios duplicados.
+- **FR-005**: La plataforma MUST vincular cada cuenta invitada con el invitador de la única invitación registrada para ese correo; cualquier intento de invitar nuevamente el mismo correo normalizado MUST ser rechazado sin crear otra atribución ni beneficios.
 - **FR-006**: La primera compra ejecutada de una cuenta invitada MUST recibir un descuento del 5% sobre el total de la compra, sin importar cuándo se creó la orden ni quién vende.
 - **FR-007**: La plataforma MUST aplicar el descuento al ejecutarse la compra, no al crearla, y MUST consumirlo únicamente en la primera compra efectivamente ejecutada.
 - **FR-008**: Tras la primera compra ejecutada del invitado, la plataforma MUST habilitar un descuento del 5% para la próxima compra ejecutada del invitador vinculado.
@@ -104,8 +104,8 @@ Después de que la persona invitada ejecuta su primera compra, el usuario que la
 
 - La elegibilidad del invitador se evalúa en el momento del envío y requiere al menos una compra ejecutada previamente.
 - Las invitaciones solo atribuyen cuentas nuevas; una cuenta existente no obtiene retroactivamente la condición de invitada.
-- La primera invitación registrada para un correo prevalece; los envíos posteriores al mismo correo pueden servir como reenvíos, pero no cambian la atribución ni generan beneficios adicionales.
+- Cada correo normalizado admite una sola invitación registrada; un intento posterior se rechaza y conserva la atribución original.
 - Los beneficios no vencen mientras no se consuman.
 - Si coinciden varios beneficios disponibles para una misma cuenta, se consume primero el que se habilitó antes; una compra consume uno solo.
 - Una compra se considera completada cuando su estado pasa a ejecutada; las operaciones revertidas o reembolsadas después de ejecutarse no restauran automáticamente el beneficio.
-- La plataforma dispone de un medio existente para enviar correos y generar el enlace de acceso; el mensaje puede incluir un enlace general a la plataforma.
+- El envío de correos se implementará con `spring-boot-starter-mail`; el mensaje será únicamente texto e incluirá el enlace `http://localhost:5173/`.

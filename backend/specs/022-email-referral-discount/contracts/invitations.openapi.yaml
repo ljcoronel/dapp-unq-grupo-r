@@ -1,0 +1,134 @@
+openapi: 3.1.0
+info:
+  title: Contrato de invitaciones
+  version: 1.0.0
+  description: Fragmento contractual para invitaciones por correo y registro de cuentas invitadas.
+paths:
+  /users/{invitadorId}/invite:
+    post:
+      tags: [Usuarios]
+      summary: Invitar a una persona por correo electronico
+      operationId: inviteUserByEmail
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: invitadorId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationRequest'
+      responses:
+        '201':
+          description: Invitacion registrada y correo enviado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '400':
+          description: Correo invalido o solicitud mal formada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageError'
+        '401':
+          description: Falta autenticacion valida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageError'
+        '403':
+          description: Usuario no elegible o identificador distinto al usuario autenticado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageError'
+        '404':
+          description: El usuario invitador no existe.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageError'
+        '409':
+          description: Ya existe una invitacion para el correo normalizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageError'
+        '502':
+          description: No se pudo enviar el correo de invitacion.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageError'
+  /register:
+    post:
+      tags: [Autenticacion]
+      summary: Registrar usuario, con email para asociar una invitacion
+      operationId: register
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationRequest'
+      responses:
+        '200':
+          description: Usuario registrado; si el email coincide con una invitacion enviada, se crea el vinculo.
+        '400':
+          description: Solicitud invalida.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    InvitationRequest:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+          example: invitado@ejemplo.com
+    RegistrationRequest:
+      type: object
+      required: [nombre, email, password]
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          example: usuario1
+        email:
+          type: string
+          format: email
+          example: invitado@ejemplo.com
+        password:
+          type: string
+          format: password
+          minLength: 4
+          maxLength: 16
+          example: secreto123
+    MessageResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          example: Invitacion enviada.
+    MessageError:
+      type: object
+      properties:
+        message:
+          type: string
+        mensaje:
+          type: string
