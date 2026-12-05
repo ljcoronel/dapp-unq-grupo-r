@@ -72,7 +72,7 @@ public class EndpointAuditAspect {
                     AUDIT_LOG.info("<{}, {}, {}, [PARAMETROS NO DISPONIBLES], {}>",
                             timestamp, "anonymous", "operacion no disponible",
                             Math.max(0L, durationMs));
-                } catch (RuntimeException | Error ignored) {
+                } catch (RuntimeException | Error _) {
                     // Audit failures must never replace the endpoint result or exception.
                 }
             }
