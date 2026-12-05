@@ -67,7 +67,7 @@ public class EndpointAuditAspect {
                 Object parameters = resolveParameters(joinPoint);
                 AUDIT_LOG.info("<{}, {}, {}, {}, {}>",
                         timestamp, user, operation, parameters, durationMs);
-            } catch (RuntimeException | Error loggingFailure) {
+            } catch (RuntimeException | Error _) {
                 try {
                     AUDIT_LOG.info("<{}, {}, {}, [PARAMETROS NO DISPONIBLES], {}>",
                             timestamp, "anonymous", "operacion no disponible",
