@@ -139,8 +139,10 @@ class OrderMarketIntegrationTest {
     @Test
     void rechazaOrdenSinEstrategiaSinReservarCreditos() {
         UserEntity userWithoutStrategy = users.save(new UserEntity("no_strategy", "password"));
+        var orderRequest = request(userWithoutStrategy, 1, "10.00", "0.00");
+
         assertThrows(OrdenException.class,
-                () -> buys.crear(request(userWithoutStrategy, 1, "10.00", "0.00")));
+                () -> buys.crear(orderRequest));
         UserEntity reloaded = user(userWithoutStrategy.getId());
         assertEquals(0, reloaded.getCreditosDisponibles().compareTo(new BigDecimal("100.00")));
         assertEquals(BigDecimal.ZERO.setScale(2), reloaded.getCreditosBloqueados());
@@ -150,9 +152,14 @@ class OrderMarketIntegrationTest {
     void rechazaCompraSinFondosConPrecisionInvalidaOCantidadExcesivaSinReservasParciales() {
         buyer.setCreditosDisponibles(new BigDecimal("20.99"));
         users.save(buyer);
-        assertThrows(OrdenException.class, () -> buys.crear(request(buyer, 1, "20.00", "1.00")));
-        assertThrows(OrdenException.class, () -> buys.crear(request(buyer, 1, "1.001", "0.00")));
-        assertThrows(OrdenException.class, () -> buys.crear(request(buyer, 101, "1.00", "0.00")));
+
+        var sinFondosRequest = request(buyer, 1, "20.00", "1.00");
+        var precisionInvalidaRequest = request(buyer, 1, "1.001", "0.00");
+        var cantidadExcesivaRequest = request(buyer, 101, "1.00", "0.00");
+
+        assertThrows(OrdenException.class, () -> buys.crear(sinFondosRequest));
+        assertThrows(OrdenException.class, () -> buys.crear(precisionInvalidaRequest));
+        assertThrows(OrdenException.class, () -> buys.crear(cantidadExcesivaRequest));
 
         UserEntity reloaded = user(buyer.getId());
         assertEquals(0, reloaded.getCreditosDisponibles().compareTo(new BigDecimal("20.99")));
@@ -162,20 +169,26 @@ class OrderMarketIntegrationTest {
 
     @Test
     void ventaRechazaTokensInsuficientesYExigeEstrategiaSinBloqueoParcial() {
-        assertThrows(OrdenException.class, () -> sells.crear(request(seller, 11, "10.00", "0.00")));
+        var tokensInsuficientesRequest = request(seller, 11, "10.00", "0.00");
+        assertThrows(OrdenException.class, () -> sells.crear(tokensInsuficientesRequest));
         assertEquals(0, holdings.findByUserIdAndPlayerId(seller.getId(), player.getId())
                 .orElseThrow().getTokensBloqueados());
 
         sells.crear(request(seller, 7, "10.00", "0.00"));
-        assertThrows(OrdenException.class, () -> sells.crear(request(seller, 4, "10.00", "0.00")));
-        assertThrows(OrdenException.class, () -> sells.crear(request(seller, 0, "10.00", "0.00")));
-        assertThrows(OrdenException.class, () -> sells.crear(request(seller, 1, "1.001", "0.00")));
+        var tokensRestantesInsuficientesRequest = request(seller, 4, "10.00", "0.00");
+        var cantidadCeroRequest = request(seller, 0, "10.00", "0.00");
+        var precisionInvalidaRequest = request(seller, 1, "1.001", "0.00");
+
+        assertThrows(OrdenException.class, () -> sells.crear(tokensRestantesInsuficientesRequest));
+        assertThrows(OrdenException.class, () -> sells.crear(cantidadCeroRequest));
+        assertThrows(OrdenException.class, () -> sells.crear(precisionInvalidaRequest));
         assertEquals(7, holdings.findByUserIdAndPlayerId(seller.getId(), player.getId())
                 .orElseThrow().getTokensBloqueados());
 
         UserEntity withoutStrategy = users.save(new UserEntity("seller_without_strategy", "password"));
         holdings.save(new HoldingEntity(withoutStrategy, player, 5));
-        assertThrows(OrdenException.class, () -> sells.crear(request(withoutStrategy, 1, "10.00", "0.00")));
+        var sinEstrategiaRequest = request(withoutStrategy, 1, "10.00", "0.00");
+        assertThrows(OrdenException.class, () -> sells.crear(sinEstrategiaRequest));
         assertEquals(0, holdings.findByUserIdAndPlayerId(withoutStrategy.getId(), player.getId())
                 .orElseThrow().getTokensBloqueados());
     }
@@ -247,8 +260,11 @@ class OrderMarketIntegrationTest {
         var pendingBuy = buys.crear(request(buyer, 1, "10.00", "2.00"));
         assertEquals(1, queries.pendientes(buyer.getId()).size());
         assertTrue(queries.pendientes(seller.getId()).isEmpty());
+
+        Long pendingBuyId = pendingBuy.getId();
+        Long sellerId = seller.getId();
         assertThrows(OrdenException.class,
-                () -> cancellations.cancelar(pendingBuy.getId(), seller.getId()));
+                () -> cancellations.cancelar(pendingBuyId, sellerId));
         cancellations.cancelar(pendingBuy.getId(), buyer.getId());
         assertTrue(queries.pendientes(buyer.getId()).isEmpty());
         assertEquals(0, user(buyer.getId()).getCreditosDisponibles()

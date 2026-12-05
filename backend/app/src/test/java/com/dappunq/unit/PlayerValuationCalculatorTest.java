@@ -221,9 +221,11 @@ class PlayerValuationCalculatorTest {
     void valorBaseNegativoEsInvalido() {
         StrategyConfig configA = new StrategyConfig(StrategyType.ESTRATEGIA_A, weightsA);
         PlayerSnapshot player = new PlayerSnapshot(1L, "Forward", 0, 0, 0f, 0f, 0, 0, 0);
+        List<PlayerSnapshot> players = List.of(player);
+        BigDecimal negativeBaseValue = new BigDecimal("-0.01");
 
         org.junit.jupiter.api.Assertions.assertThrows(ValuationDomainException.class,
-                () -> calculate(player, configA, List.of(player), new BigDecimal("-0.01")));
+                () -> calculate(player, configA, players, negativeBaseValue));
     }
 
     @Test
