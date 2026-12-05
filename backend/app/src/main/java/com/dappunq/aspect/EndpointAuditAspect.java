@@ -163,12 +163,11 @@ public class EndpointAuditAspect {
             return enumValue.name();
         }
         if (value.getClass().isArray()) {
-            Object[] array = java.lang.reflect.Array.getLength(value) == 0
+            return java.lang.reflect.Array.getLength(value) == 0
                     ? new Object[0]
                     : java.util.stream.IntStream.range(0, java.lang.reflect.Array.getLength(value))
                     .mapToObj(i -> java.lang.reflect.Array.get(value, i))
                     .toArray(Object[]::new);
-            return array;
         }
         return value;
     }
