@@ -10,6 +10,7 @@ import com.dappunq.persistence.PlayerRepository;
 import com.dappunq.persistence.UserEntity;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -76,6 +77,22 @@ public class OrdenRepositoryImpl implements OrdenRepository {
         return ordenes.findAllByUsuarioIdAndEstadoOrderByFechaEjecucionDescIdDesc(
                         usuarioId, EstadoOrden.EJECUTADA)
                 .stream().map(this::toModel).toList();
+    }
+
+    @Override
+    public long countExecutedPurchases() {
+        return ordenes.countExecutedPurchases();
+    }
+
+    @Override
+    public long sumExecutedPurchaseQuantity() {
+        return ordenes.sumExecutedPurchaseQuantity();
+    }
+
+    @Override
+    public BigDecimal sumExecutedPurchaseVolume() {
+        BigDecimal volume = ordenes.sumExecutedPurchaseVolume();
+        return volume == null ? BigDecimal.ZERO : volume;
     }
 
     private UserEntity findUser(Long id) {

@@ -8,10 +8,26 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
 public interface JpaOrdenEntityRepository extends JpaRepository<OrdenEntity, Long> {
+    @Query("select count(o) from OrdenEntity o "
+            + "where o.estado = com.dappunq.model.order.EstadoOrden.EJECUTADA "
+            + "and o.tipoOperacion = com.dappunq.model.order.TipoOperacionOrden.COMPRA")
+    long countExecutedPurchases();
+
+    @Query("select coalesce(sum(o.cantidad), 0) from OrdenEntity o "
+            + "where o.estado = com.dappunq.model.order.EstadoOrden.EJECUTADA "
+            + "and o.tipoOperacion = com.dappunq.model.order.TipoOperacionOrden.COMPRA")
+    long sumExecutedPurchaseQuantity();
+
+    @Query("select coalesce(sum(o.cantidad * o.precioLiquidado), 0) from OrdenEntity o "
+            + "where o.estado = com.dappunq.model.order.EstadoOrden.EJECUTADA "
+            + "and o.tipoOperacion = com.dappunq.model.order.TipoOperacionOrden.COMPRA")
+    BigDecimal sumExecutedPurchaseVolume();
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select o from OrdenEntity o where o.tipoOperacion = :tipo and o.jugador.id = :jugadorId "
             + "and o.cantidad = :cantidad and o.estado = :estado and o.usuario.id <> :usuarioId "

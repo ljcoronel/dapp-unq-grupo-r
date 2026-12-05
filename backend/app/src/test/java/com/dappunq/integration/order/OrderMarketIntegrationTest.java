@@ -126,6 +126,17 @@ class OrderMarketIntegrationTest {
     }
 
     @Test
+    void agregadosHistoricosIncluyenSoloComprasEjecutadas() {
+        buys.crear(request(buyer, 1, "20.00", "2.00"));
+        sells.crear(request(seller, 1, "21.00", "0.00"));
+        buys.crear(request(buyer, 2, "1.00", "0.00"));
+
+        assertEquals(1L, orders.countExecutedPurchases());
+        assertEquals(1L, orders.sumExecutedPurchaseQuantity());
+        assertEquals(0, orders.sumExecutedPurchaseVolume().compareTo(new BigDecimal("21.00")));
+    }
+
+    @Test
     void rechazaOrdenSinEstrategiaSinReservarCreditos() {
         UserEntity userWithoutStrategy = users.save(new UserEntity("no_strategy", "password"));
         assertThrows(OrdenException.class,
