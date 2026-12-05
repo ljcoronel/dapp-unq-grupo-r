@@ -54,7 +54,7 @@ public class JwtService {
             return username != null
                     && username.equals(userDetails.getUsername())
                     && !isTokenExpired(token);
-        } catch (Exception ex) {
+        } catch (Exception _) {
             return false;
         }
     }
