@@ -12,7 +12,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -35,14 +35,14 @@ class PlayerValuationCalculatorTest {
     void setUp() {
         calculator = new PlayerValuationCalculator();
 
-        weightsA = new HashMap<>();
+        weightsA = new EnumMap<>(Metric.class);
         weightsA.put(Metric.GOALS, BigDecimal.valueOf(30));
         weightsA.put(Metric.ASSISTS, BigDecimal.valueOf(25));
         weightsA.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
         weightsA.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
         weightsA.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
 
-        weightsB = new HashMap<>();
+        weightsB = new EnumMap<>(Metric.class);
         weightsB.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(35));
         weightsB.put(Metric.AERIALS_WON, BigDecimal.valueOf(20));
         weightsB.put(Metric.MINUTES_PLAYED, BigDecimal.valueOf(20));
