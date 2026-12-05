@@ -30,7 +30,7 @@ public class ValuationPersistenceMapper {
         try {
             return mapper.readValue(s, new TypeReference<>() {
             });
-        } catch (Exception e) {
+        } catch (Exception _) {
             throw new ValuationDomainException("Pesos invalidos");
         }
     }
