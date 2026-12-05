@@ -121,7 +121,7 @@ public final class Orden {
     public void ejecutar(Long compradorId, Long vendedorId, BigDecimal precioFinal, Instant fecha) {
         exigirPendiente();
         if (compradorId == null || vendedorId == null || compradorId.equals(vendedorId)
-                || !(tipoOperacion == TipoOperacionOrden.COMPRA ? usuarioId.equals(compradorId) : usuarioId.equals(vendedorId))
+                || !usuarioId.equals(tipoOperacion == TipoOperacionOrden.COMPRA ? compradorId : vendedorId)
                 || fecha == null || precioFinal == null || precioFinal.scale() > 2
                 || precioFinal.compareTo(precioMinimo()) < 0
                 || precioFinal.compareTo(precioMaximo()) > 0) {

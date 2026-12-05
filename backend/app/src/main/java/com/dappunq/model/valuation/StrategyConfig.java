@@ -33,7 +33,7 @@ public record StrategyConfig(StrategyType tipo, Map<Metric, BigDecimal> weights)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         if (sum.compareTo(strategy == StrategyType.ESTRATEGIA_B ? BigDecimal.valueOf(95) : BigDecimal.valueOf(100)) != 0) {
-            throw ValuationDomainException.invalidWeights("la suma debe ser " + (strategy == StrategyType.ESTRATEGIA_B ? BigDecimal.valueOf(95) : BigDecimal.valueOf(100)));
+            throw ValuationDomainException.invalidWeights("la suma debe ser " + BigDecimal.valueOf(strategy == StrategyType.ESTRATEGIA_B ? 95 : 100));
         }
     }
 }
