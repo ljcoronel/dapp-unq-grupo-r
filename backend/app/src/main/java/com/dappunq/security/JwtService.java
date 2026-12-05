@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Date;
 
 @Service
@@ -21,13 +22,13 @@ public class JwtService {
     private long expirationMs;
 
     public String generateToken(UserDetails userDetails) {
-        Date now = new Date();
-        Date expiration = new Date(now.getTime() + expirationMs);
+        Instant now = Instant.now();
+        Instant expiration = now.plusMillis(expirationMs);
 
         JwtBuilder token = Jwts.builder()
                 .subject(userDetails.getUsername())
-                .issuedAt(now)
-                .expiration(expiration);
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(expiration));
 
         if (userDetails instanceof UserPrincipal principal) {
             token.claim("userId", principal.getUserId());
@@ -60,7 +61,7 @@ public class JwtService {
     }
 
     private boolean isTokenExpired(String token) {
-        return parseAllClaims(token).getExpiration().before(new Date());
+        return parseAllClaims(token).getExpiration().toInstant().isBefore(Instant.now());
     }
 
     private Claims parseAllClaims(String token) {

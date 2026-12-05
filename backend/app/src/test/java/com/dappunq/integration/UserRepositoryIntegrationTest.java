@@ -20,6 +20,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -110,7 +111,7 @@ class UserRepositoryIntegrationTest {
         UserEntity entity = jpaUserEntityRepository.findById(saved.getId()).orElseThrow();
         assertThat(entity.getCreatedAt()).isNotNull();
         assertThat(entity.getCreatedAt()).isAfterOrEqualTo(beforeSave);
-        assertThat(entity.getCreatedAt()).isBeforeOrEqualTo(LocalDateTime.now().plusSeconds(1));
+        assertThat(entity.getCreatedAt()).isBeforeOrEqualTo(LocalDateTime.now(ZoneOffset.UTC).plusSeconds(1));
         assertThat(entity.getNombre()).isEqualTo("metaUser");
         assertThat(entity.getPasswordHash()).isEqualTo("metaHash");
 
