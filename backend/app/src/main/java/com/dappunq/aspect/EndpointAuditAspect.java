@@ -25,6 +25,7 @@ import io.micrometer.core.instrument.MeterRegistry;
 
 import java.security.Principal;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -53,7 +54,7 @@ public class EndpointAuditAspect {
     @Around("rootRestEndpoints()")
     public Object auditEndpoint(ProceedingJoinPoint joinPoint) throws Throwable {
         long startedAt = System.nanoTime();
-        OffsetDateTime timestamp = OffsetDateTime.now();
+        OffsetDateTime timestamp = OffsetDateTime.now(ZoneOffset.UTC);
         try {
             if (isEffectiveScrapeInvocation(joinPoint)) {
                 scrapingExecutions.increment();
