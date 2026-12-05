@@ -89,7 +89,8 @@ class InitialHoldingsIntegrationTest {
     void unicidadUsuarioJugadorImpideDuplicados() {
         holdingRepository.save(new HoldingEntity(user, player, 100));
 
-        assertThrows(DataIntegrityViolationException.class, () -> holdingRepository.saveAndFlush(new HoldingEntity(user, player, 100)));
+        HoldingEntity duplicateHolding = new HoldingEntity(user, player, 100);
+        assertThrows(DataIntegrityViolationException.class, () -> holdingRepository.saveAndFlush(duplicateHolding));
     }
 
     @Test

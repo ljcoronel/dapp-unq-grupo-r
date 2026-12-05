@@ -30,13 +30,26 @@ public record StrategyStateResponse(
     }
 
     public StrategyStateResponse(StrategyStatus estado, StrategyConfigDto actual, StrategyConfigDto pendiente) {
+        this(resolveConfig(actual, pendiente), estado, actual, pendiente);
+    }
+
+    private StrategyStateResponse(
+        StrategyConfigDto source,
+        StrategyStatus estado,
+        StrategyConfigDto actual,
+        StrategyConfigDto pendiente
+    ) {
         this(
-                actual != null ? actual.estrategia() : (pendiente != null ? pendiente.estrategia() : null),
-                actual != null ? actual.pesos() : (pendiente != null ? pendiente.pesos() : null),
-                estado,
-                actual != null ? actual.vigenteDesde() : (pendiente != null ? pendiente.vigenteDesde() : null),
-                actual,
-                pendiente
+            source != null ? source.estrategia() : null,
+            source != null ? source.pesos() : null,
+            estado,
+            source != null ? source.vigenteDesde() : null,
+            actual,
+            pendiente
         );
+    }
+
+    private static StrategyConfigDto resolveConfig(StrategyConfigDto actual, StrategyConfigDto pendiente) {
+        return actual != null ? actual : pendiente;
     }
 }
