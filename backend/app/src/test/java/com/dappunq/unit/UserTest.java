@@ -212,7 +212,7 @@ class UserTest {
             User user2 = new User(1L, "usuario", "hash2");
 
             assertThat(user1).isEqualTo(user2);
-            assertThat(user1.hashCode()).isEqualTo(user2.hashCode());
+            assertThat(user1.hashCode()).hasSameHashCodeAs(user2.hashCode());
         }
 
         @Test
