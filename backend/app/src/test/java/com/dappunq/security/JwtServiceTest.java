@@ -40,7 +40,7 @@ class JwtServiceTest {
         ReflectionTestUtils.setField(jwtService, "expirationMs", 3_600_000L);
 
         UserPrincipal principal = new UserPrincipal(
-                new com.dappunq.model.User(42L, "usuario42", "encoded-secret"));
+                new com.dappunq.model.User(42L, "usuario42", "usuario42@example.com", "encoded-secret"));
 
         String token = jwtService.generateToken(principal);
         Claims claims = Jwts.parser()

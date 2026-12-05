@@ -10,10 +10,6 @@ public class User {
     private String email;
     private String passwordHash;
 
-    public User(Long id, String nombre, String passwordHash) {
-        this(id, nombre, null, passwordHash);
-    }
-
     public User(Long id, String nombre, String email, String passwordHash) {
         setId(id);
         setNombre(nombre);
@@ -21,8 +17,8 @@ public class User {
         setPasswordHash(passwordHash);
     }
 
-    public User(String nombre, String passwordHash) {
-        this(null, nombre, passwordHash);
+    public User(String nombre, String email, String passwordHash) {
+        this(null, nombre, email, passwordHash);
     }
 
     public Long getId() {
@@ -56,10 +52,10 @@ public class User {
     }
 
     public void setEmail(String email) {
-        if (email != null && email.trim().isBlank()) {
-            throw new InvalidUserDataException("El correo electrónico no puede estar vacío");
+        if (email == null || email.trim().isBlank()) {
+            throw new InvalidUserDataException("El correo electrónico es obligatorio");
         }
-        this.email = email == null ? null : email.trim();
+        this.email = email.trim();
     }
 
     public String getPasswordHash() {

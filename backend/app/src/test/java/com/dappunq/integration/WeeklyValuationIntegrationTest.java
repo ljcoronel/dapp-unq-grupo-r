@@ -103,9 +103,9 @@ class WeeklyValuationIntegrationTest {
 
         doNothing().when(scrapingService).scrape(anyString());
 
-        user1 = userRepository.save(new UserEntity("user1", "hash1"));
-        user2 = userRepository.save(new UserEntity("user2", "hash2"));
-        userWithoutStrategy = userRepository.save(new UserEntity("user_no_strat", "hash3"));
+        user1 = userRepository.save(new UserEntity("user1", "user1@example.com", "hash1"));
+        user2 = userRepository.save(new UserEntity("user2", "user2@example.com", "hash2"));
+        userWithoutStrategy = userRepository.save(new UserEntity("user_no_strat", "user-no-strat@example.com", "hash3"));
 
         TeamEntity team = teamRepository.save(new TeamEntity(1L, "Team A"));
         LeagueEntity league = leagueRepository.save(new LeagueEntity(1L, "League A", "Region A"));

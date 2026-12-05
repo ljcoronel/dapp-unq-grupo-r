@@ -53,7 +53,7 @@ class AuthLoginIntegrationTest {
 
     @Test
     void shouldLoginWithValidCredentials() throws Exception {
-        userRepository.save(new User("loginUsuario1", passwordEncoder.encode("secret")));
+        userRepository.save(new User("loginUsuario1", "login1@example.com", passwordEncoder.encode("secret")));
 
         mockMvc.perform(post("/login")
                         .contentType("application/json")
@@ -65,7 +65,7 @@ class AuthLoginIntegrationTest {
 
     @Test
     void shouldRejectInvalidCredentials() throws Exception {
-        userRepository.save(new User("loginUsuario2", passwordEncoder.encode("secret")));
+        userRepository.save(new User("loginUsuario2", "login2@example.com", passwordEncoder.encode("secret")));
 
         mockMvc.perform(post("/login")
                         .contentType("application/json")
@@ -77,7 +77,7 @@ class AuthLoginIntegrationTest {
     @Test
     void shouldLoginCaseInsensitively() throws Exception {
         // The domain-facing repository uses findByNombreIgnoreCase; login must match regardless of case
-        userRepository.save(new User("CamelCaseUser", passwordEncoder.encode("secret")));
+        userRepository.save(new User("CamelCaseUser", "camelcase@example.com", passwordEncoder.encode("secret")));
 
         mockMvc.perform(post("/login")
                         .contentType("application/json")
@@ -89,7 +89,7 @@ class AuthLoginIntegrationTest {
 
     @Test
     void shouldReturnAuthorizationHeaderContainingBearerToken() throws Exception {
-        userRepository.save(new User("tokenUser", passwordEncoder.encode("pass")));
+        userRepository.save(new User("tokenUser", "token@example.com", passwordEncoder.encode("pass")));
 
         mockMvc.perform(post("/login")
                         .contentType("application/json")

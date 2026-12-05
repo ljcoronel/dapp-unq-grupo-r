@@ -56,7 +56,7 @@ class PendingStrategyIntegrationTest {
         strategyConfigRepository.deleteAll();
         userRepository.deleteAll();
 
-        user = userRepository.save(new UserEntity("pending_user", "password123"));
+        user = userRepository.save(new UserEntity("pending_user", "pending@example.com", "password123"));
     }
 
     @Test

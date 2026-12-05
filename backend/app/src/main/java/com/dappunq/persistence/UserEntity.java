@@ -23,7 +23,7 @@ public class UserEntity {
     @Column(nullable = false, unique = true)
     private String nombre;
 
-    @Column
+    @Column(nullable = false, unique = true)
     private String email;
 
     @Column(name = "password_hash", nullable = false)
@@ -43,10 +43,6 @@ public class UserEntity {
     protected UserEntity() {
     }
 
-    public UserEntity(Long id, String nombre, String passwordHash, LocalDateTime createdAt) {
-        this(id, nombre, null, passwordHash, createdAt);
-    }
-
     public UserEntity(Long id, String nombre, String email, String passwordHash, LocalDateTime createdAt) {
         this.id = id;
         this.nombre = nombre;
@@ -55,12 +51,8 @@ public class UserEntity {
         this.createdAt = createdAt;
     }
 
-    public UserEntity(Long id, String nombre, String passwordHash) {
-        this(id, nombre, null, passwordHash, null);
-    }
-
-    public UserEntity(String nombre, String passwordHash) {
-        this(null, nombre, null, passwordHash, null);
+    public UserEntity(String nombre, String email, String passwordHash) {
+        this(null, nombre, email, passwordHash, null);
     }
 
     @PrePersist

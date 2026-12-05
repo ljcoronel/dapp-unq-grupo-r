@@ -63,7 +63,7 @@ class AuthRegisterIntegrationTest {
     @Test
     void shouldRejectDuplicateUser() throws Exception {
         // Pre-persist via the domain repository boundary (as the new architecture requires)
-        userRepository.save(new User("duplicado", passwordEncoder.encode("secret")));
+        userRepository.save(new User("duplicado", "duplicado@example.com", passwordEncoder.encode("secret")));
 
         mockMvc.perform(post("/register")
                         .contentType("application/json")
@@ -106,16 +106,4 @@ class AuthRegisterIntegrationTest {
                 .andExpect(status().isBadRequest());
     }
 
-    @Test
-    void shouldAllowRegisteringDifferentUsersWithSameEmail() throws Exception {
-        mockMvc.perform(post("/register")
-                        .contentType("application/json")
-                        .content("{\"nombre\":\"usuarioEmailA\",\"email\":\"compartido@example.com\",\"password\":\"secret\"}"))
-                .andExpect(status().isOk());
-
-        mockMvc.perform(post("/register")
-                        .contentType("application/json")
-                        .content("{\"nombre\":\"usuarioEmailB\",\"email\":\"compartido@example.com\",\"password\":\"secret\"}"))
-                .andExpect(status().isOk());
-    }
 }

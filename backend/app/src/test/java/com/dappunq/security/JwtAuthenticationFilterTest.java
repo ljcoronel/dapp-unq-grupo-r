@@ -40,7 +40,7 @@ class JwtAuthenticationFilterTest {
         request.addHeader(HttpHeaders.AUTHORIZATION, "Bearer valid-token");
         MockHttpServletResponse response = new MockHttpServletResponse();
         FilterChain chain = new MockFilterChain();
-        UserDetails user = new UserPrincipal(new User(42L, "usuario1", "secret"));
+        UserDetails user = new UserPrincipal(new User(42L, "usuario1", "usuario1@example.com", "secret"));
 
         when(jwtService.extractUsername("valid-token")).thenReturn("usuario1");
         when(userDetailsService.loadUserByUsername("usuario1")).thenReturn(user);

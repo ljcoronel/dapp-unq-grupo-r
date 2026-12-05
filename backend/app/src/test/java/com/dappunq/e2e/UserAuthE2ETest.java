@@ -55,7 +55,7 @@ class UserAuthE2ETest {
     @Test
     void shouldSupportProfileLookupAndLoginFlow() throws Exception {
         // Save through the new domain repository boundary and capture the assigned ID
-        User saved = userRepository.save(new User("usuarioE2E", passwordEncoder.encode("secret")));
+        User saved = userRepository.save(new User("usuarioE2E", "usuario-e2e@example.com", passwordEncoder.encode("secret")));
         Long id = saved.getId();
 
         // Profile lookup returns the correct domain user through UserService → UserRepository → UserMapper

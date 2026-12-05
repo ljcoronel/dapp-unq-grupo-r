@@ -53,6 +53,7 @@ public class SuperuserInitializationService {
         return userRepository.findByNombreIgnoreCase(superuserUsername)
                 .orElseGet(() -> userRepository.save(new UserEntity(
                         superuserUsername,
+                        "superuser@example.com",
                         passwordEncoder.encode("superuser_password")
                 )));
     }

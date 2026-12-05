@@ -38,7 +38,7 @@ class HoldingsValuationServiceTest {
 
     @Test
     void revalueAcumulaSobreValorUnitarioPersistidoYRegistraHistorial() {
-        UserEntity user = new UserEntity(1L, "user", "hash");
+        UserEntity user = new UserEntity(1L, "user", "user@example.com", "hash", null);
         TeamEntity team = new TeamEntity(1L, "Team");
         LeagueEntity league = new LeagueEntity(1L, "League", "Region");
         PlayerEntity player = new PlayerEntity(1L, "Player", team, league, 10, 180, 75,

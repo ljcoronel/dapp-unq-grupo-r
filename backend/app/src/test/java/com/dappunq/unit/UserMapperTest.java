@@ -69,7 +69,7 @@ class UserMapperTest {
         @Test
         @DisplayName("Should preserve normalized nombre in entity")
         void shouldPreserveNormalizedNombreInEntity() {
-            User user = new User("  usuarioConEspacios  ", "hash");
+            User user = new User("  usuarioConEspacios  ", "espacios@example.com", "hash");
 
             UserEntity entity = userMapper.toEntity(user);
 
@@ -105,20 +105,21 @@ class UserMapperTest {
         @Test
         @DisplayName("Should map UserEntity without ID to domain User")
         void shouldMapUserEntityWithoutIdToDomainUser() {
-            UserEntity entity = new UserEntity(null, "usuarioSinId", "hashValido");
+            UserEntity entity = new UserEntity(null, "usuarioSinId", "sin-id@example.com", "hashValido", null);
 
             User user = userMapper.toDomain(entity);
 
             assertThat(user).isNotNull();
             assertThat(user.getId()).isNull();
             assertThat(user.getNombre()).isEqualTo("usuarioSinId");
+            assertThat(user.getEmail()).isEqualTo("sin-id@example.com");
             assertThat(user.getPasswordHash()).isEqualTo("hashValido");
         }
 
         @Test
         @DisplayName("Should normalize surrounding whitespace from entity nombre")
         void shouldNormalizeSurroundingWhitespaceFromEntityNombre() {
-            UserEntity entity = new UserEntity(2L, "  nombreConEspacios  ", "hashValido");
+            UserEntity entity = new UserEntity(2L, "  nombreConEspacios  ", "espacios@example.com", "hashValido", null);
 
             User user = userMapper.toDomain(entity);
 
@@ -130,7 +131,7 @@ class UserMapperTest {
         @ValueSource(strings = {" ", "  ", "\t", "\n"})
         @DisplayName("Should enforce domain invariant and reject corrupted entity with blank or null nombre")
         void shouldRejectCorruptedEntityWithBlankOrNullNombre(String invalidNombre) {
-            UserEntity entity = new UserEntity(1L, invalidNombre, "validHash");
+            UserEntity entity = new UserEntity(1L, invalidNombre, "valid@example.com", "validHash", null);
 
             assertThatThrownBy(() -> userMapper.toDomain(entity))
                     .isInstanceOf(InvalidUserDataException.class)
@@ -142,7 +143,7 @@ class UserMapperTest {
         @ValueSource(strings = {" ", "  ", "\t", "\n"})
         @DisplayName("Should enforce domain invariant and reject corrupted entity with blank or null passwordHash")
         void shouldRejectCorruptedEntityWithBlankOrNullPasswordHash(String invalidPasswordHash) {
-            UserEntity entity = new UserEntity(1L, "nombreValido", invalidPasswordHash);
+            UserEntity entity = new UserEntity(1L, "nombreValido", "valid@example.com", invalidPasswordHash, null);
 
             assertThatThrownBy(() -> userMapper.toDomain(entity))
                     .isInstanceOf(InvalidUserDataException.class)
@@ -152,8 +153,8 @@ class UserMapperTest {
         @Test
         @DisplayName("Should enforce domain invariant and reject entity with negative or zero ID")
         void shouldRejectEntityWithNonPositiveId() {
-            UserEntity zeroIdEntity = new UserEntity(0L, "nombre", "hash");
-            UserEntity negativeIdEntity = new UserEntity(-1L, "nombre", "hash");
+            UserEntity zeroIdEntity = new UserEntity(0L, "nombre", "valid@example.com", "hash", null);
+            UserEntity negativeIdEntity = new UserEntity(-1L, "nombre", "valid@example.com", "hash", null);
 
             assertThatThrownBy(() -> userMapper.toDomain(zeroIdEntity))
                     .isInstanceOf(InvalidUserDataException.class)
