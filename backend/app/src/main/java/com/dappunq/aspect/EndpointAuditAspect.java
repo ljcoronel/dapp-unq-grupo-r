@@ -141,7 +141,7 @@ public class EndpointAuditAspect {
                 }
             }
             return redactJson(objectMapper.valueToTree(parameters));
-        } catch (RuntimeException | Error exception) {
+        } catch (RuntimeException | Error _) {
             return "[PARAMETROS NO DISPONIBLES]";
         }
     }
