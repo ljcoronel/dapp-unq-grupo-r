@@ -222,8 +222,7 @@ class UserTest {
             User user2 = new User(2L, "usuario1", "hash");
             User user3 = new User(1L, "usuario2", "hash");
 
-            assertThat(user1).isNotEqualTo(user2);
-            assertThat(user1).isNotEqualTo(user3);
+            assertThat(user1).isNotEqualTo(user2).isNotEqualTo(user3);
         }
     }
 }
