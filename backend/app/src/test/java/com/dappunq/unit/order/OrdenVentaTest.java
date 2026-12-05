@@ -27,9 +27,10 @@ class OrdenVentaTest {
 
         Orden tolerada = Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 1,
                 BigDecimal.ONE, new BigDecimal("2.00"));
+        BigDecimal precioInvalido = new BigDecimal("-1.00");
         assertEquals(0, tolerada.precioMinimo().compareTo(BigDecimal.ZERO));
         assertThrows(OrdenException.class, () -> Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 1,
-                new BigDecimal("-1.00"), BigDecimal.ZERO));
+                precioInvalido, BigDecimal.ZERO));
     }
 
     @Test
@@ -38,8 +39,9 @@ class OrdenVentaTest {
                 BigDecimal.ONE, BigDecimal.ZERO);
         Orden propia = Orden.crear(2L, TipoOperacionOrden.COMPRA, 8L, 1,
                 BigDecimal.ONE, BigDecimal.ZERO);
+        Instant now = Instant.now();
         assertFalse(venta.compatibleCon(propia));
-        assertThrows(OrdenException.class, () -> venta.cancelar(1L, Instant.now()));
+        assertThrows(OrdenException.class, () -> venta.cancelar(1L, now));
     }
 
     @Test

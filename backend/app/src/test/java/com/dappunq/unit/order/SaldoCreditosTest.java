@@ -25,10 +25,12 @@ class SaldoCreditosTest {
     @Test
     void rechazaReservasInsuficientesYPrecisionExcesiva() {
         SaldoCreditos saldo = new SaldoCreditos(new BigDecimal("5.00"), BigDecimal.ZERO);
+        BigDecimal montoInsuficiente = new BigDecimal("5.01");
+        BigDecimal montoPrecisionExcesiva = new BigDecimal("1.001");
 
-        assertThrows(OrdenException.class, () -> saldo.reservar(new BigDecimal("5.01")));
+        assertThrows(OrdenException.class, () -> saldo.reservar(montoInsuficiente));
         assertThrows(OrdenException.class,
-                () -> new SaldoCreditos(new BigDecimal("1.001"), BigDecimal.ZERO));
+                () -> new SaldoCreditos(montoPrecisionExcesiva, BigDecimal.ZERO));
         assertEquals(0, saldo.getDisponibles().compareTo(new BigDecimal("5.00")));
     }
 }

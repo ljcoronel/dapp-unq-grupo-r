@@ -18,11 +18,12 @@ class OrdenCancelacionTest {
     void soloElPropietarioPuedeCancelarUnaOrdenPendienteUnaVez() {
         Orden orden = Orden.crear(7L, TipoOperacionOrden.COMPRA, 8L, 2,
                 new BigDecimal("4.25"), new BigDecimal("0.75"));
+        Instant now = Instant.now();
 
-        assertThrows(OrdenException.class, () -> orden.cancelar(8L, Instant.now()));
-        orden.cancelar(7L, Instant.now());
+        assertThrows(OrdenException.class, () -> orden.cancelar(8L, now));
+        orden.cancelar(7L, now);
         assertEquals(EstadoOrden.CANCELADA, orden.getEstado());
         assertNull(orden.getFechaEjecucion());
-        assertThrows(OrdenException.class, () -> orden.cancelar(7L, Instant.now()));
+        assertThrows(OrdenException.class, () -> orden.cancelar(7L, now));
     }
 }

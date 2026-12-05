@@ -43,13 +43,14 @@ class OrdenCompraTest {
     void compraRechazaCantidadMayorACienYTransicionInvalida() {
         assertThrows(OrdenException.class, () -> Orden.crear(1L, TipoOperacionOrden.COMPRA, 9L, 101,
                 BigDecimal.ONE, BigDecimal.ZERO));
+        Instant now = Instant.now();
 
         Orden compra = Orden.crear(1L, TipoOperacionOrden.COMPRA, 9L, 1,
                 BigDecimal.ONE, BigDecimal.ZERO);
-        compra.cancelar(1L, Instant.now());
+        compra.cancelar(1L, now);
         assertEquals(EstadoOrden.CANCELADA, compra.getEstado());
         assertThrows(OrdenException.class,
-                () -> compra.ejecutar(1L, 2L, BigDecimal.ONE, Instant.now()));
+                () -> compra.ejecutar(1L, 2L, BigDecimal.ONE, now));
         assertFalse(compra.compatibleCon(Orden.crear(2L, TipoOperacionOrden.VENTA, 9L, 1,
                 BigDecimal.ONE, BigDecimal.ZERO)));
     }

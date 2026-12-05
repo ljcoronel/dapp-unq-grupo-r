@@ -14,7 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.Optional;
 
@@ -44,14 +44,14 @@ class StrategyConfigurationServiceTest {
         service = new StrategyConfigurationServiceImpl(userRepository, strategyConfigRepository, mapper);
         user = new UserEntity(1L, "testuser", "hash");
 
-        validWeightsA = new HashMap<>();
+        validWeightsA = new EnumMap<>(Metric.class);
         validWeightsA.put(Metric.GOALS, BigDecimal.valueOf(30));
         validWeightsA.put(Metric.ASSISTS, BigDecimal.valueOf(25));
         validWeightsA.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
         validWeightsA.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
         validWeightsA.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
 
-        validWeightsB = new HashMap<>();
+        validWeightsB = new EnumMap<>(Metric.class);
         validWeightsB.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(35));
         validWeightsB.put(Metric.AERIALS_WON, BigDecimal.valueOf(20));
         validWeightsB.put(Metric.MINUTES_PLAYED, BigDecimal.valueOf(20));

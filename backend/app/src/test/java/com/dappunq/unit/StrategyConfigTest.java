@@ -9,7 +9,7 @@ class StrategyConfigTest {
 
     @Test
     void validaEstrategias() {
-        var m = new HashMap<Metric,BigDecimal>();
+        var m = new EnumMap<Metric, BigDecimal>(Metric.class);
         Map<Metric, BigDecimal> pesoInvalido = Map.of(Metric.GOALS, BigDecimal.ONE);
         for (Metric x : Metric.metricsForStrategyA())
             m.put(x, BigDecimal.valueOf(20));

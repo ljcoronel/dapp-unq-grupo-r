@@ -148,8 +148,9 @@ class UserRepositoryIntegrationTest {
     void shouldRejectDuplicateUsername() {
         userRepository.save(new User("uniqueUser", "hash1"));
         entityManager.flush();
+        User duplicateUser = new User("uniqueUser", "hash2");
 
-        assertThatThrownBy(() -> userRepository.save(new User("uniqueUser", "hash2")))
+        assertThatThrownBy(() -> userRepository.save(duplicateUser))
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
 
