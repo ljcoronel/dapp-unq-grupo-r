@@ -32,12 +32,8 @@ public record StrategyConfig(StrategyType tipo, Map<Metric, BigDecimal> weights)
                 })
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
-        BigDecimal target = strategy == StrategyType.ESTRATEGIA_B
-                ? BigDecimal.valueOf(95)
-                : BigDecimal.valueOf(100);
-
-        if (sum.compareTo(target) != 0) {
-            throw ValuationDomainException.invalidWeights("la suma debe ser " + target);
+        if (sum.compareTo(strategy == StrategyType.ESTRATEGIA_B ? BigDecimal.valueOf(95) : BigDecimal.valueOf(100)) != 0) {
+            throw ValuationDomainException.invalidWeights("la suma debe ser " + (strategy == StrategyType.ESTRATEGIA_B ? BigDecimal.valueOf(95) : BigDecimal.valueOf(100)));
         }
     }
 }
