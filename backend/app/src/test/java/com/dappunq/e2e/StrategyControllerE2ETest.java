@@ -72,7 +72,6 @@ class StrategyControllerE2ETest {
         userRepository.deleteAll();
 
         user = userRepository.save(new UserEntity("e2e_user", passwordEncoder.encode("secret")));
-        // TODO: no hace falta token
         token = "Bearer " + jwtService.generateToken(new UserPrincipal(new User(user.getId(), user.getNombre(), user.getPasswordHash())));
     }
 
