@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -184,11 +185,7 @@ class UserTest {
         @Test
         @DisplayName("User should not implement Spring Security UserDetails")
         void userShouldNotImplementUserDetails() {
-            Class<?>[] interfaces = User.class.getInterfaces();
-            boolean implementsUserDetails = Arrays.stream(interfaces)
-                    .anyMatch(i -> i.getName().equals("org.springframework.security.core.userdetails.UserDetails"));
-
-            assertThat(implementsUserDetails).isFalse();
+            assertThat(UserDetails.class.isAssignableFrom(User.class)).isFalse();
         }
 
         @Test
