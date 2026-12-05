@@ -36,7 +36,7 @@ class ValuationSchedulerTest {
 
         valuationScheduler.executeWeeklyValuation();
 
-        verify(weeklyValuationService).execute(eq(ExecutionType.DOMINICAL));
+        verify(weeklyValuationService).execute(ExecutionType.DOMINICAL);
     }
 
     @Test
