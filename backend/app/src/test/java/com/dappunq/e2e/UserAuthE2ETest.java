@@ -77,7 +77,7 @@ class UserAuthE2ETest {
         // Register a new user via /register endpoint
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"e2eFlowUser\",\"password\":\"pass123\"}"))
+                        .content("{\"nombre\":\"e2eFlowUser\",\"email\":\"e2e@example.com\",\"password\":\"pass123\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nombre").value("e2eFlowUser"));
 
@@ -95,13 +95,13 @@ class UserAuthE2ETest {
         // First registration succeeds
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"dupE2EUser\",\"password\":\"pass\"}"))
+                        .content("{\"nombre\":\"dupE2EUser\",\"email\":\"dup-e2e@example.com\",\"password\":\"pass\"}"))
                 .andExpect(status().isOk());
 
         // Second registration with same name returns 400 with Spanish error
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"dupE2EUser\",\"password\":\"pass\"}"))
+                        .content("{\"nombre\":\"dupE2EUser\",\"email\":\"dup-e2e@example.com\",\"password\":\"pass\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("Usuario existente"));
     }

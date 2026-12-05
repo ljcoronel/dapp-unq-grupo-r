@@ -26,6 +26,7 @@ public class UserRepositoryImpl implements UserRepository {
             if (existingOpt.isPresent()) {
                 entity = existingOpt.get();
                 entity.setNombre(user.getNombre());
+                entity.setEmail(user.getEmail());
                 entity.setPasswordHash(user.getPasswordHash());
             } else {
                 entity = userMapper.toEntity(user);

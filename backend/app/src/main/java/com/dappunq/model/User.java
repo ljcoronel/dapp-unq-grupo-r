@@ -7,11 +7,17 @@ import java.util.Objects;
 public class User {
     private Long id;
     private String nombre;
+    private String email;
     private String passwordHash;
 
     public User(Long id, String nombre, String passwordHash) {
+        this(id, nombre, null, passwordHash);
+    }
+
+    public User(Long id, String nombre, String email, String passwordHash) {
         setId(id);
         setNombre(nombre);
+        setEmail(email);
         setPasswordHash(passwordHash);
     }
 
@@ -43,6 +49,17 @@ public class User {
             throw new InvalidUserDataException("El nombre es obligatorio");
         }
         this.nombre = sanitized;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        if (email != null && email.trim().isBlank()) {
+            throw new InvalidUserDataException("El correo electrónico no puede estar vacío");
+        }
+        this.email = email == null ? null : email.trim();
     }
 
     public String getPasswordHash() {

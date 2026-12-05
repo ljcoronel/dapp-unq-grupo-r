@@ -44,7 +44,7 @@ class EndpointAuditE2ETest {
     void shouldKeepPublicRegistrationResponseAndAuditAnonymously() throws Exception {
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"auditoriaPublica\",\"password\":\"sentinel123\"}"))
+                        .content("{\"nombre\":\"auditoriaPublica\",\"email\":\"auditoria@example.com\",\"password\":\"sentinel123\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nombre").value("auditoriaPublica"));
     }

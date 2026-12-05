@@ -10,13 +10,13 @@ public class UserMapper {
         if (entity == null) {
             return null;
         }
-        return new User(entity.getId(), entity.getNombre(), entity.getPasswordHash());
+        return new User(entity.getId(), entity.getNombre(), entity.getEmail(), entity.getPasswordHash());
     }
 
     public UserEntity toEntity(User user) {
         if (user == null) {
             return null;
         }
-        return new UserEntity(user.getId(), user.getNombre(), user.getPasswordHash());
+        return new UserEntity(user.getId(), user.getNombre(), user.getEmail(), user.getPasswordHash(), null);
     }
 }

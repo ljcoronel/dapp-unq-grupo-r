@@ -1,7 +1,8 @@
 package com.dappunq.service;
 
 import com.dappunq.dto.AuthResult;
-import com.dappunq.dto.UserRequestDTO;
+import com.dappunq.dto.LoginRequestDTO;
+import com.dappunq.dto.RegistrationRequestDTO;
 import com.dappunq.dto.UserResponseDTO;
 import com.dappunq.exception.InvalidCredentialsException;
 import com.dappunq.exception.UserAlreadyExistsException;
@@ -26,7 +27,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Transactional(readOnly = true)
-    public AuthResult login(UserRequestDTO request) {
+    public AuthResult login(LoginRequestDTO request) {
         String nombre = normalizeName(request.nombre());
         User user = userRepository.findByNombreIgnoreCase(nombre)
                 .orElseThrow(InvalidCredentialsException::new);
@@ -39,13 +40,13 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Transactional
-    public UserResponseDTO register(UserRequestDTO request) {
+    public UserResponseDTO register(RegistrationRequestDTO request) {
         String nombre = normalizeName(request.nombre());
         if (userRepository.findByNombreIgnoreCase(nombre).isPresent()) {
             throw new UserAlreadyExistsException();
         }
 
-        User user = new User(nombre, passwordEncoder.encode(request.password()));
+        User user = new User(null, nombre, request.email(), passwordEncoder.encode(request.password()));
         userRepository.save(user);
         return new UserResponseDTO(user.getNombre());
     }

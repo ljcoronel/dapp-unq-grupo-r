@@ -39,13 +39,14 @@ class UserMapperTest {
         @Test
         @DisplayName("Should map valid user with ID to UserEntity")
         void shouldMapUserWithIdToEntity() {
-            User user = new User(1L, "usuarioTest", "hash123");
+            User user = new User(1L, "usuarioTest", "usuario@example.com", "hash123");
 
             UserEntity entity = userMapper.toEntity(user);
 
             assertThat(entity).isNotNull();
             assertThat(entity.getId()).isEqualTo(1L);
             assertThat(entity.getNombre()).isEqualTo("usuarioTest");
+            assertThat(entity.getEmail()).isEqualTo("usuario@example.com");
             assertThat(entity.getPasswordHash()).isEqualTo("hash123");
             assertThat(entity.getCreatedAt()).isNull();
         }
@@ -53,13 +54,14 @@ class UserMapperTest {
         @Test
         @DisplayName("Should map valid user without ID to UserEntity")
         void shouldMapUserWithoutIdToEntity() {
-            User user = new User("nuevoUsuario", "secretHash");
+            User user = new User(null, "nuevoUsuario", "nuevo@example.com", "secretHash");
 
             UserEntity entity = userMapper.toEntity(user);
 
             assertThat(entity).isNotNull();
             assertThat(entity.getId()).isNull();
             assertThat(entity.getNombre()).isEqualTo("nuevoUsuario");
+            assertThat(entity.getEmail()).isEqualTo("nuevo@example.com");
             assertThat(entity.getPasswordHash()).isEqualTo("secretHash");
             assertThat(entity.getCreatedAt()).isNull();
         }
@@ -89,13 +91,14 @@ class UserMapperTest {
         @DisplayName("Should map valid UserEntity to domain User and not expose createdAt")
         void shouldMapUserEntityToDomainUser() {
             LocalDateTime createdAt = LocalDateTime.now().minusDays(1);
-            UserEntity entity = new UserEntity(10L, "usuarioPersistido", "hashValido", createdAt);
+            UserEntity entity = new UserEntity(10L, "usuarioPersistido", "persistido@example.com", "hashValido", createdAt);
 
             User user = userMapper.toDomain(entity);
 
             assertThat(user).isNotNull();
             assertThat(user.getId()).isEqualTo(10L);
             assertThat(user.getNombre()).isEqualTo("usuarioPersistido");
+            assertThat(user.getEmail()).isEqualTo("persistido@example.com");
             assertThat(user.getPasswordHash()).isEqualTo("hashValido");
         }
 
@@ -169,7 +172,7 @@ class UserMapperTest {
         @Test
         @DisplayName("Should preserve domain User through toEntity and back toDomain")
         void shouldPreserveUserThroughRoundTrip() {
-            User original = new User(5L, "roundtripUser", "hash456");
+            User original = new User(5L, "roundtripUser", "roundtrip@example.com", "hash456");
 
             UserEntity entity = userMapper.toEntity(original);
             User reconstructed = userMapper.toDomain(entity);
@@ -177,19 +180,21 @@ class UserMapperTest {
             assertThat(reconstructed).isEqualTo(original);
             assertThat(reconstructed.getId()).isEqualTo(original.getId());
             assertThat(reconstructed.getNombre()).isEqualTo(original.getNombre());
+            assertThat(reconstructed.getEmail()).isEqualTo(original.getEmail());
             assertThat(reconstructed.getPasswordHash()).isEqualTo(original.getPasswordHash());
         }
 
         @Test
         @DisplayName("Should preserve UserEntity through toDomain and back toEntity")
         void shouldPreserveUserEntityThroughRoundTrip() {
-            UserEntity originalEntity = new UserEntity(7L, "entityRoundTrip", "hash789");
+            UserEntity originalEntity = new UserEntity(7L, "entityRoundTrip", "roundtrip@example.com", "hash789", null);
 
             User domainUser = userMapper.toDomain(originalEntity);
             UserEntity reconstructedEntity = userMapper.toEntity(domainUser);
 
             assertThat(reconstructedEntity.getId()).isEqualTo(originalEntity.getId());
             assertThat(reconstructedEntity.getNombre()).isEqualTo(originalEntity.getNombre());
+            assertThat(reconstructedEntity.getEmail()).isEqualTo(originalEntity.getEmail());
             assertThat(reconstructedEntity.getPasswordHash()).isEqualTo(originalEntity.getPasswordHash());
         }
     }

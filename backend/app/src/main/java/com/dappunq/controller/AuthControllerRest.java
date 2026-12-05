@@ -1,7 +1,8 @@
 package com.dappunq.controller;
 
 import com.dappunq.dto.AuthResult;
-import com.dappunq.dto.UserRequestDTO;
+import com.dappunq.dto.LoginRequestDTO;
+import com.dappunq.dto.RegistrationRequestDTO;
 import com.dappunq.dto.UserResponseDTO;
 import com.dappunq.service.AuthService;
 import jakarta.validation.Valid;
@@ -20,7 +21,7 @@ public class AuthControllerRest {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UserResponseDTO> login(@Valid @RequestBody UserRequestDTO request) {
+    public ResponseEntity<UserResponseDTO> login(@Valid @RequestBody LoginRequestDTO request) {
         AuthResult result = authService.login(request);
         return ResponseEntity.ok()
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + result.token())
@@ -28,7 +29,7 @@ public class AuthControllerRest {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponseDTO> register(@Valid @RequestBody UserRequestDTO request) {
+    public ResponseEntity<UserResponseDTO> register(@Valid @RequestBody RegistrationRequestDTO request) {
         return ResponseEntity.ok(authService.register(request));
     }
 }

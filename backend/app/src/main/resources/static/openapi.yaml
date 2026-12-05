@@ -27,7 +27,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserRequest'
+              $ref: '#/components/schemas/LoginRequest'
       responses:
         '200':
           description: Sesion iniciada. El JWT se devuelve en Authorization.
@@ -53,7 +53,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserRequest'
+              $ref: '#/components/schemas/RegistrationRequest'
       responses:
         '200':
           description: Usuario registrado.
@@ -517,7 +517,7 @@ components:
           schema:
             $ref: '#/components/schemas/MessageError'
   schemas:
-    UserRequest:
+    LoginRequest:
       type: object
       required: [nombre, password]
       properties:
@@ -525,6 +525,24 @@ components:
           type: string
           minLength: 1
           example: usuario1
+        password:
+          type: string
+          format: password
+          minLength: 4
+          maxLength: 16
+          example: secreto123
+    RegistrationRequest:
+      type: object
+      required: [nombre, email, password]
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          example: usuario1
+        email:
+          type: string
+          format: email
+          example: usuario@example.com
         password:
           type: string
           format: password
