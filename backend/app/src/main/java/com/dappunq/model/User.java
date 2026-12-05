@@ -1,6 +1,7 @@
 package com.dappunq.model;
 
 import com.dappunq.exception.InvalidUserDataException;
+import com.dappunq.model.invitacion.EmailNormalizado;
 
 import java.util.Objects;
 
@@ -55,7 +56,7 @@ public class User {
         if (email == null || email.trim().isBlank()) {
             throw new InvalidUserDataException("El correo electrónico es obligatorio");
         }
-        this.email = email.trim();
+        this.email = EmailNormalizado.normalizar(email).valor();
     }
 
     public String getPasswordHash() {

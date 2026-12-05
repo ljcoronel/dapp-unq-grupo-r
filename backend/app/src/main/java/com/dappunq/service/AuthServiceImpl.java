@@ -7,6 +7,13 @@ import com.dappunq.dto.UserResponseDTO;
 import com.dappunq.exception.InvalidCredentialsException;
 import com.dappunq.exception.UserAlreadyExistsException;
 import com.dappunq.model.User;
+import com.dappunq.model.invitacion.BeneficioCompra;
+import com.dappunq.model.invitacion.EmailNormalizado;
+import com.dappunq.model.invitacion.EstadoBeneficio;
+import com.dappunq.model.invitacion.EstadoInvitacion;
+import com.dappunq.model.invitacion.TipoBeneficio;
+import com.dappunq.persistence.invitacion.BenefitRepository;
+import com.dappunq.persistence.invitacion.InvitationRepository;
 import com.dappunq.persistence.UserRepository;
 import com.dappunq.security.JwtService;
 import com.dappunq.security.UserPrincipal;
@@ -19,11 +26,16 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final InvitationRepository invitations;
+    private final BenefitRepository benefits;
 
-    public AuthServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
+    public AuthServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService,
+                           InvitationRepository invitations, BenefitRepository benefits) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.invitations = invitations;
+        this.benefits = benefits;
     }
 
     @Transactional(readOnly = true)
@@ -48,6 +60,17 @@ public class AuthServiceImpl implements AuthService {
 
         User user = new User(null, nombre, request.email(), passwordEncoder.encode(request.password()));
         userRepository.save(user);
+
+        invitations.findSentByEmail(EmailNormalizado.normalizar(request.email()))
+                .ifPresent(invitation -> {
+                    if (invitation.getInvitadoId() == null) {
+                        invitation.aceptar(user.getId());
+                        invitations.save(invitation);
+                        benefits.save(new BeneficioCompra(null, invitation.getId(), user.getId(),
+                                TipoBeneficio.INVITADO, EstadoBeneficio.DISPONIBLE,
+                                java.time.LocalDateTime.now(), null));
+                    }
+                });
         return new UserResponseDTO(user.getNombre());
     }
 

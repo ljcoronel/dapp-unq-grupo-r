@@ -63,6 +63,54 @@ paths:
                 $ref: '#/components/schemas/UserResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
+  /users/{invitadorId}/invite:
+    post:
+      tags: [Usuarios]
+      summary: Invitar a una persona por correo electronico
+      operationId: inviteUserByEmail
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: invitadorId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationRequest'
+      responses:
+        '201':
+          description: Invitacion registrada y correo enviado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Ya existe una invitacion para el correo normalizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageError'
+        '502':
+          description: No se pudo enviar el correo de invitacion.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageError'
   /users/{id}:
     get:
       tags: [Usuarios]
@@ -549,6 +597,21 @@ components:
           minLength: 4
           maxLength: 16
           example: secreto123
+    InvitationRequest:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+          example: invitado@ejemplo.com
+    MessageResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          example: Invitacion enviada.
     UserResponse:
       type: object
       required: [nombre]

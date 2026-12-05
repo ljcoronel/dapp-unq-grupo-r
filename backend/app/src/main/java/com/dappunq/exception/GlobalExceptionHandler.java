@@ -1,9 +1,14 @@
 package com.dappunq.exception;
 
 import com.dappunq.dto.ErrorResponse;
+import com.dappunq.model.invitacion.exception.InvitacionDuplicadaException;
+import com.dappunq.model.invitacion.exception.InvitacionNoElegibleException;
+import com.dappunq.model.invitacion.exception.InvitacionNoEncontradaException;
+import com.dappunq.model.invitacion.exception.MailInvitacionException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -80,6 +85,41 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleDataAccess(DataAccessException ex) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ErrorResponse("Error interno al consultar el ranking"));
+    }
+
+    @ExceptionHandler(InvitacionDuplicadaException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateInvitation(InvitacionDuplicadaException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(DuplicateInvitationException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateInvitation(DuplicateInvitationException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(InvitacionNoElegibleException.class)
+    public ResponseEntity<ErrorResponse> handleInvitationForbidden(InvitacionNoElegibleException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(InvitacionNoEncontradaException.class)
+    public ResponseEntity<ErrorResponse> handleInvitationNotFound(InvitacionNoEncontradaException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(MailInvitacionException.class)
+    public ResponseEntity<ErrorResponse> handleMailFailure(MailInvitacionException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
+        String message = ex.getMostSpecificCause() != null
+                && ex.getMostSpecificCause().getMessage() != null
+                && ex.getMostSpecificCause().getMessage().toLowerCase(java.util.Locale.ROOT).contains("email_normalizado")
+                ? "Ya existe una invitación para ese correo electrónico"
+                : "Los datos enviados entran en conflicto con registros existentes";
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(message));
     }
 
     @ExceptionHandler({ExternalIntegrationException.class, CatalogUnavailableException.class})
