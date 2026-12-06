@@ -37,15 +37,15 @@ public class WhoScoredScrapingService implements ScrapingService {
             "0&isCurrent=true&playerId=&teamIds=&matchId=&stageId=&tournamentOptions=2,3,4,5,22&sortBy=Rating&sortAscending=&age=" +
             "&ageComparisonType=&appearances=&appearancesComparisonType=&field=Overall&nationality=&positionOptions=&timeOfTheGameEnd=" +
             "&timeOfTheGameStart=&isMinApp=true&page=&includeZeroValues=&numberOfPlayersToPick=" + numberOfPlayers + "&incPens=";
+        BrowserType.LaunchOptions options = new BrowserType.LaunchOptions().setHeadless(true);
+        Browser.NewContextOptions contextOptions = new Browser.NewContextOptions()
+            .setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36");
 
-        try (Playwright playwright = Playwright.create()) {
-            BrowserType.LaunchOptions options = new BrowserType.LaunchOptions().setHeadless(true);
-            Browser browser = playwright.chromium().launch(options);
+        try (Playwright playwright = Playwright.create();
+             Browser browser = playwright.chromium().launch(options);
+             BrowserContext context = browser.newContext(contextOptions);
+             Page page = context.newPage()) {
 
-            BrowserContext context = browser.newContext(new Browser.NewContextOptions()
-                .setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"));
-
-            Page page = context.newPage();
             page.navigate(url);
 
             ObjectMapper mapper = new ObjectMapper();
