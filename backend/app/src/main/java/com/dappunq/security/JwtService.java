@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
-import java.util.Date;
 
 @Service
 public class JwtService {
@@ -21,15 +20,14 @@ public class JwtService {
     @Value("${jwt.expiration-ms:3600000}")
     private long expirationMs;
 
-    @SuppressWarnings("java:S2143") // JJWT's issuedAt() and expiration() require java.util.Date
     public String generateToken(UserDetails userDetails) {
         Instant now = Instant.now();
         Instant expiration = now.plusMillis(expirationMs);
 
         JwtBuilder token = Jwts.builder()
                 .subject(userDetails.getUsername())
-                .issuedAt(Date.from(now))
-                .expiration(Date.from(expiration));
+                .claim("iat", now.getEpochSecond())
+                .claim("exp", expiration.getEpochSecond());
 
         if (userDetails instanceof UserPrincipal principal) {
             token.claim("userId", principal.getUserId());
