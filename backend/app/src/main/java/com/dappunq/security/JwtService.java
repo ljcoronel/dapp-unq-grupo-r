@@ -21,6 +21,7 @@ public class JwtService {
     @Value("${jwt.expiration-ms:3600000}")
     private long expirationMs;
 
+    @SuppressWarnings("java:S2143") // JJWT's issuedAt() and expiration() require java.util.Date
     public String generateToken(UserDetails userDetails) {
         Instant now = Instant.now();
         Instant expiration = now.plusMillis(expirationMs);
