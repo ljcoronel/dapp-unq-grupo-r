@@ -68,12 +68,12 @@ public class EndpointAuditAspect {
                 Object parameters = resolveParameters(joinPoint);
                 AUDIT_LOG.info("<{}, {}, {}, {}, {}>",
                         timestamp, user, operation, parameters, durationMs);
-            } catch (RuntimeException | Error _) {
+            } catch (Exception _) {
                 try {
                     AUDIT_LOG.info("<{}, {}, {}, [PARAMETROS NO DISPONIBLES], {}>",
                             timestamp, "anonymous", "operacion no disponible",
-                            Math.max(0L, durationMs));
-                } catch (RuntimeException | Error _) {
+                        durationMs);
+                } catch (Exception _) {
                     // Audit failures must never replace the endpoint result or exception.
                 }
             }
@@ -142,7 +142,7 @@ public class EndpointAuditAspect {
                 }
             }
             return redactJson(objectMapper.valueToTree(parameters));
-        } catch (RuntimeException | Error _) {
+        } catch (Exception _) {
             return "[PARAMETROS NO DISPONIBLES]";
         }
     }
