@@ -48,7 +48,6 @@ public class SuperuserInitializationService {
         this.initialHoldingsService = initialHoldingsService;
     }
 
-    @Transactional
     public UserEntity getOrCreateSuperuser() {
         return userRepository.findByNombreIgnoreCase(superuserUsername)
                 .orElseGet(() -> userRepository.save(new UserEntity(
@@ -57,7 +56,6 @@ public class SuperuserInitializationService {
                 )));
     }
 
-    @Transactional
     public StrategyConfigEntity initializeSuperuserStrategy(UserEntity superuser) {
         return strategyConfigRepository.findFirstByUserIdAndEstado(superuser.getId(), StrategyStatus.ACTUAL)
                 .orElseGet(() -> {
