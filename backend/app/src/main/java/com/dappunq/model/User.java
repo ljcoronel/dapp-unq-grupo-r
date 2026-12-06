@@ -2,9 +2,14 @@ package com.dappunq.model;
 
 import com.dappunq.exception.InvalidUserDataException;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.Objects;
 
-public class User {
+public class User implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private Long id;
     private String nombre;
     private String passwordHash;

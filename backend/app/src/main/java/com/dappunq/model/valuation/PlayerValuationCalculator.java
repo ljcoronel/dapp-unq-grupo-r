@@ -35,12 +35,13 @@ public class PlayerValuationCalculator {
 
     public BigDecimal calculate(PlayerSnapshot p, StrategyConfig c, NormalizationContext context,
                                 BigDecimal valorBase) {
-        BigDecimal base = valorBase == null ? BigDecimal.ZERO : valorBase;
-        if (base.compareTo(BigDecimal.ZERO) < 0) {
+        if (valorBase != null && valorBase.compareTo(BigDecimal.ZERO) < 0) {
             throw new ValuationDomainException("El valor base no puede ser negativo");
         }
-        return base.add(calculateRaw(p, c, context).multiply(FACTOR_ESCALA))
-                .setScale(2, RoundingMode.HALF_UP);
+
+        BigDecimal scaled = calculateRaw(p, c, context).multiply(FACTOR_ESCALA);
+        BigDecimal total = (valorBase != null) ? valorBase.add(scaled) : scaled;
+        return total.setScale(2, RoundingMode.HALF_UP);
     }
 
     private BigDecimal calculateRaw(PlayerSnapshot p, StrategyConfig c, NormalizationContext context) {

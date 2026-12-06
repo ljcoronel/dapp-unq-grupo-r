@@ -21,9 +21,8 @@ public class Holding {
             throw new ValuationDomainException("La cantidad de tokens no puede ser negativa");
         }
         this.tokens = tokens;
-        this.valorUnitario = valorUnitario != null
-                ? valorUnitario.setScale(2, RoundingMode.HALF_UP)
-                : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+        this.valorUnitario = Objects.requireNonNullElse(valorUnitario, BigDecimal.valueOf(0))
+            .setScale(2, RoundingMode.HALF_UP);
         this.valorTotal = this.valorUnitario.multiply(BigDecimal.valueOf(tokens)).setScale(2, RoundingMode.HALF_UP);
     }
 
