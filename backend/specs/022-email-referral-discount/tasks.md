@@ -222,3 +222,10 @@ T040 Superuser/seller settlement verification
 - Every task includes an exact repository path.
 - Commit after each task or logical group.
 - Stop at each checkpoint and run the relevant independent test set.
+
+## Phase 7: Convergence
+
+- [X] T048 Add PostgreSQL repository and MockMvc E2E tests for invitation eligibility, normalization, duplicate handling, mail failure, JWT ownership and sent-invitation persistence per FR-001–FR-003 and US1/AC1–US1/AC3 (partial)
+- [X] T049 Add registration-attribution and settlement integration tests for normalized email matching, guest benefit consumption, pending/cancelled orders, sale-only activity and concurrent use per FR-004–FR-007 and FR-011–FR-012 (partial)
+- [X] T050 Add inviter-benefit availability, oldest-benefit ordering and concurrent settlement tests for next executed purchase behavior per FR-008–FR-010 and FR-014 (partial)
+- [X] T051 Add and run feature-specific invitation repository, E2E and settlement test selectors as the T045 validation gate per US1, US2 and US3 (partial)

@@ -23,7 +23,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+// false para que el test pase y evitar tener que pasarle
+// username y contraseña a todos los miembros del proyecto
+@SpringBootTest(properties = "management.health.mail.enabled=false")
 class ActuatorMetricsE2ETest {
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine");
 
