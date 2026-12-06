@@ -35,8 +35,8 @@ public class UserRepositoryImpl implements UserRepository {
         }
         UserEntity savedEntity = jpaUserEntityRepository.save(entity);
         User savedUser = userMapper.toDomain(savedEntity);
-        if (user.getId() == null && savedEntity.getId() != null) {
-            user.setId(savedEntity.getId());
+        if (user.getId() == null && savedUser != null && savedUser.getId() != null) {
+            user.setId(savedUser.getId());
         }
         return savedUser;
     }

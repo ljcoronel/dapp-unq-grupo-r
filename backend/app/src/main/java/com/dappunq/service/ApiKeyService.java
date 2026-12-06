@@ -35,22 +35,24 @@ public class ApiKeyService {
     public String rotateScrapingApiKey() {
         String plainKey = generateScrapingApiKey();
         String keyHash = passwordEncoder.encode(plainKey);
-        ApiKeyEntity existing = apiKeyRepository.findByPermissionForUpdate(SCRAPING_PERMISSION).orElse(null);
+        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
 
-        if (existing == null) {
-            ApiKeyEntity created = new ApiKeyEntity(SCRAPING_PERMISSION, keyHash, true, LocalDateTime.now(ZoneOffset.UTC), LocalDateTime.now(ZoneOffset.UTC));
-            apiKeyRepository.save(created);
-            return plainKey;
+        ApiKeyEntity entity = apiKeyRepository
+            .findByPermissionForUpdate(SCRAPING_PERMISSION)
+            .orElse(null);
+
+        if (entity == null) {
+            entity = new ApiKeyEntity(SCRAPING_PERMISSION, keyHash, true, now, now);
+        } else {
+            entity.setKeyHash(keyHash);
+            entity.setActive(true);
+            entity.setUpdatedAt(now);
+            if (entity.getCreatedAt() == null) {
+                entity.setCreatedAt(now);
+            }
         }
 
-        existing.setKeyHash(keyHash);
-        existing.setActive(true);
-        existing.setUpdatedAt(LocalDateTime.now(ZoneOffset.UTC));
-        if (existing.getCreatedAt() == null) {
-            existing.setCreatedAt(LocalDateTime.now(ZoneOffset.UTC));
-        }
-
-        ApiKeyEntity saved = apiKeyRepository.save(existing);
+        ApiKeyEntity saved = apiKeyRepository.save(entity);
         if (!passwordEncoder.matches(plainKey, saved.getKeyHash())) {
             throw new IllegalStateException("La API key de scraping no pudo validarse tras la rotación");
         }
