@@ -162,16 +162,17 @@ class UserRepositoryIntegrationTest {
     void shouldRejectDuplicateEmail() {
         userRepository.save(new User("emailUserOne", "shared@example.com", "hash1"));
         entityManager.flush();
+        User userWithDuplicateEmail = new User("emailUserTwo", "shared@example.com", "hash2");
 
-        assertThatThrownBy(() -> userRepository.save(new User("emailUserTwo", "shared@example.com", "hash2")))
+        assertThatThrownBy(() -> userRepository.save(userWithDuplicateEmail))
             .isInstanceOf(DataIntegrityViolationException.class);
     }
 
     @Test
     @DisplayName("Should reject null email at the database boundary")
     void shouldRejectNullEmail() {
-        assertThatThrownBy(() -> jpaUserEntityRepository.saveAndFlush(
-            new UserEntity("noEmail", null, "hash")))
+        UserEntity userWithoutEmail = new UserEntity("noEmail", null, "hash");
+        assertThatThrownBy(() -> jpaUserEntityRepository.saveAndFlush(userWithoutEmail))
             .isInstanceOf(DataIntegrityViolationException.class);
     }
 

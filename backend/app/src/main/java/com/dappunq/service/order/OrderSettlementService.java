@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.Instant;
+import java.time.ZoneOffset;
 
 @Service
 public class OrderSettlementService {
@@ -67,7 +68,7 @@ public class OrderSettlementService {
             if (!hasPriorPurchase) {
                 benefits.save(new BeneficioCompra(null, invitation.getId(), invitation.getInvitadorId(),
                         TipoBeneficio.INVITADOR, EstadoBeneficio.DISPONIBLE,
-                        LocalDateTime.now(), null));
+                        LocalDateTime.now(ZoneOffset.UTC), null));
             }
         });
     }

@@ -114,9 +114,9 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
-        String message = ex.getMostSpecificCause() != null
-                && ex.getMostSpecificCause().getMessage() != null
-                && ex.getMostSpecificCause().getMessage().toLowerCase(java.util.Locale.ROOT).contains("email_normalizado")
+        var cause = ex.getMostSpecificCause();
+        String message = cause.getMessage() != null &&
+            cause.getMessage().toLowerCase(java.util.Locale.ROOT).contains("email_normalizado")
                 ? "Ya existe una invitación para ese correo electrónico"
                 : "Los datos enviados entran en conflicto con registros existentes";
         return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(message));

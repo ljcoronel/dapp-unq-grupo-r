@@ -10,7 +10,6 @@ import com.dappunq.model.User;
 import com.dappunq.model.invitacion.BeneficioCompra;
 import com.dappunq.model.invitacion.EmailNormalizado;
 import com.dappunq.model.invitacion.EstadoBeneficio;
-import com.dappunq.model.invitacion.EstadoInvitacion;
 import com.dappunq.model.invitacion.TipoBeneficio;
 import com.dappunq.persistence.invitacion.BenefitRepository;
 import com.dappunq.persistence.invitacion.InvitationRepository;
@@ -20,6 +19,8 @@ import com.dappunq.security.UserPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.ZoneOffset;
 
 @Service
 public class AuthServiceImpl implements AuthService {
@@ -68,7 +69,7 @@ public class AuthServiceImpl implements AuthService {
                         invitations.save(invitation);
                         benefits.save(new BeneficioCompra(null, invitation.getId(), user.getId(),
                                 TipoBeneficio.INVITADO, EstadoBeneficio.DISPONIBLE,
-                                java.time.LocalDateTime.now(), null));
+                                java.time.LocalDateTime.now(ZoneOffset.UTC), null));
                     }
                 });
         return new UserResponseDTO(user.getNombre());

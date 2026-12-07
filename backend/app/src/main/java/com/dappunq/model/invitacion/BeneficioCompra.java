@@ -1,6 +1,7 @@
 package com.dappunq.model.invitacion;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 public class BeneficioCompra {
     private final Long id;
@@ -8,7 +9,7 @@ public class BeneficioCompra {
     private final Long usuarioId;
     private final TipoBeneficio tipo;
     private EstadoBeneficio estado;
-    private LocalDateTime fechaDisponible;
+    private final LocalDateTime fechaDisponible;
     private Long ordenConsumoId;
 
     public BeneficioCompra(Long id, Long invitacionId, Long usuarioId, TipoBeneficio tipo,
@@ -24,7 +25,7 @@ public class BeneficioCompra {
         this.usuarioId = usuarioId;
         this.tipo = tipo;
         this.estado = estado == null ? EstadoBeneficio.DISPONIBLE : estado;
-        this.fechaDisponible = fechaDisponible == null ? LocalDateTime.now() : fechaDisponible;
+        this.fechaDisponible = fechaDisponible == null ? LocalDateTime.now(ZoneOffset.UTC) : fechaDisponible;
         this.ordenConsumoId = ordenConsumoId;
     }
 

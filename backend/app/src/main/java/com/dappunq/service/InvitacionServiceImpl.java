@@ -3,6 +3,7 @@ package com.dappunq.service;
 import com.dappunq.adapter.InvitationMailSender;
 import com.dappunq.dto.InvitacionRequestDTO;
 import com.dappunq.model.invitacion.EmailNormalizado;
+import com.dappunq.model.invitacion.EstadoInvitacion;
 import com.dappunq.model.invitacion.Invitacion;
 import com.dappunq.model.invitacion.exception.InvitacionDuplicadaException;
 import com.dappunq.model.invitacion.exception.InvitacionNoElegibleException;
@@ -15,6 +16,9 @@ import com.dappunq.persistence.order.OrdenRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 @Service
 public class InvitacionServiceImpl implements InvitacionService {
@@ -32,6 +36,7 @@ public class InvitacionServiceImpl implements InvitacionService {
         this.mailSender = mailSender;
     }
 
+    @Transactional
     public String invitar(Long invitadorId, InvitacionRequestDTO request) {
         if (invitadorId == null || invitadorId <= 0) {
             throw new InvitacionNoEncontradaException();
@@ -51,21 +56,21 @@ public class InvitacionServiceImpl implements InvitacionService {
         }
 
         Invitacion invitation = new Invitacion(null, invitadorId, request.email(), normalized,
-                com.dappunq.model.invitacion.EstadoInvitacion.PENDIENTE_ENVIO,
-                java.time.LocalDateTime.now(), null, null);
+                EstadoInvitacion.PENDIENTE_ENVIO,
+                LocalDateTime.now(ZoneOffset.UTC), null, null);
         Invitacion saved;
         try {
             saved = invitations.save(invitation);
-        } catch (DataIntegrityViolationException ex) {
+        } catch (DataIntegrityViolationException _) {
             throw new InvitacionDuplicadaException();
         }
 
         try {
             mailSender.sendPlainText(normalized.valor(), "Te invitamos a DappUNQ",
                     "Registrate en DappUNQ: http://localhost:5173/");
-            saved.marcarEnviada(java.time.LocalDateTime.now());
+            saved.marcarEnviada(java.time.LocalDateTime.now(ZoneOffset.UTC));
             invitations.save(saved);
-        } catch (RuntimeException ex) {
+        } catch (RuntimeException _) {
             saved.marcarFallida();
             invitations.save(saved);
             throw new MailInvitacionException();

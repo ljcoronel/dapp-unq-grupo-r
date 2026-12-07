@@ -19,6 +19,9 @@ public class InvitationRepositoryImpl implements InvitationRepository {
 
     @Override
     public Invitacion save(Invitacion invitacion) {
+        if (invitacion == null) {
+            throw new IllegalArgumentException("No se puede guardar null");
+        }
         InvitacionEntity entity = mapper.toEntity(invitacion);
         InvitacionEntity saved = jpaRepository.save(entity);
         Invitacion domain = mapper.toDomain(saved);

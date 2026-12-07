@@ -113,11 +113,6 @@ public class OrderAssetService {
     }
 
     @Transactional
-    public void liquidar(Orden compra, Orden venta, BigDecimal precioLiquidado) {
-        liquidar(compra, venta, precioLiquidado, precioLiquidado);
-    }
-
-    @Transactional
     public void liquidar(Orden compra, Orden venta, BigDecimal precioLiquidado,
                          BigDecimal importeComprador) {
         Long firstUserId = compra.getUsuarioId().compareTo(venta.getUsuarioId()) < 0

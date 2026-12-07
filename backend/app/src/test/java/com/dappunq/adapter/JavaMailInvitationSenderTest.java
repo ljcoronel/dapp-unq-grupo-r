@@ -37,7 +37,7 @@ class JavaMailInvitationSenderTest {
 
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(mailUsername);
-        message.setTo("scargnelutti18@gmail.com");
+        message.setTo("nadie@gmail.com"); // Cambiar por un mail real para probar
         message.setText("Hello");
         message.setSubject("Bienvenido a DApp FC");
 

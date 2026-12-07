@@ -6,7 +6,6 @@ import com.dappunq.model.invitacion.Invitacion;
 import com.dappunq.persistence.invitacion.InvitationRepository;
 import com.dappunq.persistence.invitacion.InvitationRepositoryImpl;
 import com.dappunq.persistence.invitacion.InvitacionMapper;
-import com.dappunq.persistence.invitacion.JpaInvitacionEntityRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

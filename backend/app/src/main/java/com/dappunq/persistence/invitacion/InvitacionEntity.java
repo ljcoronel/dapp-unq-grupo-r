@@ -4,6 +4,7 @@ import com.dappunq.model.invitacion.EstadoInvitacion;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 @Entity
 @Table(name = "invitaciones",
@@ -53,7 +54,7 @@ public class InvitacionEntity {
 
     @PrePersist
     void onCreate() {
-        if (fechaCreacion == null) fechaCreacion = LocalDateTime.now();
+        if (fechaCreacion == null) fechaCreacion = LocalDateTime.now(ZoneOffset.UTC);
         if (estado == null) estado = EstadoInvitacion.PENDIENTE_ENVIO;
     }
 

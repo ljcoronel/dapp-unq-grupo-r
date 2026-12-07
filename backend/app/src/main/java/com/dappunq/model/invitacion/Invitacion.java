@@ -1,14 +1,15 @@
 package com.dappunq.model.invitacion;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 public class Invitacion {
     private Long id;
-    private Long invitadorId;
-    private String emailOriginal;
-    private EmailNormalizado emailNormalizado;
+    private final Long invitadorId;
+    private final String emailOriginal;
+    private final EmailNormalizado emailNormalizado;
     private EstadoInvitacion estado;
-    private LocalDateTime fechaCreacion;
+    private final LocalDateTime fechaCreacion;
     private LocalDateTime fechaEnvio;
     private Long invitadoId;
 
@@ -26,7 +27,7 @@ public class Invitacion {
         this.emailOriginal = emailOriginal.trim();
         this.emailNormalizado = emailNormalizado;
         this.estado = estado == null ? EstadoInvitacion.PENDIENTE_ENVIO : estado;
-        this.fechaCreacion = fechaCreacion == null ? LocalDateTime.now() : fechaCreacion;
+        this.fechaCreacion = fechaCreacion == null ? LocalDateTime.now(ZoneOffset.UTC) : fechaCreacion;
         this.fechaEnvio = fechaEnvio;
         this.invitadoId = invitadoId;
     }
@@ -36,7 +37,7 @@ public class Invitacion {
             throw new IllegalStateException("Solo una invitación pendiente puede marcarse como enviada");
         }
         estado = EstadoInvitacion.ENVIADA;
-        fechaEnvio = fecha == null ? LocalDateTime.now() : fecha;
+        fechaEnvio = fecha == null ? LocalDateTime.now(ZoneOffset.UTC) : fecha;
     }
 
     public void marcarFallida() {

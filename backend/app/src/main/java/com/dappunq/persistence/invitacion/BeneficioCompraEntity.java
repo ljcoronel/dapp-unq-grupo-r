@@ -5,6 +5,7 @@ import com.dappunq.model.invitacion.TipoBeneficio;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 @Entity
 @Table(name = "beneficios_compra")
@@ -49,7 +50,7 @@ public class BeneficioCompraEntity {
     @PrePersist
     void onCreate() {
         if (estado == null) estado = EstadoBeneficio.DISPONIBLE;
-        if (fechaDisponible == null) fechaDisponible = LocalDateTime.now();
+        if (fechaDisponible == null) fechaDisponible = LocalDateTime.now(ZoneOffset.UTC);
     }
 
     public Long getId() { return id; }
