@@ -1,7 +1,7 @@
 package com.dappunq.service;
 
 import com.dappunq.adapter.InvitationMailSender;
-import com.dappunq.model.invitacion.EmailNormalizado;
+import com.dappunq.model.EmailNormalizer;
 import com.dappunq.model.invitacion.EstadoInvitacion;
 import com.dappunq.model.invitacion.Invitacion;
 import com.dappunq.model.invitacion.exception.InvitacionDuplicadaException;
@@ -49,12 +49,12 @@ public class InvitacionServiceImpl implements InvitacionService {
             throw new InvitacionNoElegibleException();
         }
 
-        EmailNormalizado normalized = EmailNormalizado.normalizar(emailInvitado);
+        String normalized = EmailNormalizer.normalize(emailInvitado);
         if (invitations.findByEmail(normalized).isPresent()) {
             throw new InvitacionDuplicadaException();
         }
 
-        Invitacion invitation = new Invitacion(null, invitadorId, emailInvitado, normalized,
+        Invitacion invitation = new Invitacion(null, invitadorId, normalized,
                 EstadoInvitacion.PENDIENTE_ENVIO,
                 LocalDateTime.now(ZoneOffset.UTC), null, null);
         Invitacion saved;
@@ -65,7 +65,7 @@ public class InvitacionServiceImpl implements InvitacionService {
         }
 
         try {
-            mailSender.sendPlainText(normalized.valor(), "Te invitamos a DappFC",
+            mailSender.sendPlainText(normalized, "Te invitamos a DappFC",
                     "Registrate en DappFC: http://localhost:5173/");
             saved.marcarEnviada(java.time.LocalDateTime.now(ZoneOffset.UTC));
             invitations.save(saved);

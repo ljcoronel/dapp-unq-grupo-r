@@ -18,9 +18,6 @@ public class InvitacionEntity {
     @Column(name = "invitador_id", nullable = false)
     private Long invitadorId;
 
-    @Column(name = "email_original", nullable = false)
-    private String emailOriginal;
-
     @Column(name = "email_normalizado", nullable = false)
     private String emailNormalizado;
 
@@ -39,12 +36,11 @@ public class InvitacionEntity {
 
     protected InvitacionEntity() {}
 
-    public InvitacionEntity(Long id, Long invitadorId, String emailOriginal, String emailNormalizado,
+    public InvitacionEntity(Long id, Long invitadorId, String emailNormalizado,
                             EstadoInvitacion estado, LocalDateTime fechaCreacion,
                             LocalDateTime fechaEnvio, Long invitadoId) {
         this.id = id;
         this.invitadorId = invitadorId;
-        this.emailOriginal = emailOriginal;
         this.emailNormalizado = emailNormalizado;
         this.estado = estado;
         this.fechaCreacion = fechaCreacion;
@@ -61,7 +57,6 @@ public class InvitacionEntity {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Long getInvitadorId() { return invitadorId; }
-    public String getEmailOriginal() { return emailOriginal; }
     public String getEmailNormalizado() { return emailNormalizado; }
     public EstadoInvitacion getEstado() { return estado; }
     public void setEstado(EstadoInvitacion estado) { this.estado = estado; }

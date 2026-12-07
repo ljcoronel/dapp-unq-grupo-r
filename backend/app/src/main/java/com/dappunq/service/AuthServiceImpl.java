@@ -4,9 +4,9 @@ import com.dappunq.dto.AuthResult;
 import com.dappunq.dto.UserResponseDTO;
 import com.dappunq.exception.InvalidCredentialsException;
 import com.dappunq.exception.UserAlreadyExistsException;
+import com.dappunq.model.EmailNormalizer;
 import com.dappunq.model.User;
 import com.dappunq.model.invitacion.BeneficioCompra;
-import com.dappunq.model.invitacion.EmailNormalizado;
 import com.dappunq.model.invitacion.EstadoBeneficio;
 import com.dappunq.model.invitacion.TipoBeneficio;
 import com.dappunq.persistence.invitacion.BenefitRepository;
@@ -60,7 +60,7 @@ public class AuthServiceImpl implements AuthService {
         User user = new User(null, nombreNormalizado, email, passwordEncoder.encode(password));
         userRepository.save(user);
 
-        invitations.findSentByEmail(EmailNormalizado.normalizar(email))
+        invitations.findSentByEmail(EmailNormalizer.normalize(email))
                 .ifPresent(invitation -> {
                     if (invitation.getInvitadoId() == null) {
                         invitation.aceptar(user.getId());

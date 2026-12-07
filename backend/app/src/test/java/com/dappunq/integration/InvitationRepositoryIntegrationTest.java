@@ -1,6 +1,6 @@
 package com.dappunq.integration;
 
-import com.dappunq.model.invitacion.EmailNormalizado;
+import com.dappunq.model.EmailNormalizer;
 import com.dappunq.model.invitacion.EstadoInvitacion;
 import com.dappunq.model.invitacion.Invitacion;
 import com.dappunq.persistence.invitacion.InvitationRepository;
@@ -47,8 +47,8 @@ class InvitationRepositoryIntegrationTest {
 
     @Test
     void preservesStateAndRejectsNormalizedEmailUniqueness() {
-        Invitacion first = new Invitacion(null, 10L, "Invitado@Ejemplo.COM",
-                EmailNormalizado.normalizar(" Invitado@Ejemplo.COM "),
+        Invitacion first = new Invitacion(null, 10L,
+                EmailNormalizer.normalize(" Invitado@Ejemplo.COM "),
                 EstadoInvitacion.PENDIENTE_ENVIO, LocalDateTime.now(), null, null);
         Invitacion saved = invitations.save(first);
         saved.marcarEnviada(LocalDateTime.now());
@@ -56,10 +56,10 @@ class InvitationRepositoryIntegrationTest {
         entityManager.flush();
 
         assertThat(invitations.findSentByEmail(
-                EmailNormalizado.normalizar(" invitado@ejemplo.com "))).isPresent();
+                EmailNormalizer.normalize(" invitado@ejemplo.com "))).isPresent();
 
-        Invitacion duplicate = new Invitacion(null, 11L, "otro@ejemplo.com",
-                EmailNormalizado.normalizar("INVITADO@EJEMPLO.COM"),
+        Invitacion duplicate = new Invitacion(null, 11L,
+                EmailNormalizer.normalize("INVITADO@EJEMPLO.COM"),
                 EstadoInvitacion.PENDIENTE_ENVIO, LocalDateTime.now(), null, null);
         assertThatThrownBy(() -> invitations.save(duplicate))
                 .isInstanceOf(DataIntegrityViolationException.class);

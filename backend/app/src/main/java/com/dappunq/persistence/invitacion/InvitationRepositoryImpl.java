@@ -1,6 +1,5 @@
 package com.dappunq.persistence.invitacion;
 
-import com.dappunq.model.invitacion.EmailNormalizado;
 import com.dappunq.model.invitacion.EstadoInvitacion;
 import com.dappunq.model.invitacion.Invitacion;
 import org.springframework.stereotype.Repository;
@@ -27,13 +26,13 @@ public class InvitationRepositoryImpl implements InvitationRepository {
     }
 
     @Override
-    public Optional<Invitacion> findByEmail(EmailNormalizado email) {
-        return jpaRepository.findByEmailNormalizado(email.valor()).map(mapper::toDomain);
+    public Optional<Invitacion> findByEmail(String emailNormalizado) {
+        return jpaRepository.findByEmailNormalizado(emailNormalizado).map(mapper::toDomain);
     }
 
     @Override
-    public Optional<Invitacion> findSentByEmail(EmailNormalizado email) {
-        return jpaRepository.findByEmailNormalizadoAndEstado(email.valor(), EstadoInvitacion.ENVIADA)
+    public Optional<Invitacion> findSentByEmail(String emailNormalizado) {
+        return jpaRepository.findByEmailNormalizadoAndEstado(emailNormalizado, EstadoInvitacion.ENVIADA)
                 .map(mapper::toDomain);
     }
 

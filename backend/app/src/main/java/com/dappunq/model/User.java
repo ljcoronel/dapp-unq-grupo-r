@@ -1,7 +1,6 @@
 package com.dappunq.model;
 
 import com.dappunq.exception.InvalidUserDataException;
-import com.dappunq.model.invitacion.EmailNormalizado;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -61,7 +60,7 @@ public class User implements Serializable {
         if (email == null || email.trim().isBlank()) {
             throw new InvalidUserDataException("El correo electrónico es obligatorio");
         }
-        this.email = EmailNormalizado.normalizar(email).valor();
+        this.email = EmailNormalizer.normalize(email);
     }
 
     public String getPasswordHash() {

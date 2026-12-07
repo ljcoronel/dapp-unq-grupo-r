@@ -1,31 +1,28 @@
 package com.dappunq.model.invitacion;
 
+import com.dappunq.model.EmailNormalizer;
+
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
 public class Invitacion {
     private Long id;
     private final Long invitadorId;
-    private final String emailOriginal;
-    private final EmailNormalizado emailNormalizado;
+    private final String emailNormalizado;
     private EstadoInvitacion estado;
     private final LocalDateTime fechaCreacion;
     private LocalDateTime fechaEnvio;
     private Long invitadoId;
 
-    public Invitacion(Long id, Long invitadorId, String emailOriginal, EmailNormalizado emailNormalizado,
+    public Invitacion(Long id, Long invitadorId, String emailNormalizado,
                       EstadoInvitacion estado, LocalDateTime fechaCreacion,
                       LocalDateTime fechaEnvio, Long invitadoId) {
         if (invitadorId == null || invitadorId <= 0) {
             throw new IllegalArgumentException("El invitador es obligatorio");
         }
-        if (emailOriginal == null || emailOriginal.trim().isBlank()) {
-            throw new IllegalArgumentException("El correo electrónico es obligatorio");
-        }
         this.id = id;
         this.invitadorId = invitadorId;
-        this.emailOriginal = emailOriginal.trim();
-        this.emailNormalizado = emailNormalizado;
+        this.emailNormalizado = EmailNormalizer.normalize(emailNormalizado);
         this.estado = estado == null ? EstadoInvitacion.PENDIENTE_ENVIO : estado;
         this.fechaCreacion = fechaCreacion == null ? LocalDateTime.now(ZoneOffset.UTC) : fechaCreacion;
         this.fechaEnvio = fechaEnvio;
@@ -64,8 +61,7 @@ public class Invitacion {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Long getInvitadorId() { return invitadorId; }
-    public String getEmailOriginal() { return emailOriginal; }
-    public EmailNormalizado getEmailNormalizado() { return emailNormalizado; }
+    public String getEmailNormalizado() { return emailNormalizado; }
     public EstadoInvitacion getEstado() { return estado; }
     public LocalDateTime getFechaCreacion() { return fechaCreacion; }
     public LocalDateTime getFechaEnvio() { return fechaEnvio; }

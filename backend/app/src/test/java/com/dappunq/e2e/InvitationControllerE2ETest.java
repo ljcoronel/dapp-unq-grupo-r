@@ -1,7 +1,7 @@
 package com.dappunq.e2e;
 
 import com.dappunq.adapter.InvitationMailSender;
-import com.dappunq.model.invitacion.EmailNormalizado;
+import com.dappunq.model.EmailNormalizer;
 import com.dappunq.security.JwtService;
 import com.dappunq.security.UserPrincipal;
 import com.dappunq.model.User;
@@ -88,7 +88,7 @@ class InvitationControllerE2ETest {
 
     @Test
     void normalizedEmailUtilityMatchesTrimmedMixedCaseAddress() {
-        assertThat(EmailNormalizado.normalizar("  Invitado@Ejemplo.COM ").valor())
+        assertThat(EmailNormalizer.normalize("  Invitado@Ejemplo.COM "))
                 .isEqualTo("invitado@ejemplo.com");
     }
 
@@ -96,8 +96,8 @@ class InvitationControllerE2ETest {
     void registrationNormalizesAndAttributesSentInvitation() throws Exception {
         User inviter = users.save(new User("inviterAttribution", "inviter-attribution@example.com",
                 passwordEncoder.encode("secreto123")));
-        Invitacion sent = new Invitacion(null, inviter.getId(), " Invitado@Ejemplo.COM ",
-                EmailNormalizado.normalizar(" Invitado@Ejemplo.COM "),
+        Invitacion sent = new Invitacion(null, inviter.getId(),
+                EmailNormalizer.normalize(" Invitado@Ejemplo.COM "),
                 EstadoInvitacion.PENDIENTE_ENVIO, java.time.LocalDateTime.now(), null, null);
         sent = invitations.save(sent);
         sent.marcarEnviada(java.time.LocalDateTime.now());
@@ -110,7 +110,7 @@ class InvitationControllerE2ETest {
                 .andExpect(jsonPath("$.nombre").value("guestUser"));
 
         Invitacion attributed = invitations.findByEmail(
-                EmailNormalizado.normalizar("invitado@ejemplo.com")).orElse(null);
+                EmailNormalizer.normalize("invitado@ejemplo.com")).orElse(null);
         assertThat(attributed).isNotNull();
         assertThat(attributed.getInvitadoId()).isNotNull();
     }

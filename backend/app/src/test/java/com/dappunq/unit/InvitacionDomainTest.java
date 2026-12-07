@@ -1,10 +1,10 @@
 package com.dappunq.unit;
 
 import com.dappunq.model.invitacion.BeneficioCompra;
-import com.dappunq.model.invitacion.EmailNormalizado;
 import com.dappunq.model.invitacion.EstadoBeneficio;
 import com.dappunq.model.invitacion.EstadoInvitacion;
 import com.dappunq.model.invitacion.Invitacion;
+import com.dappunq.model.EmailNormalizer;
 import com.dappunq.model.invitacion.TipoBeneficio;
 import org.junit.jupiter.api.Test;
 
@@ -17,7 +17,7 @@ class InvitacionDomainTest {
     @Test
     void normalizaCorreoConTrimYMinusculas() {
         assertEquals("invitado@ejemplo.com",
-                EmailNormalizado.normalizar("  Invitado@Ejemplo.COM ").valor());
+                EmailNormalizer.normalize("  Invitado@Ejemplo.COM "));
     }
 
     @Test
@@ -40,7 +40,6 @@ class InvitacionDomainTest {
 
     private Invitacion pendingInvitation() {
         return new Invitacion(null, 10L, " Invitado@Ejemplo.COM ",
-                EmailNormalizado.normalizar(" Invitado@Ejemplo.COM "),
                 EstadoInvitacion.PENDIENTE_ENVIO, LocalDateTime.now(), null, null);
     }
 }

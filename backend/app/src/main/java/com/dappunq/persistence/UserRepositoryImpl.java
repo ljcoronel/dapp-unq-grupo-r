@@ -1,7 +1,7 @@
 package com.dappunq.persistence;
 
 import com.dappunq.model.User;
-import com.dappunq.model.invitacion.EmailNormalizado;
+import com.dappunq.model.EmailNormalizer;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -64,7 +64,7 @@ public class UserRepositoryImpl implements UserRepository {
         if (email == null || email.isBlank()) {
             return Optional.empty();
         }
-        return jpaUserEntityRepository.findByNormalizedEmail(EmailNormalizado.normalizar(email).valor())
+        return jpaUserEntityRepository.findByNormalizedEmail(EmailNormalizer.normalize(email))
                 .map(userMapper::toDomain);
     }
 
