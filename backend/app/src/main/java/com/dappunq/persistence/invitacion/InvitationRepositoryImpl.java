@@ -25,7 +25,7 @@ public class InvitationRepositoryImpl implements InvitationRepository {
         InvitacionEntity entity = mapper.toEntity(invitacion);
         InvitacionEntity saved = jpaRepository.save(entity);
         Invitacion domain = mapper.toDomain(saved);
-        invitacion.setId(saved.getId());
+        invitacion.setId(domain.getId());
         return domain;
     }
 
