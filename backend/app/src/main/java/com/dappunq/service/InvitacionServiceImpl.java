@@ -65,8 +65,8 @@ public class InvitacionServiceImpl implements InvitacionService {
         }
 
         try {
-            mailSender.sendPlainText(normalized.valor(), "Te invitamos a DappUNQ",
-                    "Registrate en DappUNQ: http://localhost:5173/");
+            mailSender.sendPlainText(normalized.valor(), "Te invitamos a DappFC",
+                    "Registrate en DappFC: http://localhost:5173/");
             saved.marcarEnviada(java.time.LocalDateTime.now(ZoneOffset.UTC));
             invitations.save(saved);
         } catch (RuntimeException _) {
