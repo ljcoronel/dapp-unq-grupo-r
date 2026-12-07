@@ -23,7 +23,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+// false para que el test pase y evitar tener que pasarle
+// username y contraseña a todos los miembros del proyecto
+@SpringBootTest(properties = "management.health.mail.enabled=false")
 class ActuatorMetricsE2ETest {
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine");
 
@@ -90,19 +92,19 @@ class ActuatorMetricsE2ETest {
 
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"metricUserUnique\",\"password\":\"pass123\"}"))
+                        .content("{\"nombre\":\"metricUserUnique\",\"email\":\"metric@example.com\",\"password\":\"pass123\"}"))
                 .andExpect(status().isOk());
         assertThat(userRepository.countRegisteredUsers()).isEqualTo(initial + 1);
 
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"metricUserUnique\",\"password\":\"another\"}"))
+                        .content("{\"nombre\":\"metricUserUnique\",\"email\":\"metric@example.com\",\"password\":\"another\"}"))
                 .andExpect(status().isBadRequest());
         assertThat(userRepository.countRegisteredUsers()).isEqualTo(initial + 1);
 
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"\",\"password\":\"pass123\"}"))
+                        .content("{\"nombre\":\"\",\"email\":\"metric-invalid@example.com\",\"password\":\"pass123\"}"))
                 .andExpect(status().isBadRequest());
         assertThat(userRepository.countRegisteredUsers()).isEqualTo(initial + 1);
     }
@@ -111,7 +113,7 @@ class ActuatorMetricsE2ETest {
     void shouldAllowAuthenticatedMetricsAndPreserveProtectedBusinessRoutes() throws Exception {
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"metricLoginUser\",\"password\":\"metricPassword\"}"))
+                        .content("{\"nombre\":\"metricLoginUser\",\"email\":\"metric-login@example.com\",\"password\":\"metricPassword\"}"))
                 .andExpect(status().isOk());
 
         MvcResult login = mockMvc.perform(post("/login")

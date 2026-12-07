@@ -36,6 +36,14 @@
     {
       "key": "numberOfPlayers",
       "value": "50"
+    },
+    {
+      "key": "page",
+      "value": "1"
+    },
+    {
+      "key": "limit",
+      "value": "20"
     }
   ],
   "item": [
@@ -71,9 +79,35 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"nuevoUsuario\",\"password\":\"secreto123\"}"
+              "raw": "{\"nombre\":\"nuevoUsuario\",\"email\":\"usuario@example.com\",\"password\":\"secreto123\"}"
             },
             "url": "{{baseUrl}}/register"
+          }
+        }
+      ]
+    },
+    {
+      "name": "InvitacionControllerRest",
+      "item": [
+        {
+          "name": "POST /users/{invitadorId}/invite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"invitado@ejemplo.com\"}"
+            },
+            "url": "{{baseUrl}}/users/{{userId}}/invite"
           }
         }
       ]
@@ -98,6 +132,13 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/players"
+          }
+        },
+        {
+          "name": "GET /players/ranking",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/players/ranking?page={{page}}&limit={{limit}}"
           }
         },
         {
@@ -246,6 +287,12 @@
           "name": "POST /quotes/recalculate",
           "request": {
             "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
             "url": "{{baseUrl}}/quotes/recalculate"
           }
         },

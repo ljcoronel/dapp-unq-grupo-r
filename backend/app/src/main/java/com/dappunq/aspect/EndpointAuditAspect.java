@@ -37,7 +37,7 @@ import java.util.Set;
 public class EndpointAuditAspect {
     private static final Logger AUDIT_LOG = LoggerFactory.getLogger(EndpointAuditAspect.class);
     private static final Set<String> SENSITIVE_KEYS = Set.of(
-            "password", "contrasena", "token", "jwt", "apikey", "secret", "authorization"
+            "password", "contrasena", "token", "jwt", "apikey", "secret", "authorization", "email", "correo", "correoelectronico"
     );
 
     private final ObjectMapper objectMapper = new ObjectMapper();

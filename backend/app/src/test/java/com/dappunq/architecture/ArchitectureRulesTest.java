@@ -113,6 +113,14 @@ public class ArchitectureRulesTest {
                     .andShould().beAnnotatedWith(org.aspectj.lang.annotation.Aspect.class)
                     .because("El aspecto de auditoria REST debe permanecer centralizado en com.dappunq.aspect");
 
+    @ArchTest
+    static final ArchRule invitationAdaptersEndWithSender =
+            classes()
+                    .that().resideInAPackage("com.dappunq.adapter..")
+                    .and().implement(com.dappunq.adapter.InvitationMailSender.class)
+                    .should().haveSimpleNameEndingWith("InvitationSender")
+                    .because("Los adaptadores de correo de invitacion deben mantener el sufijo InvitationSender");
+
     private static com.tngtech.archunit.base.DescribedPredicate<? super JavaClass> repositoryInterface() {
         return new com.tngtech.archunit.base.DescribedPredicate<>("una interfaz de repositorio de com.dappunq") {
             @Override

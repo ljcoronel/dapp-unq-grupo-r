@@ -110,8 +110,8 @@ class HoldingsInvariantE2ETest {
 
         doNothing().when(scrapingService).scrape(anyString());
 
-        user = userRepository.save(new UserEntity("invariant_user", passwordEncoder.encode("secret")));
-        token = "Bearer " + jwtService.generateToken(new UserPrincipal(new User(user.getId(), user.getNombre(), user.getPasswordHash())));
+        user = userRepository.save(new UserEntity("invariant_user", "invariant@example.com", passwordEncoder.encode("secret")));
+        token = "Bearer " + jwtService.generateToken(new UserPrincipal(new User(user.getId(), user.getNombre(), user.getEmail(), user.getPasswordHash())));
         apiKey = apiKeyService.rotateScrapingApiKey();
 
         TeamEntity team = teamRepository.save(new TeamEntity(1L, "Team Test"));

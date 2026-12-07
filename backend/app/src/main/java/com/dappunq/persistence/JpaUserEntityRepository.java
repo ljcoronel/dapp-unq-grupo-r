@@ -12,6 +12,8 @@ import java.util.Optional;
 @Repository
 public interface JpaUserEntityRepository extends JpaRepository<UserEntity, Long> {
     Optional<UserEntity> findByNombreIgnoreCase(String nombre);
+    @Query("select u from UserEntity u where lower(trim(u.email)) = lower(trim(:email))")
+    Optional<UserEntity> findByNormalizedEmail(@Param("email") String email);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select u from UserEntity u where u.id = :id")

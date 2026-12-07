@@ -1,12 +1,11 @@
 package com.dappunq.service;
 
 import com.dappunq.dto.AuthResult;
-import com.dappunq.dto.UserRequestDTO;
 import com.dappunq.dto.UserResponseDTO;
 
 public interface AuthService {
 
-    AuthResult login(UserRequestDTO request);
+    AuthResult login(String nombre, String password);
 
-    UserResponseDTO register(UserRequestDTO request);
+    UserResponseDTO register(String nombre, String email, String password);
 }

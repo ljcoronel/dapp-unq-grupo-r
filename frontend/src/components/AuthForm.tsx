@@ -1,7 +1,13 @@
 import { useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 
-import { validateNombre, validatePassword } from '../utils/validation'
+import { validateEmail, validateNombre, validatePassword } from '../utils/validation'
+
+export interface AuthFormData {
+  nombre: string
+  email: string
+  password: string
+}
 
 interface AuthFormProps {
   title: string
@@ -9,14 +15,10 @@ interface AuthFormProps {
   submitLabel: string
   isLoading?: boolean
   error?: string
+  showEmailField?: boolean
   showCredentialRequirements?: boolean
   showValidationErrors?: boolean
-  onSubmit: (nombre: string, password: string) => void | Promise<void>
-}
-
-interface AuthFormData {
-  nombre: string
-  password: string
+  onSubmit: (formData: AuthFormData) => void | Promise<void>
 }
 
 const AuthForm = ({
@@ -25,15 +27,18 @@ const AuthForm = ({
   submitLabel,
   isLoading = false,
   error = '',
+  showEmailField = false,
   showCredentialRequirements = true,
   showValidationErrors = true,
   onSubmit,
 }: AuthFormProps) => {
-  const [formData, setFormData] = useState<AuthFormData>({ nombre: '', password: '' })
+  const [formData, setFormData] = useState<AuthFormData>({ nombre: '', email: '', password: '' })
 
   const nombreError = validateNombre(formData.nombre)
+  const emailError = showEmailField ? validateEmail(formData.email) : ''
   const passwordError = validatePassword(formData.password)
-  const isDisabled = isLoading || !!nombreError || !!passwordError || !formData.nombre || !formData.password
+  const isDisabled = isLoading || !!nombreError || !!emailError || !!passwordError
+    || !formData.nombre || (showEmailField && !formData.email) || !formData.password
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
@@ -50,7 +55,7 @@ const AuthForm = ({
       return
     }
 
-    onSubmit(formData.nombre, formData.password)
+    onSubmit(formData)
   }
 
   return (
@@ -80,6 +85,27 @@ const AuthForm = ({
           ) : null}
         </div>
 
+        {showEmailField ? (
+          <div>
+            <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-700">
+              Correo electrónico
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+              placeholder="Ingrese su correo electrónico"
+              autoComplete="email"
+            />
+            {showValidationErrors && emailError ? (
+              <p className="mt-2 text-sm text-red-600">{emailError}</p>
+            ) : null}
+          </div>
+        ) : null}
+
         <div>
           <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-700">
             Contraseña
@@ -103,6 +129,7 @@ const AuthForm = ({
           <ul className="space-y-1 text-sm text-slate-600">
             <li>• El nombre debe tener entre 4 y 16 caracteres.</li>
             <li>• El nombre no puede contener espacios.</li>
+            {showEmailField ? <li>• El correo electrónico debe tener un formato válido.</li> : null}
             <li>• La contraseña debe tener entre 4 y 16 caracteres.</li>
           </ul>
         ) : null}

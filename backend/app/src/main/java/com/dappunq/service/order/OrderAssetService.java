@@ -113,7 +113,8 @@ public class OrderAssetService {
     }
 
     @Transactional
-    public void liquidar(Orden compra, Orden venta, BigDecimal precioLiquidado) {
+    public void liquidar(Orden compra, Orden venta, BigDecimal precioLiquidado,
+                         BigDecimal importeComprador) {
         Long firstUserId = compra.getUsuarioId().compareTo(venta.getUsuarioId()) < 0
                 ? compra.getUsuarioId() : venta.getUsuarioId();
         Long secondUserId = compra.getUsuarioId().compareTo(venta.getUsuarioId()) < 0
@@ -123,7 +124,7 @@ public class OrderAssetService {
         UserEntity comprador = compra.getUsuarioId().equals(firstUserId) ? firstUser : secondUser;
         UserEntity vendedor = venta.getUsuarioId().equals(firstUserId) ? firstUser : secondUser;
         SaldoCreditos saldoComprador = saldo(comprador);
-        saldoComprador.liquidarCompra(compra.getPrecio().add(compra.getTolerancia()), precioLiquidado);
+        saldoComprador.liquidarCompra(compra.getPrecio().add(compra.getTolerancia()), importeComprador);
         actualizarSaldo(comprador, saldoComprador);
         SaldoCreditos saldoVendedor = saldo(vendedor);
         saldoVendedor.acreditar(precioLiquidado);

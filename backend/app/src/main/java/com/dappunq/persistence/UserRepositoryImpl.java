@@ -1,6 +1,7 @@
 package com.dappunq.persistence;
 
 import com.dappunq.model.User;
+import com.dappunq.model.EmailNormalizer;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -26,6 +27,7 @@ public class UserRepositoryImpl implements UserRepository {
             if (existingOpt.isPresent()) {
                 entity = existingOpt.get();
                 entity.setNombre(user.getNombre());
+                entity.setEmail(user.getEmail());
                 entity.setPasswordHash(user.getPasswordHash());
             } else {
                 entity = userMapper.toEntity(user);
@@ -55,6 +57,15 @@ public class UserRepositoryImpl implements UserRepository {
             return Optional.empty();
         }
         return jpaUserEntityRepository.findByNombreIgnoreCase(nombre.trim()).map(userMapper::toDomain);
+    }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        if (email == null || email.isBlank()) {
+            return Optional.empty();
+        }
+        return jpaUserEntityRepository.findByNormalizedEmail(EmailNormalizer.normalize(email))
+                .map(userMapper::toDomain);
     }
 
     @Override

@@ -42,9 +42,9 @@ export const login = async (nombre: string, password: string): Promise<LoginResu
   }
 }
 
-export const register = async (nombre: string, password: string): Promise<User> => {
+export const register = async (nombre: string, email: string, password: string): Promise<User> => {
   const result = await apiClient.POST('/register', {
-    body: { nombre, password },
+    body: { nombre, email, password },
   })
 
   return requireApiData(

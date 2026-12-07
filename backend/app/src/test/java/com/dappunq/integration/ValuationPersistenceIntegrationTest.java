@@ -33,7 +33,7 @@ class ValuationPersistenceIntegrationTest {
 
     @Test
     void persisteElValorAcumuladoYLoConservaEntreValuaciones() {
-        UserEntity user = userRepository.save(new UserEntity("valuation-user", "hash"));
+        UserEntity user = userRepository.save(new UserEntity("valuation-user", "valuation@example.com", "hash"));
         TeamEntity team = teamRepository.save(new TeamEntity(1L, "Team"));
         LeagueEntity league = leagueRepository.save(new LeagueEntity(1L, "League", "Region"));
         PlayerEntity player = playerRepository.save(new PlayerEntity(1L, "Player", team, league, 1, 180,
