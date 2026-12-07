@@ -27,8 +27,9 @@ class RankingDomainTest {
         assertThrows(IllegalArgumentException.class, () -> new RankingFiltros("Liga\nInterna", null, null, 1, 20));
         assertThrows(IllegalArgumentException.class, () -> new RankingJugador(
             0, 1L, "Jugador", "Equipo", "Liga", "Forward", BigDecimal.ONE, "ESTRATEGIA_A"));
+        BigDecimal valorNegativo = BigDecimal.valueOf(-1);
         assertThrows(IllegalArgumentException.class, () -> new RankingJugador(
-            1, 1L, "Jugador", "Equipo", "Liga", "Forward", BigDecimal.valueOf(-1), "ESTRATEGIA_A"));
+            1, 1L, "Jugador", "Equipo", "Liga", "Forward", valorNegativo, "ESTRATEGIA_A"));
     }
 
     @Test

@@ -13,14 +13,16 @@ public class RankingCacheKeyGenerator implements KeyGenerator {
 
     @Override
     public Object generate(Object target, Method method, Object... params) {
-        if (params.length == 0 || !(params[0] instanceof RankingFiltros filtros)) {
+        if (params.length == 0 || !(params[0] instanceof RankingFiltros(
+            String liga, String equipo, String posicion, int pagina, int limite
+        ))) {
             throw new IllegalArgumentException("RankingCacheKeyGenerator requiere RankingFiltros");
         }
-        return "pagina=" + component(String.valueOf(filtros.pagina()))
-                + "|limite=" + component(String.valueOf(filtros.limite()))
-                + "|liga=" + component(filtros.liga())
-                + "|equipo=" + component(filtros.equipo())
-                + "|posicion=" + component(filtros.posicion());
+        return "pagina=" + component(String.valueOf(pagina))
+                + "|limite=" + component(String.valueOf(limite))
+                + "|liga=" + component(liga)
+                + "|equipo=" + component(equipo)
+                + "|posicion=" + component(posicion);
     }
 
     private static String component(String value) {

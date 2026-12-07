@@ -67,7 +67,7 @@ public class OrderAssetService {
 
     @Transactional
     public void validarEstrategiaActiva(Long usuarioId) {
-        if (!tieneEstrategiaActiva(usuarioId)) {
+        if (!existeEstrategiaActiva(usuarioId)) {
             throw new OrdenException(CodigoErrorOrden.ESTRATEGIA_INACTIVA,
                     "El usuario debe tener una Estrategia de Valuación activa");
         }
@@ -75,6 +75,10 @@ public class OrderAssetService {
 
     @Transactional(readOnly = true)
     public boolean tieneEstrategiaActiva(Long usuarioId) {
+        return existeEstrategiaActiva(usuarioId);
+    }
+
+    private boolean existeEstrategiaActiva(Long usuarioId) {
         return strategies.findFirstByUserIdAndEstado(usuarioId, StrategyStatus.ACTUAL).isPresent();
     }
 

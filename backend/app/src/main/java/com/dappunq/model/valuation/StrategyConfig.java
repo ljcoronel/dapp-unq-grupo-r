@@ -24,16 +24,18 @@ public record StrategyConfig(StrategyType tipo, Map<Metric, BigDecimal> weights)
             throw ValuationDomainException.invalidWeights("metricas requeridas incompletas");
         }
 
-        BigDecimal sum = weights.values().stream()
-                .peek(v -> {
-                    if (v == null || v.signum() < 0) {
-                        throw ValuationDomainException.invalidWeights("no negativos");
-                    }
-                })
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal sum = BigDecimal.ZERO;
+        for (BigDecimal v : weights.values()) {
+            if (v == null || v.signum() < 0) {
+                throw ValuationDomainException.invalidWeights("no negativos");
+            }
+            sum = sum.add(v);
+        }
 
-        if (sum.compareTo(strategy == StrategyType.ESTRATEGIA_B ? BigDecimal.valueOf(95) : BigDecimal.valueOf(100)) != 0) {
-            throw ValuationDomainException.invalidWeights("la suma debe ser " + BigDecimal.valueOf(strategy == StrategyType.ESTRATEGIA_B ? 95 : 100));
+        BigDecimal expectedSum = BigDecimal.valueOf(strategy == StrategyType.ESTRATEGIA_B ? 95 : 100);
+
+        if (sum.compareTo(expectedSum) != 0) {
+            throw ValuationDomainException.invalidWeights("la suma debe ser " + expectedSum);
         }
     }
 }

@@ -16,11 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -81,14 +77,14 @@ class WeeklyValuationServiceTest {
         player = new PlayerEntity(10L, "Player 1", team, league, 25, 180, 75, "Defender", 10, 900, 2, 1, 0, 0, 1.5f, 85f, 3f, 1);
         player.setId(10L);
 
-        validWeightsA = new HashMap<>();
+        validWeightsA = new EnumMap<>(Metric.class);
         validWeightsA.put(Metric.GOALS, BigDecimal.valueOf(30));
         validWeightsA.put(Metric.ASSISTS, BigDecimal.valueOf(25));
         validWeightsA.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
         validWeightsA.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
         validWeightsA.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
 
-        validWeightsB = new HashMap<>();
+        validWeightsB = new EnumMap<>(Metric.class);
         validWeightsB.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(35));
         validWeightsB.put(Metric.AERIALS_WON, BigDecimal.valueOf(20));
         validWeightsB.put(Metric.MINUTES_PLAYED, BigDecimal.valueOf(20));

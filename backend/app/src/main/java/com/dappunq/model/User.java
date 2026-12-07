@@ -3,9 +3,14 @@ package com.dappunq.model;
 import com.dappunq.exception.InvalidUserDataException;
 import com.dappunq.model.invitacion.EmailNormalizado;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.Objects;
 
-public class User {
+public class User implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private Long id;
     private String nombre;
     private String email;

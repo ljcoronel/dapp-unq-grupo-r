@@ -13,7 +13,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Optional;
 
-// TODO: testear este Service
 @Service
 public class ValuationServiceImpl implements ValuationService {
 

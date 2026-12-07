@@ -24,10 +24,11 @@ import java.io.IOException;
 @EnableWebSecurity
 public class SecurityConfig {
     @Bean
+    @SuppressWarnings("java:S4502") // Safe: stateless API using only Authorization and X-API-Key headers (no cookies)
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                   JwtAuthenticationFilter jwtAuthenticationFilter,
                                                   ApiKeyAuthenticationFilter apiKeyAuthenticationFilter,
-                                                  UserDetailsService userDetailsService) throws Exception {
+                                                  UserDetailsService userDetailsService) {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> {})
@@ -78,7 +79,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) {
         return config.getAuthenticationManager();
     }
 }

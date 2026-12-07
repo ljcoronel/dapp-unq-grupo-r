@@ -43,7 +43,6 @@ public class HoldingsValuationService {
         this.normalizationRangeRepository = normalizationRangeRepository;
     }
 
-    // TODO: quizá esto deba ser parte de la inicialización del superusuario
     @Transactional
     public int revalue(Long userId, StrategyConfigEntity ce, ExecutionType type) {
         NormalizationContext context = currentNormalizationContext();

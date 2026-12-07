@@ -7,7 +7,11 @@ import com.dappunq.persistence.UserEntity;
 import com.dappunq.security.JwtService;
 import com.dappunq.security.UserPrincipal;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Named;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpHeaders;
@@ -19,6 +23,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import org.testcontainers.containers.PostgreSQLContainer;
+
+import java.util.stream.Stream;
 
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -70,19 +76,9 @@ class StrategyControllerE2ETest {
         token = "Bearer " + jwtService.generateToken(new UserPrincipal(new User(user.getId(), user.getNombre(), user.getEmail(), user.getPasswordHash())));
     }
 
-    @Test
-    void rechazoPorPesosInvalidosDevuelve400() throws Exception {
-        String invalidJson = """
-                {
-                  "tipo": "ESTRATEGIA_A",
-                  "pesos": {
-                    "GOALS": 50,
-                    "ASSISTS": 50,
-                    "PASS_SUCCESS_PERCENTAGE": 10
-                  }
-                }
-                """;
-
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("invalidStrategyPayloads")
+    void rechazoPorConfiguracionInvalidaDevuelve400(String invalidJson) throws Exception {
         mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
                         .header(HttpHeaders.AUTHORIZATION, token)
                         .contentType(MediaType.APPLICATION_JSON)
@@ -90,48 +86,39 @@ class StrategyControllerE2ETest {
                 .andExpect(status().isBadRequest());
     }
 
-    @Test
-    void rechazoPorMetricasMalEscritasDevuelve400() throws Exception {
-        String invalidJson = """
-                {
-                  "tipo": "ESTRATEGIA_A",
-                  "pesos": {
-                    "GOALZ": 30,
-                    "ASSISTS": 25,
-                    "PASS_SUCCESS_PERCENTAGE": 15,
-                    "AERIALS_WON": 15,
-                    "TIMES_MAN_OF_THE_MATCH": 15
-                  }
-                }
-                """;
-
-        mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
-                        .header(HttpHeaders.AUTHORIZATION, token)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(invalidJson))
-                .andExpect(status().isBadRequest());
-    }
-
-    @Test
-    void rechazoPorMetricasFueraDeScreamingSnakeCaseDevuelve400() throws Exception {
-        String invalidJson = """
+    private static Stream<Arguments> invalidStrategyPayloads() {
+        return Stream.of(
+            Arguments.of(Named.of("Pesos inválidos (no suman 100)", """
+            {
+              "tipo": "ESTRATEGIA_A",
+              "pesos": {
+                "GOALS": 50,
+                "ASSISTS": 50,
+                "PASS_SUCCESS_PERCENTAGE": 10
+              }
+            }
+            """)),
+            Arguments.of(Named.of("Métricas mal escritas", """
+            {
+              "tipo": "ESTRATEGIA_A",
+              "pesos": {
+                "GOALZ": 30,
+                "ASSISTS": 40,
+                "PASS_SUCCESS_PERCENTAGE": 30
+              }
+            }
+            """)),
+            Arguments.of(Named.of("Métricas fuera de SCREAMING_SNAKE_CASE", """
                 {
                   "tipo": "ESTRATEGIA_A",
                   "pesos": {
                     "goals": 30,
-                    "assists": 25,
-                    "passSuccessPercentage": 15,
-                    "aerialsWon": 15,
-                    "timesManOfTheMatch": 15
+                    "ASSISTS": 40,
+                    "PASS_SUCCESS_PERCENTAGE": 30
                   }
                 }
-                """;
-
-        mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
-                        .header(HttpHeaders.AUTHORIZATION, token)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(invalidJson))
-                .andExpect(status().isBadRequest());
+                """))
+        );
     }
 
     @Test
