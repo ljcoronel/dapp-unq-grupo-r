@@ -1,7 +1,6 @@
 package com.dappunq.service;
 
 import com.dappunq.adapter.InvitationMailSender;
-import com.dappunq.dto.InvitacionRequestDTO;
 import com.dappunq.model.invitacion.EmailNormalizado;
 import com.dappunq.model.invitacion.EstadoInvitacion;
 import com.dappunq.model.invitacion.Invitacion;
@@ -37,7 +36,7 @@ public class InvitacionServiceImpl implements InvitacionService {
     }
 
     @Transactional
-    public String invitar(Long invitadorId, InvitacionRequestDTO request) {
+    public String invitar(Long invitadorId, String emailInvitado) {
         if (invitadorId == null || invitadorId <= 0) {
             throw new InvitacionNoEncontradaException();
         }
@@ -50,12 +49,12 @@ public class InvitacionServiceImpl implements InvitacionService {
             throw new InvitacionNoElegibleException();
         }
 
-        EmailNormalizado normalized = EmailNormalizado.normalizar(request.email());
+        EmailNormalizado normalized = EmailNormalizado.normalizar(emailInvitado);
         if (invitations.findByEmail(normalized).isPresent()) {
             throw new InvitacionDuplicadaException();
         }
 
-        Invitacion invitation = new Invitacion(null, invitadorId, request.email(), normalized,
+        Invitacion invitation = new Invitacion(null, invitadorId, emailInvitado, normalized,
                 EstadoInvitacion.PENDIENTE_ENVIO,
                 LocalDateTime.now(ZoneOffset.UTC), null, null);
         Invitacion saved;

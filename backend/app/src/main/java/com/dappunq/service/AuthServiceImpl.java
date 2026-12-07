@@ -1,8 +1,6 @@
 package com.dappunq.service;
 
 import com.dappunq.dto.AuthResult;
-import com.dappunq.dto.LoginRequestDTO;
-import com.dappunq.dto.RegistrationRequestDTO;
 import com.dappunq.dto.UserResponseDTO;
 import com.dappunq.exception.InvalidCredentialsException;
 import com.dappunq.exception.UserAlreadyExistsException;
@@ -40,12 +38,12 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Transactional(readOnly = true)
-    public AuthResult login(LoginRequestDTO request) {
-        String nombre = normalizeName(request.nombre());
-        User user = userRepository.findByNombreIgnoreCase(nombre)
+    public AuthResult login(String nombre, String password) {
+        String nombreNormalizado = normalizeName(nombre);
+        User user = userRepository.findByNombreIgnoreCase(nombreNormalizado)
                 .orElseThrow(InvalidCredentialsException::new);
 
-        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+        if (!passwordEncoder.matches(password, user.getPasswordHash())) {
             throw new InvalidCredentialsException();
         }
 
@@ -53,16 +51,16 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Transactional
-    public UserResponseDTO register(RegistrationRequestDTO request) {
-        String nombre = normalizeName(request.nombre());
-        if (userRepository.findByNombreIgnoreCase(nombre).isPresent()) {
+    public UserResponseDTO register(String nombre, String email, String password) {
+        String nombreNormalizado = normalizeName(nombre);
+        if (userRepository.findByNombreIgnoreCase(nombreNormalizado).isPresent()) {
             throw new UserAlreadyExistsException();
         }
 
-        User user = new User(null, nombre, request.email(), passwordEncoder.encode(request.password()));
+        User user = new User(null, nombreNormalizado, email, passwordEncoder.encode(password));
         userRepository.save(user);
 
-        invitations.findSentByEmail(EmailNormalizado.normalizar(request.email()))
+        invitations.findSentByEmail(EmailNormalizado.normalizar(email))
                 .ifPresent(invitation -> {
                     if (invitation.getInvitadoId() == null) {
                         invitation.aceptar(user.getId());

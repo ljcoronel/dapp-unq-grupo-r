@@ -22,7 +22,7 @@ public class AuthControllerRest {
 
     @PostMapping("/login")
     public ResponseEntity<UserResponseDTO> login(@Valid @RequestBody LoginRequestDTO request) {
-        AuthResult result = authService.login(request);
+        AuthResult result = authService.login(request.nombre(), request.password());
         return ResponseEntity.ok()
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + result.token())
                 .body(result.user());
@@ -30,6 +30,6 @@ public class AuthControllerRest {
 
     @PostMapping("/register")
     public ResponseEntity<UserResponseDTO> register(@Valid @RequestBody RegistrationRequestDTO request) {
-        return ResponseEntity.ok(authService.register(request));
+        return ResponseEntity.ok(authService.register(request.nombre(), request.email(), request.password()));
     }
 }

@@ -32,6 +32,6 @@ public class InvitacionControllerRest {
             throw new InvitacionNoElegibleException();
         }
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of("message", invitations.invitar(invitadorId, request)));
+                .body(Map.of("message", invitations.invitar(invitadorId, request.email())));
     }
 }
