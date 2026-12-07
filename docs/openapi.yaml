@@ -9,6 +9,7 @@ servers:
 tags:
   - name: Autenticacion
   - name: Usuarios
+  - name: Invitaciones
   - name: Jugadores
   - name: Ranking
   - name: Ordenes
@@ -65,9 +66,10 @@ paths:
           $ref: '#/components/responses/BadRequest'
   /users/{invitadorId}/invite:
     post:
-      tags: [Usuarios]
+      tags: [Invitaciones]
       summary: Invitar a una persona por correo electronico
       operationId: inviteUserByEmail
+      description: El usuario autenticado debe coincidir con el identificador invitadorId de la ruta.
       security:
         - bearerAuth: []
       parameters:

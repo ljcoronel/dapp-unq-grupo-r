@@ -36,6 +36,14 @@
     {
       "key": "numberOfPlayers",
       "value": "50"
+    },
+    {
+      "key": "page",
+      "value": "1"
+    },
+    {
+      "key": "limit",
+      "value": "20"
     }
   ],
   "item": [
@@ -79,7 +87,7 @@
       ]
     },
     {
-      "name": "UserControllerRest",
+      "name": "InvitacionControllerRest",
       "item": [
         {
           "name": "POST /users/{invitadorId}/invite",
@@ -101,7 +109,12 @@
             },
             "url": "{{baseUrl}}/users/{{userId}}/invite"
           }
-        },
+        }
+      ]
+    },
+    {
+      "name": "UserControllerRest",
+      "item": [
         {
           "name": "GET /users/{id}",
           "request": {
@@ -119,6 +132,13 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/players"
+          }
+        },
+        {
+          "name": "GET /players/ranking",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/players/ranking?page={{page}}&limit={{limit}}"
           }
         },
         {
@@ -267,6 +287,12 @@
           "name": "POST /quotes/recalculate",
           "request": {
             "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
             "url": "{{baseUrl}}/quotes/recalculate"
           }
         },
