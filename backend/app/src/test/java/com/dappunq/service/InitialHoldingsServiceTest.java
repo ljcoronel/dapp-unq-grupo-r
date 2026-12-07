@@ -46,7 +46,7 @@ class InitialHoldingsServiceTest {
     @BeforeEach
     void setUp() {
         initialHoldingsService = new InitialHoldingsService(holdingRepository, playerRepository);
-        superuser = new UserEntity(999L, "superuser", "hash999");
+        superuser = new UserEntity(999L, "superuser", "superuser@example.com", "hash999", null);
 
         TeamEntity team = new TeamEntity(1L, "Team A");
         LeagueEntity league = new LeagueEntity(1L, "League A", "Region A");

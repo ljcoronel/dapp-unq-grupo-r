@@ -4,21 +4,34 @@ import com.dappunq.model.order.Orden;
 import com.dappunq.model.order.TipoOperacionOrden;
 import com.dappunq.model.order.exception.CodigoErrorOrden;
 import com.dappunq.model.order.exception.OrdenException;
+import com.dappunq.model.invitacion.BeneficioCompra;
+import com.dappunq.model.invitacion.EstadoBeneficio;
+import com.dappunq.model.invitacion.TipoBeneficio;
+import com.dappunq.persistence.invitacion.BenefitRepository;
+import com.dappunq.persistence.invitacion.InvitationRepository;
 import com.dappunq.persistence.order.OrdenRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDateTime;
 import java.time.Instant;
+import java.time.ZoneOffset;
 
 @Service
 public class OrderSettlementService {
     private final OrdenRepository orders;
     private final OrderAssetService assets;
+    private final BenefitRepository benefits;
+    private final InvitationRepository invitations;
 
-    public OrderSettlementService(OrdenRepository orders, OrderAssetService assets) {
+    public OrderSettlementService(OrdenRepository orders, OrderAssetService assets,
+                                  BenefitRepository benefits, InvitationRepository invitations) {
         this.orders = orders;
         this.assets = assets;
+        this.benefits = benefits;
+        this.invitations = invitations;
     }
 
     @Transactional
@@ -33,8 +46,30 @@ public class OrderSettlementService {
         Instant ahora = Instant.now();
         compra.ejecutar(compra.getUsuarioId(), venta.getUsuarioId(), precio, ahora);
         venta.ejecutar(compra.getUsuarioId(), venta.getUsuarioId(), precio, ahora);
-        assets.liquidar(compra, venta, precio);
+
+        boolean hasPriorPurchase = orders.findEjecutadasByUsuario(compra.getUsuarioId()).stream()
+                .anyMatch(order -> order.getTipoOperacion() == TipoOperacionOrden.COMPRA);
         orders.save(compra);
         orders.save(venta);
+
+        BigDecimal importeComprador = precio;
+        var available = benefits.findOldestAvailableForUpdate(compra.getUsuarioId());
+        if (available.isPresent()) {
+            BeneficioCompra benefit = available.get();
+            benefit.consumir(compra.getId());
+            benefits.save(benefit);
+            importeComprador = precio.multiply(new BigDecimal("0.95"))
+                    .setScale(2, RoundingMode.HALF_UP);
+        }
+
+        assets.liquidar(compra, venta, precio, importeComprador);
+
+        invitations.findAcceptedByInvitadoId(compra.getUsuarioId()).ifPresent(invitation -> {
+            if (!hasPriorPurchase) {
+                benefits.save(new BeneficioCompra(null, invitation.getId(), invitation.getInvitadorId(),
+                        TipoBeneficio.INVITADOR, EstadoBeneficio.DISPONIBLE,
+                        LocalDateTime.now(ZoneOffset.UTC), null));
+            }
+        });
     }
 }

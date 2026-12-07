@@ -1,11 +1,8 @@
 package com.dappunq.e2e;
 
-import com.dappunq.model.User;
 import com.dappunq.persistence.JpaUserEntityRepository;
 import com.dappunq.persistence.StrategyConfigRepository;
 import com.dappunq.persistence.UserEntity;
-import com.dappunq.security.JwtService;
-import com.dappunq.security.UserPrincipal;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Named;
 import org.junit.jupiter.api.Test;
@@ -14,7 +11,6 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -58,12 +54,8 @@ class StrategyControllerE2ETest {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @Autowired
-    private JwtService jwtService;
-
     private MockMvc mockMvc;
     private UserEntity user;
-    private String token;
 
     @BeforeEach
     void setUp() {
@@ -71,15 +63,13 @@ class StrategyControllerE2ETest {
         strategyConfigRepository.deleteAll();
         userRepository.deleteAll();
 
-        user = userRepository.save(new UserEntity("e2e_user", passwordEncoder.encode("secret")));
-        token = "Bearer " + jwtService.generateToken(new UserPrincipal(new User(user.getId(), user.getNombre(), user.getPasswordHash())));
+        user = userRepository.save(new UserEntity("e2e_user", "e2e-user@example.com", passwordEncoder.encode("secret")));
     }
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("invalidStrategyPayloads")
     void rechazoPorConfiguracionInvalidaDevuelve400(String invalidJson) throws Exception {
         mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
-                        .header(HttpHeaders.AUTHORIZATION, token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(invalidJson))
                 .andExpect(status().isBadRequest());
@@ -122,8 +112,7 @@ class StrategyControllerE2ETest {
 
     @Test
     void getSinEstrategiaDevuelveEstadoSinEstrategia() throws Exception {
-        mockMvc.perform(get("/strategy/" + user.getId())
-                        .header(HttpHeaders.AUTHORIZATION, token))
+        mockMvc.perform(get("/strategy/" + user.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.estado").value("SIN_ESTRATEGIA"))
                 .andExpect(jsonPath("$.actual.estrategia").doesNotExist())
@@ -146,13 +135,11 @@ class StrategyControllerE2ETest {
                 """;
 
         mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
-                        .header(HttpHeaders.AUTHORIZATION, token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(strategyJson))
                 .andExpect(status().isOk());
 
-        mockMvc.perform(get("/strategy/" + user.getId())
-                        .header(HttpHeaders.AUTHORIZATION, token))
+        mockMvc.perform(get("/strategy/" + user.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.actual.estrategia").value("ESTRATEGIA_A"))
                 .andExpect(jsonPath("$.estado").value("ACTUAL"))
@@ -187,19 +174,16 @@ class StrategyControllerE2ETest {
                 """;
 
         mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
-                        .header(HttpHeaders.AUTHORIZATION, token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(actualStrategyJson))
                 .andExpect(status().isOk());
 
         mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
-                        .header(HttpHeaders.AUTHORIZATION, token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(pendingStrategyJson))
                 .andExpect(status().isOk());
 
-        mockMvc.perform(get("/strategy/" + user.getId())
-                        .header(HttpHeaders.AUTHORIZATION, token))
+        mockMvc.perform(get("/strategy/" + user.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.actual.estrategia").value("ESTRATEGIA_A"))
                 .andExpect(jsonPath("$.actual.pesos.GOALS").value(30))
@@ -223,7 +207,6 @@ class StrategyControllerE2ETest {
                 """;
 
         mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
-                        .header(HttpHeaders.AUTHORIZATION, token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(firstStrategyJson))
                 .andExpect(status().isOk())
@@ -243,15 +226,13 @@ class StrategyControllerE2ETest {
                 """;
 
         mockMvc.perform(put("/strategy/" + user.getId() + "/configure")
-                        .header(HttpHeaders.AUTHORIZATION, token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(secondStrategyJson))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.actual").exists())
                 .andExpect(jsonPath("$.pendiente").exists());
 
-        mockMvc.perform(get("/strategy/" + user.getId())
-                        .header(HttpHeaders.AUTHORIZATION, token))
+        mockMvc.perform(get("/strategy/" + user.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.actual.estrategia").value("ESTRATEGIA_A"))
                 .andExpect(jsonPath("$.pendiente.estrategia").value("ESTRATEGIA_B"));

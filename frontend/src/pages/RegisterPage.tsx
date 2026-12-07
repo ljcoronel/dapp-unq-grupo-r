@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router'
 import type { MouseEvent } from 'react'
 
 import AuthForm from '../components/AuthForm'
+import type { AuthFormData } from '../components/AuthForm'
 import { useAuth } from '../context/AuthContext'
 
 const RegisterPage = () => {
@@ -17,11 +18,11 @@ const RegisterPage = () => {
     setError('')
   }
 
-  const handleSubmit = async (nombre: string, password: string) => {
+  const handleSubmit = async ({ nombre, email, password }: AuthFormData) => {
     setError('')
 
     try {
-      await registration(nombre, password)
+      await registration(nombre, email, password)
       navigate('/login', { replace: true })
     } catch {
       // The AuthContext already stores the user-facing error message.
@@ -33,10 +34,11 @@ const RegisterPage = () => {
       <div className="w-full max-w-md">
         <AuthForm
           title="Crear cuenta"
-          subtitle="Registra tu nombre de usuario y contraseña para continuar."
+          subtitle="Registra tu nombre de usuario, correo electrónico y contraseña para continuar."
           submitLabel="Crear cuenta"
           isLoading={isLoading}
           error={error}
+          showEmailField
           onSubmit={handleSubmit}
         />
 

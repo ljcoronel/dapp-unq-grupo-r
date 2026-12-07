@@ -79,7 +79,7 @@ class InitialHoldingsIntegrationTest {
         leagueRepository.deleteAll();
         userRepository.deleteAll();
 
-        user = userRepository.save(new UserEntity("test_user_holding", "pass"));
+        user = userRepository.save(new UserEntity("test_user_holding", "holdings@example.com", "pass"));
         TeamEntity team = teamRepository.save(new TeamEntity(1L, "Team Test"));
         LeagueEntity league = leagueRepository.save(new LeagueEntity(1L, "League Test", "Region Test"));
         player = playerRepository.save(new PlayerEntity(1L, "Player Test", team, league, 22, 175, 70, "Midfielder", 5, 400, 1, 1, 0, 0, 1.2f, 82f, 1.5f, 0));

@@ -51,19 +51,23 @@ class AuthRegisterIntegrationTest {
     void shouldRegisterNewUser() throws Exception {
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"nuevoUsuario\",\"password\":\"secret\"}"))
+                        .content("{\"nombre\":\"nuevoUsuario\",\"email\":\"nuevo@example.com\",\"password\":\"secret\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nombre").value("nuevoUsuario"));
+        org.assertj.core.api.Assertions.assertThat(userRepository.findByNombreIgnoreCase("nuevoUsuario"))
+                .get()
+                .extracting(User::getEmail)
+                .isEqualTo("nuevo@example.com");
     }
 
     @Test
     void shouldRejectDuplicateUser() throws Exception {
         // Pre-persist via the domain repository boundary (as the new architecture requires)
-        userRepository.save(new User("duplicado", passwordEncoder.encode("secret")));
+        userRepository.save(new User("duplicado", "duplicado@example.com", passwordEncoder.encode("secret")));
 
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"duplicado\",\"password\":\"secret\"}"))
+                        .content("{\"nombre\":\"duplicado\",\"email\":\"dup@example.com\",\"password\":\"secret\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("Usuario existente"));
     }
@@ -73,7 +77,7 @@ class AuthRegisterIntegrationTest {
         // Whitespace surrounding the name is trimmed by AuthService normalization
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"  normalizado  \",\"password\":\"secret\"}"))
+                        .content("{\"nombre\":\"  normalizado  \",\"email\":\"normalizado@example.com\",\"password\":\"secret\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nombre").value("normalizado"));
     }
@@ -82,7 +86,24 @@ class AuthRegisterIntegrationTest {
     void shouldRejectBlankName() throws Exception {
         mockMvc.perform(post("/register")
                         .contentType("application/json")
-                        .content("{\"nombre\":\"   \",\"password\":\"secret\"}"))
+                        .content("{\"nombre\":\"   \",\"email\":\"invalido@example.com\",\"password\":\"secret\"}"))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void shouldRejectMissingEmail() throws Exception {
+        mockMvc.perform(post("/register")
+                        .contentType("application/json")
+                        .content("{\"nombre\":\"sinEmail\",\"password\":\"secret\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldRejectEmailWithInvalidFormat() throws Exception {
+        mockMvc.perform(post("/register")
+                        .contentType("application/json")
+                        .content("{\"nombre\":\"emailInvalido\",\"email\":\"no-es-un-email\",\"password\":\"secret\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
 }

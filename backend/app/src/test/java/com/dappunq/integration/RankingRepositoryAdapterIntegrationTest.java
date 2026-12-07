@@ -47,11 +47,11 @@ class RankingRepositoryAdapterIntegrationTest {
         jdbcTemplate.update("DELETE FROM valuaciones WHERE jugador_id IN (SELECT id FROM players WHERE external_id = 700)");
         jdbcTemplate.update("DELETE FROM players WHERE external_id = 700");
         var superusuario = users.findByNombreIgnoreCase("superuser")
-            .orElseGet(() -> users.save(new UserEntity("superuser", "hash")));
+            .orElseGet(() -> users.save(new UserEntity("superuser", "ranking-superuser@example.com", "hash")));
         var inversor = users.findByNombreIgnoreCase("ranking-inversor")
-            .orElseGet(() -> users.save(new UserEntity("ranking-inversor", "hash")));
+            .orElseGet(() -> users.save(new UserEntity("ranking-inversor", "ranking-inversor@example.com", "hash")));
         var inversorB = users.findByNombreIgnoreCase("ranking-inversor-b")
-            .orElseGet(() -> users.save(new UserEntity("ranking-inversor-b", "hash")));
+            .orElseGet(() -> users.save(new UserEntity("ranking-inversor-b", "ranking-inversor-b@example.com", "hash")));
         var liga = leagues.findByExternalId(2L)
             .orElseGet(() -> leagues.save(new LeagueEntity(2L, "Premier League", "Inglaterra")));
         var equipo = teams.findByExternalId(10L)

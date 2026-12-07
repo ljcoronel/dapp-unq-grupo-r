@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import type { MouseEvent } from 'react'
 
 import AuthForm from '../components/AuthForm'
+import type { AuthFormData } from '../components/AuthForm'
 import { useAuth } from '../context/AuthContext'
 
 interface RedirectLocation {
@@ -61,7 +62,7 @@ const LoginPage = () => {
     setError('')
   }
 
-  const handleSubmit = async (nombre: string, password: string) => {
+  const handleSubmit = async ({ nombre, password }: AuthFormData) => {
     setError('')
 
     try {

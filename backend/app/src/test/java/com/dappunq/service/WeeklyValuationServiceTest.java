@@ -70,7 +70,7 @@ class WeeklyValuationServiceTest {
                 normalizationRangeRepository
         );
 
-        userWithStrategy = new UserEntity(1L, "user1", "hash1");
+        userWithStrategy = new UserEntity(1L, "user1", "user1@example.com", "hash1", null);
 
         TeamEntity team = new TeamEntity(1L, "Team A");
         LeagueEntity league = new LeagueEntity(1L, "League A", "Region A");

@@ -26,6 +26,18 @@ export const validatePassword = (password: string): string => {
   return ''
 }
 
+export const validateEmail = (email: string): string => {
+  if (!email || !email.trim()) {
+    return 'El correo electrónico es obligatorio.'
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    return 'El correo electrónico no tiene un formato válido.'
+  }
+
+  return ''
+}
+
 interface Credentials {
   nombre: string
   password: string

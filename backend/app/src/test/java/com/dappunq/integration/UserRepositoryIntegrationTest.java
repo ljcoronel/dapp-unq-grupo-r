@@ -54,7 +54,7 @@ class UserRepositoryIntegrationTest {
     @Test
     @DisplayName("Should save a new User, assign database ID, and retrieve it by ID")
     void shouldSaveAndRetrieveNewUser() {
-        User user = new User("juanPerez", "hashedPassword123");
+        User user = new User("juanPerez", "juan@example.com", "hashedPassword123");
 
         User saved = userRepository.save(user);
 
@@ -62,19 +62,21 @@ class UserRepositoryIntegrationTest {
         assertThat(saved.getId()).isNotNull().isPositive();
         assertThat(user.getId()).isEqualTo(saved.getId());
         assertThat(saved.getNombre()).isEqualTo("juanPerez");
+        assertThat(saved.getEmail()).isEqualTo("juan@example.com");
         assertThat(saved.getPasswordHash()).isEqualTo("hashedPassword123");
 
         Optional<User> found = userRepository.findById(saved.getId());
         assertThat(found).isPresent();
         assertThat(found.get().getId()).isEqualTo(saved.getId());
         assertThat(found.get().getNombre()).isEqualTo("juanPerez");
+        assertThat(found.get().getEmail()).isEqualTo("juan@example.com");
         assertThat(found.get().getPasswordHash()).isEqualTo("hashedPassword123");
     }
 
     @Test
     @DisplayName("Should find user by nombre case-insensitively and handle whitespace")
     void shouldFindUserByNombreIgnoreCase() {
-        User user = new User("MariaLopez", "passHash456");
+        User user = new User("MariaLopez", "maria@example.com", "passHash456");
         userRepository.save(user);
         entityManager.flush();
 
@@ -105,7 +107,7 @@ class UserRepositoryIntegrationTest {
     void shouldPreservePersistenceMetadataOnUserEntityWithoutLeakingToDomain() {
         LocalDateTime beforeSave = LocalDateTime.now().minusSeconds(1);
 
-        User saved = userRepository.save(new User("metaUser", "metaHash"));
+        User saved = userRepository.save(new User("metaUser", "meta@example.com", "metaHash"));
         entityManager.flush();
 
         UserEntity entity = jpaUserEntityRepository.findById(saved.getId()).orElseThrow();
@@ -122,7 +124,7 @@ class UserRepositoryIntegrationTest {
     @Test
     @DisplayName("Should update existing user and preserve original createdAt")
     void shouldUpdateExistingUserAndPreserveCreatedAt() {
-        User saved = userRepository.save(new User("userBeforeUpdate", "oldHash"));
+        User saved = userRepository.save(new User("userBeforeUpdate", "before@example.com", "oldHash"));
         entityManager.flush();
 
         UserEntity initialEntity = jpaUserEntityRepository.findById(saved.getId()).orElseThrow();
@@ -147,12 +149,31 @@ class UserRepositoryIntegrationTest {
     @Test
     @DisplayName("Should reject duplicate username with DataIntegrityViolationException")
     void shouldRejectDuplicateUsername() {
-        userRepository.save(new User("uniqueUser", "hash1"));
+        userRepository.save(new User("uniqueUser", "unique1@example.com", "hash1"));
         entityManager.flush();
-        User duplicateUser = new User("uniqueUser", "hash2");
+        User duplicateUser = new User("uniqueUser", "unique2@example.com", "hash2");
 
         assertThatThrownBy(() -> userRepository.save(duplicateUser))
                 .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    @DisplayName("Should reject duplicate email with DataIntegrityViolationException")
+    void shouldRejectDuplicateEmail() {
+        userRepository.save(new User("emailUserOne", "shared@example.com", "hash1"));
+        entityManager.flush();
+        User userWithDuplicateEmail = new User("emailUserTwo", "shared@example.com", "hash2");
+
+        assertThatThrownBy(() -> userRepository.save(userWithDuplicateEmail))
+            .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    @DisplayName("Should reject null email at the database boundary")
+    void shouldRejectNullEmail() {
+        UserEntity userWithoutEmail = new UserEntity("noEmail", null, "hash");
+        assertThatThrownBy(() -> jpaUserEntityRepository.saveAndFlush(userWithoutEmail))
+            .isInstanceOf(DataIntegrityViolationException.class);
     }
 
     @Test
@@ -167,8 +188,8 @@ class UserRepositoryIntegrationTest {
     void shouldCountPersistedRegisteredUsers() {
         assertThat(userRepository.countRegisteredUsers()).isZero();
 
-        userRepository.save(new User("primerUsuario", "hash1"));
-        userRepository.save(new User("segundoUsuario", "hash2"));
+        userRepository.save(new User("primerUsuario", "primer@example.com", "hash1"));
+        userRepository.save(new User("segundoUsuario", "segundo@example.com", "hash2"));
         entityManager.flush();
 
         assertThat(userRepository.countRegisteredUsers()).isEqualTo(2);

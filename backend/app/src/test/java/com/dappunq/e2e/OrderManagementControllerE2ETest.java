@@ -96,7 +96,7 @@ class OrderManagementControllerE2ETest {
         leagues.deleteAll();
         users.deleteAll();
 
-        user = users.save(new UserEntity("market_e2e", "password"));
+        user = users.save(new UserEntity("market_e2e", "market-e2e@example.com", "password"));
         Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.GOALS, BigDecimal.valueOf(30));
         weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
@@ -167,7 +167,7 @@ class OrderManagementControllerE2ETest {
 
     @Test
     void endpointsDeVentaEHistorialSonPublicosYRechazanDatosInvalidos() throws Exception {
-        UserEntity seller = users.save(new UserEntity("market_seller", "password"));
+        UserEntity seller = users.save(new UserEntity("market_seller", "market-seller@example.com", "password"));
         Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.GOALS, BigDecimal.valueOf(30));
         weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
@@ -220,7 +220,7 @@ class OrderManagementControllerE2ETest {
 
     @Test
     void compraE2EConsumeLiquidezPrioritariaYQuedaPendienteAlAgotarse() throws Exception {
-        UserEntity superuser = users.save(new UserEntity("superuser", "password"));
+        UserEntity superuser = users.save(new UserEntity("superuser", "e2e-superuser@example.com", "password"));
         Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.GOALS, BigDecimal.valueOf(30));
         weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
@@ -248,7 +248,7 @@ class OrderManagementControllerE2ETest {
             String path, String content, UserEntity account) {
         return post(path)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtService.generateToken(
-                        new UserPrincipal(new User(account.getId(), account.getNombre(), account.getPasswordHash()))))
+                        new UserPrincipal(new User(account.getId(), account.getNombre(), account.getEmail(), account.getPasswordHash()))))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(content);
     }

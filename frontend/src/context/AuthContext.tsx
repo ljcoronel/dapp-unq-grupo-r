@@ -15,7 +15,7 @@ interface AuthContextValue {
   isLoading: boolean
   error: string
   login: (nombre: string, password: string) => Promise<User>
-  registration: (nombre: string, password: string) => Promise<User>
+  registration: (nombre: string, email: string, password: string) => Promise<User>
   logout: () => void
   setError: (message: string) => void
 }
@@ -76,12 +76,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     }
   }, [])
 
-  const registration = useCallback(async (nombre: string, password: string) => {
+  const registration = useCallback(async (nombre: string, email: string, password: string) => {
     setIsLoading(true)
     setError('')
 
     try {
-      const user = await registerRequest(nombre, password)
+      const user = await registerRequest(nombre, email, password)
       return user
     } catch (requestError) {
       const message = getUserFacingError(requestError, 'No se pudo crear la cuenta.')

@@ -12,16 +12,18 @@ public class User implements Serializable {
 
     private Long id;
     private String nombre;
+    private String email;
     private String passwordHash;
 
-    public User(Long id, String nombre, String passwordHash) {
+    public User(Long id, String nombre, String email, String passwordHash) {
         setId(id);
         setNombre(nombre);
+        setEmail(email);
         setPasswordHash(passwordHash);
     }
 
-    public User(String nombre, String passwordHash) {
-        this(null, nombre, passwordHash);
+    public User(String nombre, String email, String passwordHash) {
+        this(null, nombre, email, passwordHash);
     }
 
     public Long getId() {
@@ -48,6 +50,17 @@ public class User implements Serializable {
             throw new InvalidUserDataException("El nombre es obligatorio");
         }
         this.nombre = sanitized;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        if (email == null || email.trim().isBlank()) {
+            throw new InvalidUserDataException("El correo electrónico es obligatorio");
+        }
+        this.email = EmailNormalizer.normalize(email);
     }
 
     public String getPasswordHash() {

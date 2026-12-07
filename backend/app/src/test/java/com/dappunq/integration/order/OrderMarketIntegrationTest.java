@@ -138,7 +138,7 @@ class OrderMarketIntegrationTest {
 
     @Test
     void rechazaOrdenSinEstrategiaSinReservarCreditos() {
-        UserEntity userWithoutStrategy = users.save(new UserEntity("no_strategy", "password"));
+        UserEntity userWithoutStrategy = users.save(new UserEntity("no_strategy", "no-strategy@example.com", "password"));
         var orderRequest = request(userWithoutStrategy, 1, "10.00", "0.00");
 
         assertThrows(OrdenException.class,
@@ -185,7 +185,7 @@ class OrderMarketIntegrationTest {
         assertEquals(7, holdings.findByUserIdAndPlayerId(seller.getId(), player.getId())
                 .orElseThrow().getTokensBloqueados());
 
-        UserEntity withoutStrategy = users.save(new UserEntity("seller_without_strategy", "password"));
+        UserEntity withoutStrategy = users.save(new UserEntity("seller_without_strategy", "seller-no-strategy@example.com", "password"));
         holdings.save(new HoldingEntity(withoutStrategy, player, 5));
         var sinEstrategiaRequest = request(withoutStrategy, 1, "10.00", "0.00");
         assertThrows(OrdenException.class, () -> sells.crear(sinEstrategiaRequest));
@@ -287,7 +287,7 @@ class OrderMarketIntegrationTest {
     }
 
     private UserEntity userWithStrategy(String name) {
-        UserEntity user = users.save(new UserEntity(name, "password"));
+        UserEntity user = users.save(new UserEntity(name, name + "@example.com", "password"));
         Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.GOALS, BigDecimal.valueOf(30));
         weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
