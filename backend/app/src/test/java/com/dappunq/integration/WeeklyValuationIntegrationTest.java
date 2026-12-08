@@ -21,7 +21,7 @@ import com.dappunq.persistence.ValuationEntity;
 import com.dappunq.persistence.ValuationRepository;
 import com.dappunq.persistence.ValuationPersistenceMapper;
 import com.dappunq.service.WeeklyValuationService;
-import com.dappunq.service.WhoScoredScrapingService;
+import com.dappunq.service.ScrapingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +41,7 @@ import static com.dappunq.config.TestcontainersConfig.POSTGRES_IMAGE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.doNothing;
 
 @SpringBootTest
@@ -59,7 +59,7 @@ class WeeklyValuationIntegrationTest {
     }
 
     @MockitoBean
-    private WhoScoredScrapingService scrapingService;
+    private ScrapingService scrapingService;
 
     @Autowired
     private WeeklyValuationService weeklyValuationService;
@@ -102,7 +102,7 @@ class WeeklyValuationIntegrationTest {
         leagueRepository.deleteAll();
         userRepository.deleteAll();
 
-        doNothing().when(scrapingService).scrape(anyString());
+        doNothing().when(scrapingService).scrape(anyInt());
 
         user1 = userRepository.save(new UserEntity("user1", "user1@example.com", "hash1"));
         user2 = userRepository.save(new UserEntity("user2", "user2@example.com", "hash2"));

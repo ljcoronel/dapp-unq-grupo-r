@@ -53,6 +53,6 @@ public class QuoteControllerRest {
 
     @PostMapping("/scrape")
     public void scrape(@RequestParam(defaultValue = "50") @Min(1) int numberOfPlayers) {
-        scrapingService.scrape(String.valueOf(numberOfPlayers));
+        scrapingService.scrape(numberOfPlayers);
     }
 }

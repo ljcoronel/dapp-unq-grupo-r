@@ -1,12 +1,12 @@
 package com.dappunq.service;
 
 import com.dappunq.adapter.InvitationMailSender;
+import com.dappunq.exception.UserNotFoundException;
 import com.dappunq.model.EmailNormalizer;
 import com.dappunq.model.invitacion.EstadoInvitacion;
 import com.dappunq.model.invitacion.Invitacion;
 import com.dappunq.model.invitacion.exception.InvitacionDuplicadaException;
 import com.dappunq.model.invitacion.exception.InvitacionNoElegibleException;
-import com.dappunq.model.invitacion.exception.InvitacionNoEncontradaException;
 import com.dappunq.model.invitacion.exception.MailInvitacionException;
 import com.dappunq.model.order.TipoOperacionOrden;
 import com.dappunq.persistence.UserRepository;
@@ -38,10 +38,10 @@ public class InvitacionServiceImpl implements InvitacionService {
     @Transactional
     public String invitar(Long invitadorId, String emailInvitado) {
         if (invitadorId == null || invitadorId <= 0) {
-            throw new InvitacionNoEncontradaException();
+            throw new UserNotFoundException();
         }
         if (users.findById(invitadorId).isEmpty()) {
-            throw new InvitacionNoEncontradaException();
+            throw new UserNotFoundException();
         }
         boolean eligible = orders.findEjecutadasByUsuario(invitadorId).stream()
                 .anyMatch(order -> order.getTipoOperacion() == TipoOperacionOrden.COMPRA);

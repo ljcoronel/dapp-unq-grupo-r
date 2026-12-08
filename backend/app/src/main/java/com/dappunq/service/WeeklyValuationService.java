@@ -64,7 +64,7 @@ public class WeeklyValuationService {
 
     @Transactional
     public RecalculationSummary execute(ExecutionType executionType) {
-        String playersLimit = "50";
+        int playersLimit = 50;
         log.info("Iniciando ejecucion de valuacion tipo {} con limite de {} jugadores", executionType, playersLimit);
         scrapingService.scrape(playersLimit);
 

@@ -19,7 +19,7 @@ import com.dappunq.persistence.UserEntity;
 import com.dappunq.persistence.ValuationRepository;
 import com.dappunq.persistence.ValuationPersistenceMapper;
 import com.dappunq.persistence.order.JpaOrdenEntityRepository;
-import com.dappunq.service.WhoScoredScrapingService;
+import com.dappunq.service.ScrapingService;
 import com.dappunq.security.JwtService;
 import com.dappunq.security.UserPrincipal;
 import org.junit.jupiter.api.BeforeEach;
@@ -65,7 +65,7 @@ class OrderManagementControllerE2ETest {
     }
 
     @MockitoBean
-    private WhoScoredScrapingService scrapingService;
+    private ScrapingService scrapingService;
 
     @Autowired private WebApplicationContext context;
     @Autowired private JpaUserEntityRepository users;
