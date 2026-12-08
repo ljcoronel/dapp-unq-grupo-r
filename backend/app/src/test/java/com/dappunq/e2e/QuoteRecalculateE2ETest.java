@@ -9,7 +9,7 @@ import com.dappunq.persistence.TeamRepository;
 import com.dappunq.persistence.ApiKeyEntity;
 import com.dappunq.persistence.ApiKeyRepository;
 import com.dappunq.service.ApiKeyService;
-import com.dappunq.service.WhoScoredScrapingService;
+import com.dappunq.service.ScrapingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +23,7 @@ import org.springframework.web.context.WebApplicationContext;
 import org.testcontainers.containers.PostgreSQLContainer;
 
 import static com.dappunq.config.TestcontainersConfig.POSTGRES_IMAGE;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -47,7 +47,7 @@ class QuoteRecalculateE2ETest {
     }
 
     @MockitoBean
-    private WhoScoredScrapingService scrapingService;
+    private ScrapingService scrapingService;
 
     @Autowired
     private WebApplicationContext context;
@@ -78,7 +78,7 @@ class QuoteRecalculateE2ETest {
 
     @Test
     void recalculoAutorizadoSinJwtExitosoDevuelve200() throws Exception {
-        doNothing().when(scrapingService).scrape(anyString());
+        doNothing().when(scrapingService).scrape(anyInt());
 
         TeamEntity team = teamRepository.save(new TeamEntity(1L, "Team Test"));
         LeagueEntity league = leagueRepository.save(new LeagueEntity(1L, "League Test", "Region Test"));
@@ -92,7 +92,7 @@ class QuoteRecalculateE2ETest {
 
     @Test
     void recalculoAutorizadoConJwtExitosoDevuelve200() throws Exception {
-        doNothing().when(scrapingService).scrape(anyString());
+        doNothing().when(scrapingService).scrape(anyInt());
         TeamEntity team = teamRepository.save(new TeamEntity(2L, "Team JWT"));
         LeagueEntity league = leagueRepository.save(new LeagueEntity(2L, "League JWT", "Region JWT"));
         playerRepository.save(new PlayerEntity(2L, "Player JWT", team, league, 24, 180, 75, "Defender", 10, 900, 2, 1, 0, 0, 1.5f, 85f, 3f, 1));
@@ -104,7 +104,7 @@ class QuoteRecalculateE2ETest {
 
     @Test
     void recalculoAutorizadoConErrorEnScrapingDevuelve503() throws Exception {
-        doThrow(new RuntimeException("Simulated scraping failure")).when(scrapingService).scrape(anyString());
+        doThrow(new RuntimeException("Simulated scraping failure")).when(scrapingService).scrape(anyInt());
 
         mockMvc.perform(post("/quotes/recalculate").header("X-API-Key", apiKey))
                 .andExpect(status().isServiceUnavailable())

@@ -25,7 +25,7 @@ import com.dappunq.persistence.ValuationRepository;
 import com.dappunq.persistence.ValuationPersistenceMapper;
 import com.dappunq.persistence.order.JpaOrdenEntityRepository;
 import com.dappunq.persistence.order.OrdenEntity;
-import com.dappunq.service.WhoScoredScrapingService;
+import com.dappunq.service.ScrapingService;
 import com.dappunq.service.order.CancelarOrdenService;
 import com.dappunq.service.order.ConsultarOrdenesService;
 import com.dappunq.service.order.CrearOrdenCompraService;
@@ -70,7 +70,7 @@ class OrderMarketIntegrationTest {
     }
 
     @MockitoBean
-    private WhoScoredScrapingService scrapingService;
+    private ScrapingService scrapingService;
 
     @Autowired private CrearOrdenCompraService buys;
     @Autowired private CrearOrdenVentaService sells;

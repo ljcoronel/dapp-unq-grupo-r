@@ -9,7 +9,7 @@ import com.dappunq.persistence.*;
 import com.dappunq.service.ApiKeyService;
 import com.dappunq.security.JwtService;
 import com.dappunq.security.UserPrincipal;
-import com.dappunq.service.WhoScoredScrapingService;
+import com.dappunq.service.ScrapingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,7 +31,7 @@ import java.util.Map;
 
 import static com.dappunq.config.TestcontainersConfig.POSTGRES_IMAGE;
 import static org.hamcrest.Matchers.hasSize;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.doNothing;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -54,7 +54,7 @@ class HoldingsInvariantE2ETest {
     }
 
     @MockitoBean
-    private WhoScoredScrapingService scrapingService;
+    private ScrapingService scrapingService;
 
     @Autowired
     private WebApplicationContext context;
@@ -109,7 +109,7 @@ class HoldingsInvariantE2ETest {
         leagueRepository.deleteAll();
         userRepository.deleteAll();
 
-        doNothing().when(scrapingService).scrape(anyString());
+        doNothing().when(scrapingService).scrape(anyInt());
 
         user = userRepository.save(new UserEntity("invariant_user", "invariant@example.com", passwordEncoder.encode("secret")));
         token = "Bearer " + jwtService.generateToken(new UserPrincipal(new User(user.getId(), user.getNombre(), user.getEmail(), user.getPasswordHash())));

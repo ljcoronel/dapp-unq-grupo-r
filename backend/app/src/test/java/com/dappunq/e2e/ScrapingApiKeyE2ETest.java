@@ -1,7 +1,7 @@
 package com.dappunq.e2e;
 
 import com.dappunq.service.ApiKeyService;
-import com.dappunq.service.WhoScoredScrapingService;
+import com.dappunq.service.ScrapingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,7 +44,7 @@ class ScrapingApiKeyE2ETest {
     private ApiKeyService apiKeyService;
 
     @MockitoBean
-    private WhoScoredScrapingService whoScoredScrapingService;
+    private ScrapingService scrapingService;
 
     @BeforeEach
     void setUp() {
@@ -60,7 +60,7 @@ class ScrapingApiKeyE2ETest {
                         .param("numberOfPlayers", "1"))
                 .andExpect(status().isOk());
 
-        verify(whoScoredScrapingService).scrape("1");
+        verify(scrapingService).scrape(1);
     }
 
     @Test
@@ -74,7 +74,7 @@ class ScrapingApiKeyE2ETest {
                     .andExpect(status().isOk());
         }
 
-        verify(whoScoredScrapingService, times(4)).scrape("1");
+        verify(scrapingService, times(4)).scrape(1);
     }
 
     @Test
@@ -82,7 +82,7 @@ class ScrapingApiKeyE2ETest {
         mockMvc.perform(post("/quotes/scrape"))
                 .andExpect(status().isOk());
 
-        verify(whoScoredScrapingService).scrape("50");
+        verify(scrapingService).scrape(50);
     }
 
     @Test
@@ -92,7 +92,7 @@ class ScrapingApiKeyE2ETest {
                             .param("numberOfPlayers", value))
                     .andExpect(status().isBadRequest());
         }
-        verifyNoInteractions(whoScoredScrapingService);
+        verifyNoInteractions(scrapingService);
     }
 
     @Test
@@ -101,6 +101,6 @@ class ScrapingApiKeyE2ETest {
                         .param("numberOfPlayers", "25"))
                 .andExpect(status().isOk());
 
-        verify(whoScoredScrapingService).scrape("25");
+        verify(scrapingService).scrape(25);
     }
 }
