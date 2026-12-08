@@ -7,6 +7,8 @@ import com.dappunq.model.invitacion.exception.InvitacionNoEncontradaException;
 import com.dappunq.model.invitacion.exception.MailInvitacionException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -23,6 +25,14 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     private static final String MESSAGE_FIELD = "message";
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler(RecalculationFailedException.class)
+    public ResponseEntity<Map<String, String>> handleRecalculationFailure(RecalculationFailedException exception) {
+        log.error("Fallo operativo en recalculo manual de cotizaciones: {}", exception.getMessage(), exception);
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(Map.of(MESSAGE_FIELD, exception.getMessage()));
+    }
 
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleUserNotFound(UserNotFoundException ex) {
