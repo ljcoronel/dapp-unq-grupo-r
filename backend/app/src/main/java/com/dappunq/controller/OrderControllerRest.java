@@ -47,14 +47,16 @@ public class OrderControllerRest {
     public ResponseEntity<OrdenResponse> buy(@AuthenticationPrincipal UserPrincipal principal,
                                               @Valid @RequestBody CrearOrdenRequest request) {
         validateOwner(principal, request);
-        return created(buyOrders.crear(request));
+        return created(buyOrders.crear(request.usuarioId(), request.playerId(), request.quantity(),
+                request.price(), request.tolerance()));
     }
 
     @PostMapping("/orders/sell")
     public ResponseEntity<OrdenResponse> sell(@AuthenticationPrincipal UserPrincipal principal,
                                                @Valid @RequestBody CrearOrdenRequest request) {
         validateOwner(principal, request);
-        return created(sellOrders.crear(request));
+        return created(sellOrders.crear(request.usuarioId(), request.playerId(), request.quantity(),
+                request.price(), request.tolerance()));
     }
 
     private void validateOwner(UserPrincipal principal, CrearOrdenRequest request) {

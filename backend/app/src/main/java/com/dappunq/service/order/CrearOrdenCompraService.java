@@ -1,11 +1,12 @@
 package com.dappunq.service.order;
 
-import com.dappunq.dto.order.CrearOrdenRequest;
 import com.dappunq.model.order.Orden;
 import com.dappunq.model.order.TipoOperacionOrden;
 import com.dappunq.persistence.order.OrdenRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
 
 @Service
 public class CrearOrdenCompraService {
@@ -24,12 +25,13 @@ public class CrearOrdenCompraService {
     }
 
     @Transactional
-    public Orden crear(CrearOrdenRequest request) {
-        assets.bloquearJugador(request.playerId());
-        assets.validarUsuario(request.usuarioId());
-        assets.validarEstrategiaActiva(request.usuarioId());
-        Orden orden = Orden.crear(request.usuarioId(), TipoOperacionOrden.COMPRA,
-                request.playerId(), request.quantity(), request.price(), request.tolerance());
+    public Orden crear(Long usuarioId, Long playerId, Integer quantity,
+                       BigDecimal price, BigDecimal tolerance) {
+        assets.bloquearJugador(playerId);
+        assets.validarUsuario(usuarioId);
+        assets.validarEstrategiaActiva(usuarioId);
+        Orden orden = Orden.crear(usuarioId, TipoOperacionOrden.COMPRA,
+                playerId, quantity, price, tolerance);
         assets.reservar(orden);
         orden = orders.save(orden);
         if (!superuserLiquidity.intentarLiquidezPrioritaria(orden)) {

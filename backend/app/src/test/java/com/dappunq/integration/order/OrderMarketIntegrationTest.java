@@ -3,6 +3,7 @@ package com.dappunq.integration.order;
 import com.dappunq.model.valuation.Metric;
 import com.dappunq.dto.order.CrearOrdenRequest;
 import com.dappunq.model.order.EstadoOrden;
+import com.dappunq.model.order.Orden;
 import com.dappunq.model.order.exception.OrdenException;
 import com.dappunq.model.order.TipoOperacionOrden;
 import com.dappunq.model.valuation.StrategyStatus;
@@ -105,12 +106,12 @@ class OrderMarketIntegrationTest {
 
     @Test
     void compraYVentaReservanLiquidarCreditosTokensYValuanTenenciaNueva() {
-        var pendingBuy = buys.crear(request(buyer, 3, "20.00", "2.00"));
+        var pendingBuy = crearCompra(request(buyer, 3, "20.00", "2.00"));
         assertEquals(EstadoOrden.PENDIENTE, pendingBuy.getEstado());
         assertEquals(0, user(buyer.getId()).getCreditosDisponibles().compareTo(new BigDecimal("78.00")));
         assertEquals(0, user(buyer.getId()).getCreditosBloqueados().compareTo(new BigDecimal("22.00")));
 
-        var executedSell = sells.crear(request(seller, 3, "21.00", "0.00"));
+        var executedSell = crearVenta(request(seller, 3, "21.00", "0.00"));
         assertEquals(EstadoOrden.EJECUTADA, executedSell.getEstado());
         assertEquals(0, executedSell.getPrecioLiquidado().compareTo(new BigDecimal("21.00")));
         assertEquals(0, user(buyer.getId()).getCreditosDisponibles().compareTo(new BigDecimal("79.00")));
@@ -127,9 +128,9 @@ class OrderMarketIntegrationTest {
 
     @Test
     void agregadosHistoricosIncluyenSoloComprasEjecutadas() {
-        buys.crear(request(buyer, 1, "20.00", "2.00"));
-        sells.crear(request(seller, 1, "21.00", "0.00"));
-        buys.crear(request(buyer, 2, "1.00", "0.00"));
+        crearCompra(request(buyer, 1, "20.00", "2.00"));
+        crearVenta(request(seller, 1, "21.00", "0.00"));
+        crearCompra(request(buyer, 2, "1.00", "0.00"));
 
         assertEquals(1L, orders.countExecutedPurchases());
         assertEquals(1L, orders.sumExecutedPurchaseQuantity());
@@ -142,7 +143,7 @@ class OrderMarketIntegrationTest {
         var orderRequest = request(userWithoutStrategy, 1, "10.00", "0.00");
 
         assertThrows(OrdenException.class,
-                () -> buys.crear(orderRequest));
+                () -> crearCompra(orderRequest));
         UserEntity reloaded = user(userWithoutStrategy.getId());
         assertEquals(0, reloaded.getCreditosDisponibles().compareTo(new BigDecimal("100.00")));
         assertEquals(BigDecimal.ZERO.setScale(2), reloaded.getCreditosBloqueados());
@@ -157,9 +158,9 @@ class OrderMarketIntegrationTest {
         var precisionInvalidaRequest = request(buyer, 1, "1.001", "0.00");
         var cantidadExcesivaRequest = request(buyer, 101, "1.00", "0.00");
 
-        assertThrows(OrdenException.class, () -> buys.crear(sinFondosRequest));
-        assertThrows(OrdenException.class, () -> buys.crear(precisionInvalidaRequest));
-        assertThrows(OrdenException.class, () -> buys.crear(cantidadExcesivaRequest));
+        assertThrows(OrdenException.class, () -> crearCompra(sinFondosRequest));
+        assertThrows(OrdenException.class, () -> crearCompra(precisionInvalidaRequest));
+        assertThrows(OrdenException.class, () -> crearCompra(cantidadExcesivaRequest));
 
         UserEntity reloaded = user(buyer.getId());
         assertEquals(0, reloaded.getCreditosDisponibles().compareTo(new BigDecimal("20.99")));
@@ -170,25 +171,25 @@ class OrderMarketIntegrationTest {
     @Test
     void ventaRechazaTokensInsuficientesYExigeEstrategiaSinBloqueoParcial() {
         var tokensInsuficientesRequest = request(seller, 11, "10.00", "0.00");
-        assertThrows(OrdenException.class, () -> sells.crear(tokensInsuficientesRequest));
+        assertThrows(OrdenException.class, () -> crearVenta(tokensInsuficientesRequest));
         assertEquals(0, holdings.findByUserIdAndPlayerId(seller.getId(), player.getId())
                 .orElseThrow().getTokensBloqueados());
 
-        sells.crear(request(seller, 7, "10.00", "0.00"));
+        crearVenta(request(seller, 7, "10.00", "0.00"));
         var tokensRestantesInsuficientesRequest = request(seller, 4, "10.00", "0.00");
         var cantidadCeroRequest = request(seller, 0, "10.00", "0.00");
         var precisionInvalidaRequest = request(seller, 1, "1.001", "0.00");
 
-        assertThrows(OrdenException.class, () -> sells.crear(tokensRestantesInsuficientesRequest));
-        assertThrows(OrdenException.class, () -> sells.crear(cantidadCeroRequest));
-        assertThrows(OrdenException.class, () -> sells.crear(precisionInvalidaRequest));
+        assertThrows(OrdenException.class, () -> crearVenta(tokensRestantesInsuficientesRequest));
+        assertThrows(OrdenException.class, () -> crearVenta(cantidadCeroRequest));
+        assertThrows(OrdenException.class, () -> crearVenta(precisionInvalidaRequest));
         assertEquals(7, holdings.findByUserIdAndPlayerId(seller.getId(), player.getId())
                 .orElseThrow().getTokensBloqueados());
 
         UserEntity withoutStrategy = users.save(new UserEntity("seller_without_strategy", "seller-no-strategy@example.com", "password"));
         holdings.save(new HoldingEntity(withoutStrategy, player, 5));
         var sinEstrategiaRequest = request(withoutStrategy, 1, "10.00", "0.00");
-        assertThrows(OrdenException.class, () -> sells.crear(sinEstrategiaRequest));
+        assertThrows(OrdenException.class, () -> crearVenta(sinEstrategiaRequest));
         assertEquals(0, holdings.findByUserIdAndPlayerId(withoutStrategy.getId(), player.getId())
                 .orElseThrow().getTokensBloqueados());
     }
@@ -196,17 +197,17 @@ class OrderMarketIntegrationTest {
     @Test
     void soloUnaCompraConcurrenteConsumeLaVentaCompleta() throws Exception {
         UserEntity buyerTwo = userWithStrategy("buyer_two");
-        sells.crear(request(seller, 2, "10.00", "0.00"));
+        crearVenta(request(seller, 2, "10.00", "0.00"));
         CountDownLatch start = new CountDownLatch(1);
         ExecutorService executor = Executors.newFixedThreadPool(2);
         try {
             Future<?> first = executor.submit(() -> {
                 await(start);
-                return buys.crear(request(buyer, 2, "10.00", "0.00"));
+                return crearCompra(request(buyer, 2, "10.00", "0.00"));
             });
             Future<?> second = executor.submit(() -> {
                 await(start);
-                return buys.crear(request(buyerTwo, 2, "10.00", "0.00"));
+                return crearCompra(request(buyerTwo, 2, "10.00", "0.00"));
             });
             start.countDown();
             first.get();
@@ -231,7 +232,7 @@ class OrderMarketIntegrationTest {
         UserEntity superuser = userWithStrategy("superuser");
         holdings.save(new HoldingEntity(superuser, player, 5));
 
-        var executedBuy = buys.crear(request(buyer, 2, "15.00", "1.00"));
+        var executedBuy = crearCompra(request(buyer, 2, "15.00", "1.00"));
 
         assertEquals(EstadoOrden.EJECUTADA, executedBuy.getEstado());
         assertEquals(2, orders.findAll().size());
@@ -244,20 +245,20 @@ class OrderMarketIntegrationTest {
         UserEntity superuser = userWithStrategy("superuser");
         holdings.save(new HoldingEntity(superuser, player, 1));
 
-        var pendingBuy = buys.crear(request(buyer, 2, "15.00", "1.00"));
+        var pendingBuy = crearCompra(request(buyer, 2, "15.00", "1.00"));
         assertEquals(EstadoOrden.PENDIENTE, pendingBuy.getEstado());
         assertEquals(1, orders.findAll().size());
 
-        var pendingSale = sells.crear(request(superuser, 1, "15.00", "0.00"));
+        var pendingSale = crearVenta(request(superuser, 1, "15.00", "0.00"));
         assertEquals(EstadoOrden.PENDIENTE, pendingSale.getEstado());
-        var superuserBuy = buys.crear(request(superuser, 1, "15.00", "0.00"));
+        var superuserBuy = crearCompra(request(superuser, 1, "15.00", "0.00"));
         assertEquals(EstadoOrden.PENDIENTE, superuserBuy.getEstado());
         assertEquals(EstadoOrden.PENDIENTE, orders.findById(pendingSale.getId()).orElseThrow().getEstado());
     }
 
     @Test
     void consultasFiltranPorPropietarioYCancelarLiberaLaReservaCompleta() {
-        var pendingBuy = buys.crear(request(buyer, 1, "10.00", "2.00"));
+        var pendingBuy = crearCompra(request(buyer, 1, "10.00", "2.00"));
         assertEquals(1, queries.pendientes(buyer.getId()).size());
         assertTrue(queries.pendientes(seller.getId()).isEmpty());
 
@@ -270,8 +271,8 @@ class OrderMarketIntegrationTest {
         assertEquals(0, user(buyer.getId()).getCreditosDisponibles()
                 .compareTo(new BigDecimal("100.00")));
 
-        sells.crear(request(seller, 2, "10.00", "0.00"));
-        buys.crear(request(buyer, 2, "10.00", "0.00"));
+        crearVenta(request(seller, 2, "10.00", "0.00"));
+        crearCompra(request(buyer, 2, "10.00", "0.00"));
         assertEquals(1, queries.ejecutadas(buyer.getId()).size());
         assertEquals(1, queries.ejecutadas(seller.getId()).size());
         assertTrue(queries.ejecutadas(buyerTwoId()).isEmpty());
@@ -284,6 +285,16 @@ class OrderMarketIntegrationTest {
     private CrearOrdenRequest request(UserEntity owner, int quantity, String price, String tolerance) {
         return new CrearOrdenRequest(owner.getId(), player.getId(), quantity,
                 new BigDecimal(price), new BigDecimal(tolerance));
+    }
+
+    private Orden crearCompra(CrearOrdenRequest request) {
+        return buys.crear(request.usuarioId(), request.playerId(), request.quantity(),
+                request.price(), request.tolerance());
+    }
+
+    private Orden crearVenta(CrearOrdenRequest request) {
+        return sells.crear(request.usuarioId(), request.playerId(), request.quantity(),
+                request.price(), request.tolerance());
     }
 
     private UserEntity userWithStrategy(String name) {
