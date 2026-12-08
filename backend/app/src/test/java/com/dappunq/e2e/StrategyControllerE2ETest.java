@@ -22,6 +22,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 
 import java.util.stream.Stream;
 
+import static com.dappunq.config.TestcontainersConfig.POSTGRES_IMAGE;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -31,7 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 class StrategyControllerE2ETest {
 
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine");
+    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>(POSTGRES_IMAGE);
 
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry registry) {

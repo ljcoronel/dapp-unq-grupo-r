@@ -10,12 +10,13 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import java.sql.Connection;
 import java.sql.DriverManager;
 
+import static com.dappunq.config.TestcontainersConfig.POSTGRES_IMAGE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @Testcontainers(disabledWithoutDocker = true)
 class RankingCacheE2ETest {
     @Container
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine");
+    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>(POSTGRES_IMAGE);
 
     @Test
     void datosPersistidosCambianDespuesDeLaPurga() throws Exception {
