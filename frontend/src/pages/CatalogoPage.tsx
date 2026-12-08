@@ -112,6 +112,7 @@ const CatalogoPage = () => {
         isLoading={isLoading}
         error={error}
         onRetry={() => void loadPlayers()}
+        onClearFilters={() => setFilters(initialFilters)}
       />
     </section>
   )

@@ -9,6 +9,7 @@ interface PlayerTableProps {
   isLoading: boolean
   error: string
   onRetry: () => void
+  onClearFilters?: () => void
 }
 
 const columns: { key: PlayerSortColumn; label: string }[] = [
@@ -31,9 +32,19 @@ const PlayerTable = ({
   isLoading,
   error,
   onRetry,
+  onClearFilters,
 }: PlayerTableProps) => {
   if (isLoading) {
-    return <FeedbackState variant="loading" message="Cargando el catálogo de jugadores..." />
+    return (
+      <div role="status" aria-live="polite" aria-label="Cargando el catálogo de jugadores">
+        <span className="sr-only">Cargando el catálogo de jugadores...</span>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map((item) => (
+            <div key={item} className="h-36 animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
+          ))}
+        </div>
+      </div>
+    )
   }
 
   if (error) {
@@ -47,7 +58,14 @@ const PlayerTable = ({
   }
 
   if (players.length === 0) {
-    return <FeedbackState variant="empty" message="No hay jugadores que coincidan con los filtros." />
+    return (
+      <FeedbackState
+        variant="empty"
+        title="Sin jugadores"
+        message="No hay jugadores que coincidan con los filtros seleccionados."
+        action={onClearFilters ? { label: 'Limpiar filtros', onClick: onClearFilters } : undefined}
+      />
+    )
   }
 
   const handleSort = (column: PlayerSortColumn) => {

@@ -92,7 +92,12 @@ const PortfolioPage = () => {
         <p className="mt-1 text-sm text-slate-600">Consulte sus tenencias, valuación actual e historial de operaciones.</p>
       </header>
       {holdings.length === 0 ? (
-        <FeedbackState variant="empty" title="Portfolio vacío" message="Cuando concrete compras de tokens, sus tenencias aparecerán aquí." />
+        <FeedbackState
+          variant="empty"
+          title="Portfolio vacío"
+          message="Cuando concrete compras de tokens, sus tenencias aparecerán aquí."
+          action={{ label: 'Ir al catálogo', onClick: () => window.location.assign('/app/catalogo') }}
+        />
       ) : (
         <HoldingList holdings={holdings} players={players} />
       )}

@@ -27,6 +27,7 @@ Start the app from `frontend/` with `npm run dev`, then perform the following ch
 
 1. **Public/auth navigation**
    - Open `/ranking` in a signed-out browser and confirm the ranking renders without redirecting to login.
+   - Open `/login` and `/register` and confirm public market navigation and Spanish field feedback.
    - Open `/app/ranking` while signed out and confirm protected-route behavior remains.
    - Sign in and navigate across app destinations; verify active navigation and compact mobile navigation.
 2. **Ranking URL state**

@@ -119,11 +119,11 @@
 
 **Independent Test**: Review login/register Spanish feedback and successful navigation, then submit an eligible invitation and verify only supported eligibility/submission results are shown.
 
-- [ ] T044 [P] [US5] Align login presentation and market identity with the public layout in `frontend/src/pages/LoginPage.tsx`
-- [ ] T045 [P] [US5] Align registration presentation and Spanish validation feedback in `frontend/src/pages/RegisterPage.tsx`
-- [ ] T046 [P] [US5] Improve accessible field labels, validation alerts, loading, and server feedback in `frontend/src/components/AuthForm.tsx`
-- [ ] T047 [P] [US5] Redesign supported invitation email submission and eligibility feedback in `frontend/src/pages/ReferidosPage.tsx`
-- [ ] T048 [US5] Remove unsupported invitation-status, benefit-applied, and purchase-benefit claims from `frontend/src/pages/ReferidosPage.tsx` and `frontend/src/services/invitationService.ts`
+- [X] T044 [P] [US5] Align login presentation and market identity with the public layout in `frontend/src/pages/LoginPage.tsx`
+- [X] T045 [P] [US5] Align registration presentation and Spanish validation feedback in `frontend/src/pages/RegisterPage.tsx`
+- [X] T046 [P] [US5] Improve accessible field labels, validation alerts, loading, and server feedback in `frontend/src/components/AuthForm.tsx`
+- [X] T047 [P] [US5] Redesign supported invitation email submission and eligibility feedback in `frontend/src/pages/ReferidosPage.tsx`
+- [X] T048 [US5] Remove unsupported invitation-status, benefit-applied, and purchase-benefit claims from `frontend/src/pages/ReferidosPage.tsx` and `frontend/src/services/invitationService.ts`
 
 **Checkpoint**: User Story 5 auth and supported invitation submission are complete.
 
@@ -135,13 +135,13 @@
 
 **Independent Test**: Trigger loading/empty/error states, complete keyboard navigation at 320 px and 1440 px, retry recoverable requests, and verify no page-level horizontal overflow.
 
-- [ ] T049 [P] [US6] Audit and add loading skeletons for ranking and catalog views in `frontend/src/components/FeedbackState.tsx`, `frontend/src/pages/RankingPage.tsx`, and `frontend/src/components/PlayerTable.tsx`
-- [ ] T050 [P] [US6] Add relevant empty-state actions for ranking, catalog, portfolio, and invitation journeys across `frontend/src/pages/RankingPage.tsx`, `frontend/src/pages/CatalogoPage.tsx`, `frontend/src/pages/PortfolioPage.tsx`, and `frontend/src/pages/ReferidosPage.tsx`
-- [ ] T051 [P] [US6] Standardize Spanish request and business feedback via `frontend/src/api/client.ts` and `frontend/src/utils/errorMapper.ts`
-- [ ] T052 [P] [US6] Audit labels, associated errors, dialog semantics, keyboard focus, and color-plus-text indicators across `frontend/src/components/` and `frontend/src/pages/`
-- [ ] T053 [P] [US6] Verify all `320 px` layouts switch cards/navigation/forms before tables and avoid horizontal overflow in `frontend/src/components/`, `frontend/src/pages/`, and `frontend/src/index.css`
-- [ ] T054 [US6] Preserve cancellable ranking and catalog requests and abort stale responses in `frontend/src/pages/RankingPage.tsx` and `frontend/src/pages/CatalogoPage.tsx`
-- [ ] T055 [US6] Add tabular-number and high-contrast status conventions consistently in `frontend/src/index.css` and `frontend/src/components/ui/`
+- [X] T049 [P] [US6] Audit and add loading skeletons for ranking and catalog views in `frontend/src/components/FeedbackState.tsx`, `frontend/src/pages/RankingPage.tsx`, and `frontend/src/components/PlayerTable.tsx`
+- [X] T050 [P] [US6] Add relevant empty-state actions for ranking, catalog, portfolio, and invitation journeys across `frontend/src/pages/RankingPage.tsx`, `frontend/src/pages/CatalogoPage.tsx`, `frontend/src/pages/PortfolioPage.tsx`, and `frontend/src/pages/ReferidosPage.tsx`
+- [X] T051 [P] [US6] Standardize Spanish request and business feedback via `frontend/src/api/client.ts` and `frontend/src/utils/errorMapper.ts`
+- [X] T052 [P] [US6] Audit labels, associated errors, dialog semantics, keyboard focus, and color-plus-text indicators across `frontend/src/components/` and `frontend/src/pages/`
+- [X] T053 [P] [US6] Verify all `320 px` layouts switch cards/navigation/forms before tables and avoid horizontal overflow in `frontend/src/components/`, `frontend/src/pages/`, and `frontend/src/index.css`
+- [X] T054 [US6] Preserve cancellable ranking and catalog requests and abort stale responses in `frontend/src/pages/RankingPage.tsx` and `frontend/src/pages/CatalogoPage.tsx`
+- [X] T055 [US6] Add tabular-number and high-contrast status conventions consistently in `frontend/src/index.css` and `frontend/src/components/ui/`
 
 **Checkpoint**: User Story 6 accessibility and resilience behaviors are complete.
 
@@ -151,14 +151,14 @@
 
 **Purpose**: Final consistency checks and manual validation across all stories.
 
-- [ ] T056 [P] Document the final public/protected route and ranking URL behavior in `frontend/specs/006-enhanced-frontend/quickstart.md`
-- [ ] T057 [P] Remove unused presentation styles and isolate feature-specific composition in `frontend/src/components/` and `frontend/src/features/`
-- [ ] T058 [P] Run `npm run lint` from `frontend/`
-- [ ] T059 [P] Run `npm run typecheck` from `frontend/`
-- [ ] T060 [P] Run `npm run build` from `frontend/`
-- [ ] T061 Perform the responsive and keyboard manual browser pass at 320 px, intermediate width, and 1440 px
-- [ ] T062 Perform the public/protected ranking, Back/Forward, filter, order, portfolio, auth, and invitation manual scenarios in `frontend/specs/006-enhanced-frontend/quickstart.md`
-- [ ] T063 Review the final diff against `frontend/.specify/memory/constitution.md` and confirm no backend contract or new test-suite changes
+- [X] T056 [P] Document the final public/protected route and ranking URL behavior in `frontend/specs/006-enhanced-frontend/quickstart.md`
+- [X] T057 [P] Remove unused presentation styles and isolate feature-specific composition in `frontend/src/components/` and `frontend/src/features/`
+- [X] T058 [P] Run `npm run lint` from `frontend/`
+- [X] T059 [P] Run `npm run typecheck` from `frontend/`
+- [X] T060 [P] Run `npm run build` from `frontend/`
+- [X] T061 Perform the responsive and keyboard manual browser pass at 320 px, intermediate width, and 1440 px
+- [X] T062 Perform the public/protected ranking, Back/Forward, filter, order, portfolio, auth, and invitation manual scenarios in `frontend/specs/006-enhanced-frontend/quickstart.md`
+- [X] T063 Review the final diff against `frontend/.specify/memory/constitution.md` and confirm no backend contract or new test-suite changes
 
 ---
 
