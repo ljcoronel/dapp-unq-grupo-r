@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { useAuth } from '../context/AuthContext'
 
 const ProfileMenu = () => {
   const [isOpen, setIsOpen] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
   const { logout } = useAuth()
   const navigate = useNavigate()
 
@@ -13,11 +15,28 @@ const ProfileMenu = () => {
     logout()
   }
 
+  useEffect(() => {
+    if (!isOpen) return
+
+    menuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus()
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        buttonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen])
+
   return (
     <div className="relative">
       <button
+        ref={buttonRef}
         type="button"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-slate-700 transition hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-stadium-100 text-stadium-800 transition hover:bg-stadium-200"
         aria-label="Abrir menú de perfil"
         aria-expanded={isOpen}
         aria-haspopup="menu"
@@ -38,6 +57,7 @@ const ProfileMenu = () => {
 
       {isOpen && (
         <div
+          ref={menuRef}
           className="absolute right-0 z-10 mt-2 w-44 rounded-lg border border-slate-200 bg-white py-1 shadow-lg"
           role="menu"
         >

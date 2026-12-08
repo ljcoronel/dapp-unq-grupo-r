@@ -134,9 +134,14 @@ const RankingPage = () => {
   ) => {
     setIsLoading(true)
     setError('')
-    const nextParams = new URLSearchParams()
+    const nextParams = new URLSearchParams(searchParams)
+    nextParams.delete('league')
+    nextParams.delete('team')
+    nextParams.delete('position')
     if (nextPage !== 1) {
       nextParams.set('page', String(nextPage))
+    } else {
+      nextParams.delete('page')
     }
     if (nextFilters.league) nextParams.set('league', nextFilters.league)
     if (nextFilters.team) nextParams.set('team', nextFilters.team)
@@ -169,12 +174,13 @@ const RankingPage = () => {
   const totalPages = ranking
     ? Math.max(1, Math.ceil(ranking.total / ranking.limit))
     : 1
+  const showPodium = page === 1 && !hasActiveFilters
 
   return (
-    <section className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+    <section className="mx-auto w-full max-w-7xl space-y-5">
       <header>
-        <p className="text-sm font-semibold uppercase tracking-wide text-sky-700">Competencia</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">Ranking global de jugadores</h1>
+        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">Competencia</p>
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-stadium-950 sm:text-3xl">Ranking global de jugadores</h1>
       </header>
       <RankingBanner />
       <RankingFilters
@@ -186,7 +192,14 @@ const RankingPage = () => {
       />
       <div ref={listStartRef} tabIndex={-1} className="outline-none">
         {isLoading && (
-          <FeedbackState variant="loading" message="Cargando el ranking..." />
+          <div role="status" aria-live="polite" aria-label="Cargando el ranking">
+            <span className="sr-only">Cargando el ranking...</span>
+            <div className="grid gap-3 md:grid-cols-3">
+              {[0, 1, 2].map((item) => (
+                <div key={item} className="h-28 animate-pulse rounded-xl border border-stadium-200 bg-stadium-100" />
+              ))}
+            </div>
+          </div>
         )}
         {!isLoading && error && (
           <FeedbackState
@@ -220,7 +233,12 @@ const RankingPage = () => {
         )}
         {!isLoading && !error && ranking && ranking.items.length > 0 && (
           <div className="space-y-4">
-            <RankingResults players={ranking.items} page={page} limit={ranking.limit || PAGE_LIMIT} />
+            <RankingResults
+              players={ranking.items}
+              page={page}
+              limit={ranking.limit || PAGE_LIMIT}
+              showPodium={showPodium}
+            />
             <RankingPagination
               page={page}
               totalPages={totalPages}

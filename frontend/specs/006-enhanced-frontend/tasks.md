@@ -42,13 +42,13 @@
 
 **Independent Test**: At 320 px and 1440 px, open public ranking and all protected destinations, verify active navigation and mobile menus, and confirm no live or synthetic balance/credit UI is displayed.
 
-- [ ] T011 [P] [US1] Update public/auth route composition and `/ranking` public behavior in `frontend/src/App.tsx`
-- [ ] T012 [P] [US1] Add a public header and ranking entry layout in `frontend/src/components/PublicLayout.tsx`
-- [ ] T013 [P] [US1] Redesign desktop and compact mobile navigation labels and active states in `frontend/src/components/Sidebar.tsx`
-- [ ] T014 [US1] Align the authenticated header and profile area with the market identity in `frontend/src/components/AppLayout.tsx`
-- [ ] T015 [P] [US1] Improve accessible compact navigation behavior and focus handling in `frontend/src/components/ProfileMenu.tsx`
-- [ ] T016 [US1] Preserve protected-route behavior and post-login destination handling in `frontend/src/components/ProtectedRoute.tsx`
-- [ ] T017 [US1] Remove or avoid any fabricated balance or synthetic wallet presentation across `frontend/src/components/AppLayout.tsx`, `frontend/src/components/Sidebar.tsx`, and `frontend/src/components/ProfileMenu.tsx`
+- [X] T011 [P] [US1] Update public/auth route composition and `/ranking` public behavior in `frontend/src/App.tsx`
+- [X] T012 [P] [US1] Add a public header and ranking entry layout in `frontend/src/components/PublicLayout.tsx`
+- [X] T013 [P] [US1] Redesign desktop and compact mobile navigation labels and active states in `frontend/src/components/Sidebar.tsx`
+- [X] T014 [US1] Align the authenticated header and profile area with the market identity in `frontend/src/components/AppLayout.tsx`
+- [X] T015 [P] [US1] Improve accessible compact navigation behavior and focus handling in `frontend/src/components/ProfileMenu.tsx`
+- [X] T016 [US1] Preserve protected-route behavior and post-login destination handling in `frontend/src/components/ProtectedRoute.tsx`
+- [X] T017 [US1] Remove or avoid any fabricated balance or synthetic wallet presentation across `frontend/src/components/AppLayout.tsx`, `frontend/src/components/Sidebar.tsx`, and `frontend/src/components/ProfileMenu.tsx`
 
 **Checkpoint**: User Story 1 navigation is complete and independently usable.
 
@@ -60,15 +60,15 @@
 
 **Independent Test**: Open `/ranking` signed out and `/app/ranking` signed in, combine/remove filters, change pages, use Back/Forward, retain unrelated query parameters, and verify cards/table/podium behavior.
 
-- [ ] T018 [P] [US2] Render `/ranking` with `PublicLayout` and preserve ranking query state in `frontend/src/App.tsx`
-- [ ] T019 [P] [US2] Compose the ranking page shell and public/auth reuse contract in `frontend/src/pages/RankingPage.tsx`
-- [ ] T020 [P] [US2] Add removable league, team, and position chips plus a clear-all control in `frontend/src/components/RankingFilters.tsx`
-- [ ] T021 [US2] Fix filter changes and page changes to preserve unrelated query parameters in `frontend/src/pages/RankingPage.tsx`
-- [ ] T022 [US2] Normalize invalid `page` values and trim/normalize filter values in `frontend/src/pages/RankingPage.tsx`
-- [ ] T023 [P] [US2] Add podium-only-on-page-one-and-no-filters behavior to `frontend/src/components/RankingResults.tsx`
-- [ ] T024 [P] [US2] Convert ranking mobile cards and desktop table rows to semantic player context and `BadgePosicion`/`CotizacionCredito` presentation in `frontend/src/components/RankingResults.tsx`
-- [ ] T025 [P] [US2] Improve current-page, total-results, and keyboard focus behavior in `frontend/src/components/RankingPagination.tsx`
-- [ ] T026 [US2] Add ranked loading, empty, filter-reset, and recoverable-error states in `frontend/src/pages/RankingPage.tsx`
+- [X] T018 [P] [US2] Render `/ranking` with `PublicLayout` and preserve ranking query state in `frontend/src/App.tsx`
+- [X] T019 [P] [US2] Compose the ranking page shell and public/auth reuse contract in `frontend/src/pages/RankingPage.tsx`
+- [X] T020 [P] [US2] Add removable league, team, and position chips plus a clear-all control in `frontend/src/components/RankingFilters.tsx`
+- [X] T021 [US2] Fix filter changes and page changes to preserve unrelated query parameters in `frontend/src/pages/RankingPage.tsx`
+- [X] T022 [US2] Normalize invalid `page` values and trim/normalize filter values in `frontend/src/pages/RankingPage.tsx`
+- [X] T023 [P] [US2] Add podium-only-on-page-one-and-no-filters behavior to `frontend/src/components/RankingResults.tsx`
+- [X] T024 [P] [US2] Convert ranking mobile cards and desktop table rows to semantic player context and `BadgePosicion`/`CotizacionCredito` presentation in `frontend/src/components/RankingResults.tsx`
+- [X] T025 [P] [US2] Improve current-page, total-results, and keyboard focus behavior in `frontend/src/components/RankingPagination.tsx`
+- [X] T026 [US2] Add ranked loading, empty, filter-reset, and recoverable-error states in `frontend/src/pages/RankingPage.tsx`
 
 **Checkpoint**: User Story 2 ranking is complete and independently testable at 320 px and 1440 px.
 
