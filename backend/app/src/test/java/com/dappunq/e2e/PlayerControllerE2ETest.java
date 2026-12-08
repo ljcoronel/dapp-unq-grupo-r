@@ -23,7 +23,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -388,7 +387,7 @@ class PlayerControllerE2ETest {
                 .andExpect(jsonPath("$.tipoEstrategia").value("ESTRATEGIA_A"))
                 .andExpect(jsonPath("$.tipoEjecucion").value("MANUAL"));
 
-        verify(valuationService).getClosestValuation(eq(17L), eq(42L), eq(requestedDate));
+        verify(valuationService).getClosestValuation(17L,42L, requestedDate);
     }
 
     @Test

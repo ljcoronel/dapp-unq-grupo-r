@@ -149,13 +149,15 @@ class ValuationServiceIntegrationTest {
 
     @Test
     void currentValuationRequiresAnExistingPlayer() {
-        assertThatThrownBy(() -> valuationService.getCurrentValuation(user.getId(), 999999L))
+        Long userId = user.getId();
+        assertThatThrownBy(() -> valuationService.getCurrentValuation(userId, 999999L))
                 .isInstanceOf(PlayerNotFoundException.class);
     }
 
     @Test
     void currentValuationRequiresAnExistingUser() {
-        assertThatThrownBy(() -> valuationService.getCurrentValuation(999999L, player.getId()))
+        Long playerId = player.getId();
+        assertThatThrownBy(() -> valuationService.getCurrentValuation(999999L, playerId))
                 .isInstanceOf(UserNotFoundException.class);
     }
 
@@ -163,7 +165,9 @@ class ValuationServiceIntegrationTest {
     void currentValuationRequiresAnActiveStrategy() {
         strategyConfigRepository.deleteAll();
 
-        assertThatThrownBy(() -> valuationService.getCurrentValuation(user.getId(), player.getId()))
+        Long userId = user.getId();
+        Long playerId = player.getId();
+        assertThatThrownBy(() -> valuationService.getCurrentValuation(userId, playerId))
                 .isInstanceOf(ValuationDomainException.class)
                 .hasMessageContaining("No strategy config found");
     }
@@ -188,8 +192,12 @@ class ValuationServiceIntegrationTest {
 
     @Test
     void closestValuationThrowsWhenNoMatchingRecordsExist() {
+        Long userId = user.getId();
+        Long playerId = player.getId();
+        Instant now = Instant.now();
+
         assertThatThrownBy(() -> valuationService.getClosestValuation(
-                user.getId(), player.getId(), Instant.now()))
+                userId, playerId, now))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessageContaining("No closest valuation found");
     }
