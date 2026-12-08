@@ -9,7 +9,6 @@ import com.dappunq.model.ranking.RankingFiltros;
 import com.dappunq.service.PlayerService;
 import com.dappunq.service.RankingService;
 import com.dappunq.service.ValuationService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
