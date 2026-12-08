@@ -12,9 +12,9 @@
 
 **Purpose**: Confirm the existing frontend workspace and prepare the feature directories.
 
-- [ ] T001 Verify the feature workspace and existing scripts in `frontend/package.json`
-- [ ] T002 [P] Create the planned feature presentation folders under `frontend/src/features/ranking/`, `frontend/src/features/players/`, `frontend/src/features/strategies/`, `frontend/src/features/orders/`, `frontend/src/features/portfolio/`, `frontend/src/features/auth/`, and `frontend/src/features/invitations/`
-- [ ] T003 Create the shared UI primitives directory `frontend/src/components/ui/`
+- [X] T001 Verify the feature workspace and existing scripts in `frontend/package.json`
+- [X] T002 [P] Create the planned feature presentation folders under `frontend/src/features/ranking/`, `frontend/src/features/players/`, `frontend/src/features/strategies/`, `frontend/src/features/orders/`, `frontend/src/features/portfolio/`, `frontend/src/features/auth/`, and `frontend/src/features/invitations/`
+- [X] T003 Create the shared UI primitives directory `frontend/src/components/ui/`
 
 ---
 
@@ -24,13 +24,13 @@
 
 **CRITICAL**: No user story implementation should begin until this phase is complete.
 
-- [ ] T004 Configure Stadium Slate, emerald, amber, coral, and position semantic colors plus shared focus and tabular-numeral utilities in `frontend/tailwind.config.js`
-- [ ] T005 Update global backgrounds, typography, focus-visible styles, numeric formatting, overflow, and base reset rules in `frontend/src/index.css`
-- [ ] T006 [P] Create the reusable `BadgePosicion` primitive in `frontend/src/components/ui/BadgePosicion.tsx`
-- [ ] T007 [P] Create the reusable `CotizacionCredito` primitive and explicit unavailable-source presentation in `frontend/src/components/ui/CotizacionCredito.tsx`
-- [ ] T008 [P] Extend `frontend/src/components/FeedbackState.tsx` for consistent Spanish loading, empty, error, retry, and unavailable states
-- [ ] T009 [P] Create the shared public layout shell in `frontend/src/components/PublicLayout.tsx`
-- [ ] T010 Add the market update schedule and unavailable-data presentation to `frontend/src/components/RankingBanner.tsx`
+- [X] T004 Configure Stadium Slate, emerald, amber, coral, and position semantic colors plus shared focus and tabular-numeral utilities in `frontend/tailwind.config.js`
+- [X] T005 Update global backgrounds, typography, focus-visible styles, numeric formatting, overflow, and base reset rules in `frontend/src/index.css`
+- [X] T006 [P] Create the reusable `BadgePosicion` primitive in `frontend/src/components/ui/BadgePosicion.tsx`
+- [X] T007 [P] Create the reusable `CotizacionCredito` primitive and explicit unavailable-source presentation in `frontend/src/components/ui/CotizacionCredito.tsx`
+- [X] T008 [P] Extend `frontend/src/components/FeedbackState.tsx` for consistent Spanish loading, empty, error, retry, and unavailable states
+- [X] T009 [P] Create the shared public layout shell in `frontend/src/components/PublicLayout.tsx`
+- [X] T010 Add the market update schedule and unavailable-data presentation to `frontend/src/components/RankingBanner.tsx`
 
 **Checkpoint**: Foundation ready; user story work can now begin.
 
