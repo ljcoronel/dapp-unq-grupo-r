@@ -28,25 +28,25 @@ public class WhoScoredScrapingService implements PlayerStatisticsSource {
         Browser.NewContextOptions contextOptions = new Browser.NewContextOptions()
             .setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36");
 
+        String json;
         try (Playwright playwright = Playwright.create();
              Browser browser = playwright.chromium().launch(options);
              BrowserContext context = browser.newContext(contextOptions);
              Page page = context.newPage()) {
-
             page.navigate(url);
-            String json = page.textContent("body");
-
-            PlayerStatisticsResponse response;
-            try {
-                response = new ObjectMapper().readValue(json, PlayerStatisticsResponse.class);
-            } catch (JsonProcessingException e) {
-                throw new IllegalStateException("Could not parse WhoScored player statistics", e);
-            }
-
-            return response.playerTableStats().stream()
-                .map(this::toPlayerStatistics)
-                .toList();
+            json = page.textContent("body");
         }
+
+        PlayerStatisticsResponse response;
+        try {
+            response = new ObjectMapper().readValue(json, PlayerStatisticsResponse.class);
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("Could not parse WhoScored player statistics", e);
+        }
+
+        return response.playerTableStats().stream()
+            .map(this::toPlayerStatistics)
+            .toList();
     }
 
     private PlayerStatistics toPlayerStatistics(PlayerStatDTO player) {
