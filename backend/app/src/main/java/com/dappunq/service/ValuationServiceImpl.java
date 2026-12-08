@@ -61,11 +61,7 @@ public class ValuationServiceImpl implements ValuationService {
                 strategyConfig.getTipoEstrategia(), ExecutionType.MANUAL));
             return mapper.toModel(result);
         }
-        return optionalValuation
-                .map(mapper::toModel)
-                .orElseThrow(() ->
-                    new RuntimeException("No current valuation found for userId: " + userId +
-                        " and playerId: " + playerId));
+        return mapper.toModel(optionalValuation.get());
     }
 
     @Override
