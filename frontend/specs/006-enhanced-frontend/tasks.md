@@ -80,14 +80,14 @@
 
 **Independent Test**: Inspect ranking, catalog, holdings, order controls, and strategy views for name/team/league/position/value/source; verify missing provenance is labeled unavailable and schedule text is Tuesday 13:00 Argentina time.
 
-- [ ] T027 [P] [US3] Create domain player market composition components under `frontend/src/features/players/`
-- [ ] T028 [P] [US3] Redesign the catalog header, player context, filters, and market actions in `frontend/src/pages/CatalogoPage.tsx`
-- [ ] T029 [P] [US3] Update `frontend/src/components/PlayerTable.tsx` for football identity, responsive cards/table behavior, tabular credits, and unavailable fields
-- [ ] T030 [P] [US3] Ensure ranking provenance uses only `RankingPlayer.origin` in `frontend/src/components/RankingResults.tsx`
-- [ ] T031 [P] [US3] Explain active strategy roles and relative weights using existing response fields in `frontend/src/components/StrategyDisplay.tsx`
-- [ ] T032 [US3] Refine the valuation strategy page and schedule context in `frontend/src/pages/EstrategiaPage.tsx`
-- [ ] T033 [P] [US3] Add consistent unavailable/unknown provenance text to `frontend/src/components/BuyModal.tsx` and `frontend/src/components/SellModal.tsx`
-- [ ] T034 [US3] Preserve the current quote and player-service boundaries in `frontend/src/services/playerService.ts` and `frontend/src/services/rankingService.ts`
+- [X] T027 [P] [US3] Create domain player market composition components under `frontend/src/features/players/`
+- [X] T028 [P] [US3] Redesign the catalog header, player context, filters, and market actions in `frontend/src/pages/CatalogoPage.tsx`
+- [X] T029 [P] [US3] Update `frontend/src/components/PlayerTable.tsx` for football identity, responsive cards/table behavior, tabular credits, and unavailable fields
+- [X] T030 [P] [US3] Ensure ranking provenance uses only `RankingPlayer.origin` in `frontend/src/components/RankingResults.tsx`
+- [X] T031 [P] [US3] Explain active strategy roles and relative weights using existing response fields in `frontend/src/components/StrategyDisplay.tsx`
+- [X] T032 [US3] Refine the valuation strategy page and schedule context in `frontend/src/pages/EstrategiaPage.tsx`
+- [X] T033 [P] [US3] Add consistent unavailable/unknown provenance text to `frontend/src/components/BuyModal.tsx` and `frontend/src/components/SellModal.tsx`
+- [X] T034 [US3] Preserve the current quote and player-service boundaries in `frontend/src/services/playerService.ts` and `frontend/src/services/rankingService.ts`
 
 **Checkpoint**: User Story 3 market context and provenance are complete without fabricated values.
 
@@ -99,15 +99,15 @@
 
 **Independent Test**: Submit valid/invalid buy and sell orders, verify sell limits against holdings minus pending sells, confirm/cancel an order, and refresh holdings/pending/transactions without showing balance or benefit affordances.
 
-- [ ] T035 [P] [US4] Refine the buy dialog operation label, unit price, quantity, tolerance, and estimated totals in `frontend/src/components/BuyModal.tsx`
-- [ ] T036 [P] [US4] Refine the sell dialog and preserve available-holding validation in `frontend/src/components/SellModal.tsx`
-- [ ] T037 [US4] Keep buy affordability deferred and remove any implication that estimated totals prove available credits in `frontend/src/components/BuyModal.tsx`
-- [ ] T038 [P] [US4] Update pending-order presentation and add accessible cancellation confirmation in `frontend/src/components/OrderList.tsx`
-- [ ] T039 [P] [US4] Add distinct Spanish holding, valuation, and unavailable identity states in `frontend/src/components/HoldingList.tsx`
-- [ ] T040 [P] [US4] Improve transaction history readability and player-context presentation in `frontend/src/components/TransactionHistory.tsx`
-- [ ] T041 [US4] Refresh players, holdings, pending orders, and strategy after successful operations in `frontend/src/pages/ComerciarPage.tsx`
-- [ ] T042 [US4] Redesign portfolio sections for holdings, pending orders, and executed transactions in `frontend/src/pages/PortfolioPage.tsx`
-- [ ] T043 [US4] Preserve existing integer quantity, tolerance, quote, cancellation, and sellable-token validation in `frontend/src/utils/orderValidation.ts`
+- [X] T035 [P] [US4] Refine the buy dialog operation label, unit price, quantity, tolerance, and estimated totals in `frontend/src/components/BuyModal.tsx`
+- [X] T036 [P] [US4] Refine the sell dialog and preserve available-holding validation in `frontend/src/components/SellModal.tsx`
+- [X] T037 [US4] Keep buy affordability deferred and remove any implication that estimated totals prove available credits in `frontend/src/components/BuyModal.tsx`
+- [X] T038 [P] [US4] Update pending-order presentation and add accessible cancellation confirmation in `frontend/src/components/OrderList.tsx`
+- [X] T039 [P] [US4] Add distinct Spanish holding, valuation, and unavailable identity states in `frontend/src/components/HoldingList.tsx`
+- [X] T040 [P] [US4] Improve transaction history readability and player-context presentation in `frontend/src/components/TransactionHistory.tsx`
+- [X] T041 [US4] Refresh players, holdings, pending orders, and strategy after successful operations in `frontend/src/pages/ComerciarPage.tsx`
+- [X] T042 [US4] Redesign portfolio sections for holdings, pending orders, and executed transactions in `frontend/src/pages/PortfolioPage.tsx`
+- [X] T043 [US4] Preserve existing integer quantity, tolerance, quote, cancellation, and sellable-token validation in `frontend/src/utils/orderValidation.ts`
 
 **Checkpoint**: User Story 4 trading and portfolio flows are complete and server-authoritative.
 

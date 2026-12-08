@@ -1,4 +1,5 @@
 import FeedbackState from './FeedbackState'
+import PlayerMarketIdentity from '../features/players/PlayerMarketIdentity'
 import type { Player, PlayerSort, PlayerSortColumn } from '../types/market'
 
 interface PlayerTableProps {
@@ -11,9 +12,7 @@ interface PlayerTableProps {
 }
 
 const columns: { key: PlayerSortColumn; label: string }[] = [
-  { key: 'name', label: 'Nombre' },
-  { key: 'team', label: 'Equipo' },
-  { key: 'league', label: 'Liga' },
+  { key: 'name', label: 'Jugador' },
   { key: 'appearances', label: 'Apariciones' },
   { key: 'minutesPlayed', label: 'Minutos jugados' },
   { key: 'goals', label: 'Goles' },
@@ -59,9 +58,10 @@ const PlayerTable = ({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <>
+      <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:block">
       <div className="overflow-x-auto">
-        <table className="min-w-[900px] divide-y divide-slate-200 text-left text-sm">
+        <table className="min-w-[780px] divide-y divide-slate-200 text-left text-sm">
           <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
             <tr>
               {columns.map(({ key, label }) => (
@@ -88,9 +88,7 @@ const PlayerTable = ({
           <tbody className="divide-y divide-slate-100">
             {players.map((player, index) => (
               <tr key={player.id ?? `${player.name ?? 'player'}-${index}`} className="hover:bg-slate-50">
-                <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">{player.name ?? '—'}</td>
-                <td className="whitespace-nowrap px-4 py-3">{player.team?.name ?? '—'}</td>
-                <td className="whitespace-nowrap px-4 py-3">{player.league?.nombre ?? '—'}</td>
+                <td className="min-w-[220px] px-4 py-3"><PlayerMarketIdentity player={player} /></td>
                 <td className="whitespace-nowrap px-4 py-3">{formatNumber(player.appearances)}</td>
                 <td className="whitespace-nowrap px-4 py-3">{formatNumber(player.minutesPlayed)}</td>
                 <td className="whitespace-nowrap px-4 py-3">{formatNumber(player.goals)}</td>
@@ -107,7 +105,21 @@ const PlayerTable = ({
       <p className="border-t border-slate-200 px-4 py-3 text-xs text-slate-500">
         {players.length} {players.length === 1 ? 'jugador' : 'jugadores'}
       </p>
-    </div>
+      </div>
+      <div className="grid gap-3 md:hidden">
+        {players.map((player, index) => (
+          <article key={player.id ?? `mobile-${index}`} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <PlayerMarketIdentity player={player} />
+            <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+              <div><dt className="text-slate-500">Apariciones</dt><dd className="font-semibold tabular-nums">{formatNumber(player.appearances)}</dd></div>
+              <div><dt className="text-slate-500">Minutos</dt><dd className="font-semibold tabular-nums">{formatNumber(player.minutesPlayed)}</dd></div>
+              <div><dt className="text-slate-500">Goles</dt><dd className="font-semibold tabular-nums">{formatNumber(player.goals)}</dd></div>
+              <div><dt className="text-slate-500">Asistencias</dt><dd className="font-semibold tabular-nums">{formatNumber(player.assists)}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </>
   )
 }
 
