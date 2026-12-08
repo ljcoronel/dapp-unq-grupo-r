@@ -33,7 +33,7 @@ import static org.mockito.Mockito.never;
 class WeeklyValuationServiceTest {
 
     @Mock
-    private WhoScoredScrapingService scrapingService;
+    private ScrapingService scrapingService;
 
     @Mock
     private PlayerRepository playerRepository;
@@ -107,7 +107,7 @@ class WeeklyValuationServiceTest {
         RecalculationSummary result = service.execute(ExecutionType.DOMINICAL);
 
         InOrder inOrder = inOrder(scrapingService, playerRepository, holdingRepository);
-        inOrder.verify(scrapingService).scrape("50");
+        inOrder.verify(scrapingService).scrape(50);
         inOrder.verify(playerRepository).findAll();
         inOrder.verify(holdingRepository).save(any(HoldingEntity.class));
 
@@ -119,7 +119,7 @@ class WeeklyValuationServiceTest {
 
     @Test
     void falloEnScrapingPropagaExcepcionYSinGuardarValuaciones() {
-        doThrow(new RuntimeException("Scraping connection error")).when(scrapingService).scrape("50");
+        doThrow(new RuntimeException("Scraping connection error")).when(scrapingService).scrape(50);
 
         assertThrows(RuntimeException.class, () -> service.execute(ExecutionType.DOMINICAL));
 

@@ -2,5 +2,5 @@ package com.dappunq.service;
 
 public interface ScrapingService {
 
-    void scrape(String numberOfPlayers);
+    void scrape(int numberOfPlayers);
 }
