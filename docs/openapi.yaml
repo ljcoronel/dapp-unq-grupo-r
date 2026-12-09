@@ -132,6 +132,25 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
+  /users/{userId}/saldo:
+    get:
+      tags: [Usuarios]
+      summary: Consultar saldo de creditos
+      operationId: getSaldoCreditos
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/UserIdSaldo'
+      responses:
+        '200':
+          description: Saldo de creditos disponibles y bloqueados.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaldoCreditosResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /players:
     get:
       tags: [Jugadores]
@@ -503,6 +522,14 @@ components:
         type: integer
         format: int64
         minimum: 1
+    UserIdSaldo:
+      name: userId
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
     UserIdQuotes:
       name: userId
       in: path
@@ -620,6 +647,16 @@ components:
       properties:
         nombre:
           type: string
+    SaldoCreditosResponse:
+      type: object
+      required: [disponibles, bloqueados]
+      properties:
+        disponibles:
+          type: number
+          format: double
+        bloqueados:
+          type: number
+          format: double
     MessageError:
       type: object
       properties:

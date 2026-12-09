@@ -71,22 +71,18 @@ public final class Orden {
                 fechaEjecucion, fechaCancelacion, precioLiquidado, compradorId, vendedorId);
     }
 
-    public Orden conId(Long nuevoId) {
-        return rehidratar(nuevoId, usuarioId, tipoOperacion, jugadorId, cantidad.valor(),
-                precio.valor(), tolerancia.valor(), estado, fechaEmision, fechaEjecucion,
-                fechaCancelacion, precioLiquidado, compradorId, vendedorId);
+    public BigDecimal precioMinimoTotal() {
+        BigDecimal minimoSinTolerancia = precio.valor().multiply(BigDecimal.valueOf(cantidad.valor()));
+        return tipoOperacion == TipoOperacionOrden.COMPRA
+            ? minimoSinTolerancia
+            : minimoSinTolerancia.subtract(tolerancia.valor()).max(BigDecimal.ZERO);
     }
 
-    public BigDecimal precioMinimo() {
+    public BigDecimal precioMaximoTotal() {
+        BigDecimal maximoSinTolerancia = precio.valor().multiply(BigDecimal.valueOf(cantidad.valor()));
         return tipoOperacion == TipoOperacionOrden.COMPRA
-                ? precio.valor()
-                : precio.valor().subtract(tolerancia.valor()).max(BigDecimal.ZERO);
-    }
-
-    public BigDecimal precioMaximo() {
-        return tipoOperacion == TipoOperacionOrden.COMPRA
-                ? precio.valor().add(tolerancia.valor())
-                : precio.valor();
+            ? maximoSinTolerancia.add(tolerancia.valor())
+            : maximoSinTolerancia;
     }
 
     public boolean compatibleCon(Orden otra) {
@@ -97,8 +93,8 @@ public final class Orden {
                 && tipoOperacion != otra.tipoOperacion
                 && jugadorId.equals(otra.jugadorId)
                 && cantidad.equals(otra.cantidad)
-                && precioMinimo().max(otra.precioMinimo()).compareTo(
-                        precioMaximo().min(otra.precioMaximo())) <= 0;
+                && precioMinimoTotal().max(otra.precioMinimoTotal()).compareTo(
+                        precioMaximoTotal().min(otra.precioMaximoTotal())) <= 0;
     }
 
     public static BigDecimal precioDeLiquidacion(Orden ordenBase, Orden contraparte) {
@@ -106,16 +102,10 @@ public final class Orden {
             throw new OrdenException(CodigoErrorOrden.ORDEN_INVALIDA,
                     "Las órdenes no son compatibles");
         }
-        BigDecimal base = ordenBase.precio.valor();
-        if (perteneceAlRango(base, ordenBase) && perteneceAlRango(base, contraparte)) {
-            return base.setScale(2);
+        if (ordenBase.precio == contraparte.precio) {
+            return ordenBase.getPrecio().multiply(BigDecimal.valueOf(ordenBase.getCantidad())).setScale(2);
         }
-        return ordenBase.precioMinimo().max(contraparte.precioMinimo()).setScale(2);
-    }
-
-    private static boolean perteneceAlRango(BigDecimal precio, Orden orden) {
-        return precio.compareTo(orden.precioMinimo()) >= 0
-                && precio.compareTo(orden.precioMaximo()) <= 0;
+        return ordenBase.precioMinimoTotal().max(contraparte.precioMinimoTotal()).setScale(2);
     }
 
     public void ejecutar(Long compradorId, Long vendedorId, BigDecimal precioFinal, Instant fecha) {
@@ -123,8 +113,8 @@ public final class Orden {
         if (compradorId == null || vendedorId == null || compradorId.equals(vendedorId)
                 || !usuarioId.equals(tipoOperacion == TipoOperacionOrden.COMPRA ? compradorId : vendedorId)
                 || fecha == null || precioFinal == null || precioFinal.scale() > 2
-                || precioFinal.compareTo(precioMinimo()) < 0
-                || precioFinal.compareTo(precioMaximo()) > 0) {
+                || precioFinal.compareTo(precioMinimoTotal()) < 0
+                || precioFinal.compareTo(precioMaximoTotal()) > 0) {
             throw new OrdenException(CodigoErrorOrden.ORDEN_INVALIDA,
                     "Los datos de liquidación de la orden no son válidos");
         }

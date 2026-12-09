@@ -30,7 +30,7 @@ const TransactionHistory = ({ transactions, players }: TransactionHistoryProps) 
             {transactions.map((transaction, index) => {
               const isBuy = isBuyOperation(transaction.operation)
               const total = transaction.settledPrice !== null && transaction.settledPrice !== undefined
-                ? (transaction.quantity ?? 0) * transaction.settledPrice
+                ? transaction.settledPrice
                 : null
               return (
                 <tr key={transaction.orderId ?? index}>

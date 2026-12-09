@@ -42,27 +42,27 @@ public class OrderSettlementService {
         }
         Orden compra = base.getTipoOperacion() == TipoOperacionOrden.COMPRA ? base : contraparte;
         Orden venta = base.getTipoOperacion() == TipoOperacionOrden.VENTA ? base : contraparte;
-        BigDecimal precio = Orden.precioDeLiquidacion(base, contraparte);
+        BigDecimal precioTotal = Orden.precioDeLiquidacion(base, contraparte);
         Instant ahora = Instant.now();
-        compra.ejecutar(compra.getUsuarioId(), venta.getUsuarioId(), precio, ahora);
-        venta.ejecutar(compra.getUsuarioId(), venta.getUsuarioId(), precio, ahora);
+        compra.ejecutar(compra.getUsuarioId(), venta.getUsuarioId(), precioTotal, ahora);
+        venta.ejecutar(compra.getUsuarioId(), venta.getUsuarioId(), precioTotal, ahora);
 
         boolean hasPriorPurchase = orders.findEjecutadasByUsuario(compra.getUsuarioId()).stream()
                 .anyMatch(order -> order.getTipoOperacion() == TipoOperacionOrden.COMPRA);
         orders.save(compra);
         orders.save(venta);
 
-        BigDecimal importeComprador = precio;
+        BigDecimal importeComprador = precioTotal;
         var available = benefits.findOldestAvailableForUpdate(compra.getUsuarioId());
         if (available.isPresent()) {
             BeneficioCompra benefit = available.get();
             benefit.consumir(compra.getId());
             benefits.save(benefit);
-            importeComprador = precio.multiply(new BigDecimal("0.95"))
+            importeComprador = precioTotal.multiply(new BigDecimal("0.95"))
                     .setScale(2, RoundingMode.HALF_UP);
         }
 
-        assets.liquidar(compra, venta, precio, importeComprador);
+        assets.liquidar(compra, venta, precioTotal, importeComprador);
 
         invitations.findAcceptedByInvitadoId(compra.getUsuarioId()).ifPresent(invitation -> {
             if (!hasPriorPurchase) {
