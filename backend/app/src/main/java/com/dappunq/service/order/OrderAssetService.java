@@ -87,7 +87,7 @@ public class OrderAssetService {
         UserEntity usuario = usuarioBloqueado(orden.getUsuarioId());
         if (orden.getTipoOperacion() == TipoOperacionOrden.COMPRA) {
             SaldoCreditos saldo = saldo(usuario);
-            saldo.reservar(orden.getPrecio().add(orden.getTolerancia()));
+            saldo.reservar(orden.precioMaximoTotal());
             actualizarSaldo(usuario, saldo);
             return;
         }
@@ -102,7 +102,7 @@ public class OrderAssetService {
         if (orden.getTipoOperacion() == TipoOperacionOrden.COMPRA) {
             UserEntity usuario = usuarioBloqueado(orden.getUsuarioId());
             SaldoCreditos saldo = saldo(usuario);
-            saldo.liberar(orden.getPrecio().add(orden.getTolerancia()));
+            saldo.liberar(orden.precioMaximoTotal());
             actualizarSaldo(usuario, saldo);
             return;
         }
@@ -124,7 +124,7 @@ public class OrderAssetService {
         UserEntity comprador = compra.getUsuarioId().equals(firstUserId) ? firstUser : secondUser;
         UserEntity vendedor = venta.getUsuarioId().equals(firstUserId) ? firstUser : secondUser;
         SaldoCreditos saldoComprador = saldo(comprador);
-        saldoComprador.liquidarCompra(compra.getPrecio().add(compra.getTolerancia()), importeComprador);
+        saldoComprador.liquidarCompra(compra.precioMaximoTotal(), importeComprador);
         actualizarSaldo(comprador, saldoComprador);
         SaldoCreditos saldoVendedor = saldo(vendedor);
         saldoVendedor.acreditar(precioLiquidado);

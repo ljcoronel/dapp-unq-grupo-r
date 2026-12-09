@@ -4,20 +4,7 @@ import com.dappunq.model.valuation.Metric;
 import com.dappunq.model.valuation.StrategyStatus;
 import com.dappunq.model.valuation.StrategyType;
 import com.dappunq.model.User;
-import com.dappunq.persistence.ApiKeyRepository;
-import com.dappunq.persistence.HoldingRepository;
-import com.dappunq.persistence.JpaUserEntityRepository;
-import com.dappunq.persistence.LeagueEntity;
-import com.dappunq.persistence.LeagueRepository;
-import com.dappunq.persistence.PlayerEntity;
-import com.dappunq.persistence.PlayerRepository;
-import com.dappunq.persistence.StrategyConfigEntity;
-import com.dappunq.persistence.StrategyConfigRepository;
-import com.dappunq.persistence.TeamEntity;
-import com.dappunq.persistence.TeamRepository;
-import com.dappunq.persistence.UserEntity;
-import com.dappunq.persistence.ValuationRepository;
-import com.dappunq.persistence.ValuationPersistenceMapper;
+import com.dappunq.persistence.*;
 import com.dappunq.persistence.order.JpaOrdenEntityRepository;
 import com.dappunq.service.ScrapingService;
 import com.dappunq.security.JwtService;
@@ -206,7 +193,7 @@ class OrderManagementControllerE2ETest {
         mockMvc.perform(orderPost("/orders/buy", buyRequest, user))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("EJECUTADA"))
-                .andExpect(jsonPath("$.settledPrice").value(10.0))
+                .andExpect(jsonPath("$.settledPrice").value(20.0))
                 .andExpect(jsonPath("$.executedAt").exists());
 
         mockMvc.perform(get("/users/" + user.getId() + "/transactions"))
@@ -230,7 +217,7 @@ class OrderManagementControllerE2ETest {
         weights.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
         strategies.save(new StrategyConfigEntity(superuser, StrategyType.ESTRATEGIA_A,
                 mapper.write(weights), StrategyStatus.ACTUAL, Instant.now()));
-        holdings.save(new com.dappunq.persistence.HoldingEntity(superuser, player, 2));
+        holdings.save(new HoldingEntity(superuser, player, 2));
         String request = """
                 {"usuarioId":%d,"playerId":%d,"quantity":2,"price":10.00,"tolerance":0.00}
                 """.formatted(user.getId(), player.getId());

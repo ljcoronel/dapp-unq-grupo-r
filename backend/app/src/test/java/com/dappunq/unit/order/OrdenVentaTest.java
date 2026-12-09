@@ -14,23 +14,62 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OrdenVentaTest {
+
     @Test
-    void ventaUsaRangoInferiorInclusivoYNoPermitePrecioNegativo() {
+    void elPrecioMinimoTotalDeUnaOrdenDeVentaIncluyeTolerancia() {
         Orden venta = Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 4,
-                new BigDecimal("12.00"), new BigDecimal("2.00"));
+            new BigDecimal("10.00"), new BigDecimal("2.00"));
+
+        BigDecimal precioMinimoTotal = venta.precioMinimoTotal();
+
+        assertEquals(38, precioMinimoTotal.intValueExact());
+    }
+
+    @Test
+    void elPrecioMaximoTotalDeUnaOrdenDeVentaNoIncluyeTolerancia() {
+        Orden venta = Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 4,
+            new BigDecimal("10.00"), new BigDecimal("2.00"));
+
+        BigDecimal precioMaximoTotal = venta.precioMaximoTotal();
+
+        assertEquals(40, precioMaximoTotal.intValueExact());
+    }
+
+    @Test
+    void ventaNoPermitePrecioNegativo() {
+        BigDecimal precioInvalido = new BigDecimal("-1.00");
+        assertThrows(OrdenException.class, () -> Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 1,
+            precioInvalido, BigDecimal.ZERO));
+    }
+
+    @Test
+    void ventaEsCompatibleConCompraSiSusPreciosTotalesSeIntersecan() {
+        Orden venta = Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 4,
+            new BigDecimal("12.00"), BigDecimal.ZERO);
         Orden compra = Orden.crear(1L, TipoOperacionOrden.COMPRA, 8L, 4,
-                new BigDecimal("10.00"), BigDecimal.ZERO);
+            new BigDecimal("12.00"), BigDecimal.ZERO);
 
         assertTrue(venta.compatibleCon(compra));
-        assertEquals(0, venta.precioMinimo().compareTo(new BigDecimal("10.00")));
-        assertEquals(0, Orden.precioDeLiquidacion(venta, compra).compareTo(new BigDecimal("10.00")));
+        assertTrue(compra.compatibleCon(venta));
 
-        Orden tolerada = Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 1,
-                BigDecimal.ONE, new BigDecimal("2.00"));
-        BigDecimal precioInvalido = new BigDecimal("-1.00");
-        assertEquals(0, tolerada.precioMinimo().compareTo(BigDecimal.ZERO));
-        assertThrows(OrdenException.class, () -> Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 1,
-                precioInvalido, BigDecimal.ZERO));
+        Orden ventaTolerante = Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 1,
+            new BigDecimal("12.00"), new BigDecimal("2.00"));
+        Orden compraTolerante = Orden.crear(1L, TipoOperacionOrden.COMPRA, 8L, 1,
+            new BigDecimal("10.00"), BigDecimal.ZERO);
+
+        assertTrue(ventaTolerante.compatibleCon(compraTolerante));
+        assertTrue(compraTolerante.compatibleCon(ventaTolerante));
+    }
+
+    @Test
+    void elPrecioDeLiquidacionEsElMasBajoEnElRango() {
+        Orden ventaTolerante = Orden.crear(2L, TipoOperacionOrden.VENTA, 8L, 2,
+            new BigDecimal("12.00"), new BigDecimal("2.00"));
+        Orden compraTolerante = Orden.crear(1L, TipoOperacionOrden.COMPRA, 8L, 2,
+            new BigDecimal("11.00"), BigDecimal.ZERO);
+
+        assertEquals(22, Orden.precioDeLiquidacion(ventaTolerante, compraTolerante).intValueExact());
+        assertEquals(22, Orden.precioDeLiquidacion(compraTolerante, ventaTolerante).intValueExact());
     }
 
     @Test

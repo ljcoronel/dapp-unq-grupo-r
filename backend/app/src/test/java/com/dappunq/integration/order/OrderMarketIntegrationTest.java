@@ -109,15 +109,15 @@ class OrderMarketIntegrationTest {
     void compraYVentaReservanLiquidarCreditosTokensYValuanTenenciaNueva() {
         var pendingBuy = crearCompra(request(buyer, 3, "20.00", "2.00"));
         assertEquals(EstadoOrden.PENDIENTE, pendingBuy.getEstado());
-        assertEquals(0, user(buyer.getId()).getCreditosDisponibles().compareTo(new BigDecimal("78.00")));
-        assertEquals(0, user(buyer.getId()).getCreditosBloqueados().compareTo(new BigDecimal("22.00")));
+        assertEquals(0, user(buyer.getId()).getCreditosDisponibles().compareTo(new BigDecimal("38.00")));
+        assertEquals(0, user(buyer.getId()).getCreditosBloqueados().compareTo(new BigDecimal("62.00")));
 
-        var executedSell = crearVenta(request(seller, 3, "21.00", "0.00"));
+        var executedSell = crearVenta(request(seller, 3, "20.00", "0.00"));
         assertEquals(EstadoOrden.EJECUTADA, executedSell.getEstado());
-        assertEquals(0, executedSell.getPrecioLiquidado().compareTo(new BigDecimal("21.00")));
-        assertEquals(0, user(buyer.getId()).getCreditosDisponibles().compareTo(new BigDecimal("79.00")));
+        assertEquals(0, executedSell.getPrecioLiquidado().compareTo(new BigDecimal("60.00")));
+        assertEquals(40, user(buyer.getId()).getCreditosDisponibles().intValueExact());
         assertEquals(BigDecimal.ZERO.setScale(2), user(buyer.getId()).getCreditosBloqueados());
-        assertEquals(0, user(seller.getId()).getCreditosDisponibles().compareTo(new BigDecimal("121.00")));
+        assertEquals(0, user(seller.getId()).getCreditosDisponibles().compareTo(new BigDecimal("160.00")));
 
         HoldingEntity buyerHolding = holdings.findByUserIdAndPlayerId(buyer.getId(), player.getId()).orElseThrow();
         HoldingEntity sellerHolding = holdings.findByUserIdAndPlayerId(seller.getId(), player.getId()).orElseThrow();
