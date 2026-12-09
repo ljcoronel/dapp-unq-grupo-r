@@ -51,7 +51,8 @@ class UserProfileIntegrationTest {
 
     @Test
     void shouldReturnUserProfileWhenUserExists() throws Exception {
-        User saved = userRepository.save(new User("perfilUsuario", "perfil@example.com", passwordEncoder.encode("secret")));
+        User user = new User("perfilUsuario", "perfil@example.com", passwordEncoder.encode("secret"));
+        User saved = userRepository.save(user);
         Long id = saved.getId();
 
         mockMvc.perform(get("/users/" + id))
@@ -60,9 +61,29 @@ class UserProfileIntegrationTest {
     }
 
     @Test
+    void shouldReturnCreditBalanceWhenUserExists() throws Exception {
+        User user = new User("saldoUsuario", "saldo@example.com", passwordEncoder.encode("secret"));
+        User saved = userRepository.save(user);
+        Long id = saved.getId();
+
+        mockMvc.perform(get("/users/" + id + "/saldo"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.disponibles").value(100.00))
+                .andExpect(jsonPath("$.bloqueados").value(0.00));
+    }
+
+    @Test
+    void shouldReturn404WhenCreditBalanceUserDoesNotExist() throws Exception {
+        mockMvc.perform(get("/users/999999/saldo"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value(containsString("Usuario no encontrado")));
+    }
+
+    @Test
     void shouldReturnNormalizedNameThroughPersistenceBoundary() throws Exception {
         // Whitespace is trimmed by the domain model; verify the full stack preserves this
-        User saved = userRepository.save(new User("  normalizado  ", "normalizado@example.com", passwordEncoder.encode("secret")));
+        User user = new User("  normalizado  ", "normalizado@example.com", passwordEncoder.encode("secret"));
+        User saved = userRepository.save(user);
         Long id = saved.getId();
 
         mockMvc.perform(get("/users/" + id))
