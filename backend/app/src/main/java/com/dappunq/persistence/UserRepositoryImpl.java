@@ -2,6 +2,7 @@ package com.dappunq.persistence;
 
 import com.dappunq.model.User;
 import com.dappunq.model.EmailNormalizer;
+import com.dappunq.model.order.SaldoCreditos;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -49,6 +50,15 @@ public class UserRepositoryImpl implements UserRepository {
             return Optional.empty();
         }
         return jpaUserEntityRepository.findById(id).map(userMapper::toDomain);
+    }
+
+    @Override
+    public Optional<SaldoCreditos> findSaldoCreditosById(Long id) {
+        if (id == null) {
+            return Optional.empty();
+        }
+        return jpaUserEntityRepository.findById(id)
+                .map(user -> new SaldoCreditos(user.getCreditosDisponibles(), user.getCreditosBloqueados()));
     }
 
     @Override
