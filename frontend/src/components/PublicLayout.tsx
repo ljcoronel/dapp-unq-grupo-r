@@ -5,11 +5,12 @@ interface PublicLayoutProps {
   children: ReactNode
   title?: string
   subtitle?: string
+  auth?: boolean
 }
 
-const PublicLayout = ({ children, title, subtitle }: PublicLayoutProps) => (
-  <div className="min-h-screen bg-stadium-50 text-stadium-900">
-    <header className="border-b border-stadium-200 bg-white">
+const PublicLayout = ({ children, title, subtitle, auth = false }: PublicLayoutProps) => (
+  <div className={`dark-site min-h-screen bg-stadium-50 text-stadium-900 ${auth ? 'auth-scene' : ''}`}>
+    <header className={`border-b border-stadium-200 ${auth ? 'auth-header' : 'bg-stadium-100'}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           to="/ranking"
@@ -38,7 +39,7 @@ const PublicLayout = ({ children, title, subtitle }: PublicLayoutProps) => (
         </nav>
       </div>
     </header>
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+    <main className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 ${auth ? 'auth-main' : ''}`}>
       {(title || subtitle) && (
         <div className="mb-6">
           {title && <h1 className="text-2xl font-black tracking-tight text-stadium-950 sm:text-3xl">{title}</h1>}

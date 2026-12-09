@@ -23,14 +23,14 @@ const Sidebar = () => {
   }, [isOpen])
 
   return (
-    <aside className="w-full shrink-0 border-b border-stadium-200 bg-white md:min-h-screen md:w-60 md:border-b-0 md:border-r md:border-stadium-200">
+    <aside className="w-full shrink-0 border-b border-stadium-200 bg-stadium-100 md:min-h-screen md:w-60 md:border-b-0 md:border-r md:border-stadium-200">
       <div className="flex items-center justify-between px-4 py-4 md:block md:px-5 md:py-7">
         <NavLink
           to="/app/catalogo"
           className="text-lg font-black tracking-tight text-stadium-950"
           onClick={() => setIsOpen(false)}
         >
-          Mercado de Tokens
+          Fútbol Market
         </NavLink>
         <button
           ref={menuButtonRef}
@@ -57,7 +57,7 @@ const Sidebar = () => {
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                 isActive
-                  ? 'border-l-4 border-emerald-600 bg-emerald-50 pl-2 text-emerald-900'
+                  ? 'border-l-4 border-emerald-500 bg-emerald-50 pl-2 text-emerald-900'
                   : 'text-stadium-700 hover:bg-stadium-100 hover:text-stadium-950'
               }`
             }

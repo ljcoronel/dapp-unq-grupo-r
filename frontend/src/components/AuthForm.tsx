@@ -62,15 +62,15 @@ const AuthForm = ({
     fieldError ? `${fieldId}-error` : undefined
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <div className="mx-auto w-full max-w-md rounded-2xl border border-stadium-300 bg-stadium-50/90 p-5 shadow-2xl backdrop-blur-md sm:p-8">
       <div className="mb-6">
-        {title ? <h1 className="text-2xl font-bold text-slate-900">{title}</h1> : null}
-        {subtitle ? <p className="mt-2 text-sm text-slate-600">{subtitle}</p> : null}
+        {title ? <h1 className="text-2xl font-bold text-stadium-950">{title}</h1> : null}
+        {subtitle ? <p className="mt-2 text-sm text-stadium-600">{subtitle}</p> : null}
       </div>
 
       <form className="space-y-5" onSubmit={handleSubmit} noValidate>
         <div>
-          <label htmlFor="nombre" className="mb-2 block text-sm font-medium text-slate-700">
+          <label htmlFor="nombre" className="mb-2 block text-sm font-medium text-stadium-700">
             Nombre de usuario
           </label>
           <input
@@ -81,7 +81,7 @@ const AuthForm = ({
             onChange={handleChange}
             aria-invalid={showValidationErrors && Boolean(nombreError)}
             aria-describedby={getAssociatedError(showValidationErrors ? nombreError : '', 'nombre')}
-            className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            className="w-full min-w-0 rounded-lg border border-stadium-300 bg-stadium-100 px-3 py-2.5 text-sm text-stadium-900 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-900"
             placeholder="Ingrese su nombre"
             autoComplete="username"
           />
@@ -92,7 +92,7 @@ const AuthForm = ({
 
         {showEmailField ? (
           <div>
-            <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-700">
+            <label htmlFor="email" className="mb-2 block text-sm font-medium text-stadium-700">
               Correo electrónico
             </label>
             <input
@@ -103,7 +103,7 @@ const AuthForm = ({
               onChange={handleChange}
               aria-invalid={showValidationErrors && Boolean(emailError)}
               aria-describedby={getAssociatedError(showValidationErrors ? emailError : '', 'email')}
-              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+              className="w-full min-w-0 rounded-lg border border-stadium-300 bg-stadium-100 px-3 py-2.5 text-sm text-stadium-900 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-900"
               placeholder="Ingrese su correo electrónico"
               autoComplete="email"
             />
@@ -114,7 +114,7 @@ const AuthForm = ({
         ) : null}
 
         <div>
-          <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-700">
+          <label htmlFor="password" className="mb-2 block text-sm font-medium text-stadium-700">
             Contraseña
           </label>
           <input
@@ -125,7 +125,7 @@ const AuthForm = ({
             onChange={handleChange}
             aria-invalid={showValidationErrors && Boolean(passwordError)}
             aria-describedby={getAssociatedError(showValidationErrors ? passwordError : '', 'password')}
-            className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            className="w-full min-w-0 rounded-lg border border-stadium-300 bg-stadium-100 px-3 py-2.5 text-sm text-stadium-900 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-900"
             placeholder="Ingrese su contraseña"
             autoComplete="current-password"
           />
@@ -135,7 +135,7 @@ const AuthForm = ({
         </div>
 
         {showCredentialRequirements ? (
-          <ul className="space-y-1 text-sm text-slate-600">
+          <ul className="space-y-1 text-sm text-stadium-600">
             <li>• El nombre debe tener entre 4 y 16 caracteres.</li>
             <li>• El nombre no puede contener espacios.</li>
             {showEmailField ? <li>• El correo electrónico debe tener un formato válido.</li> : null}
@@ -152,7 +152,7 @@ const AuthForm = ({
         <button
           type="submit"
           disabled={isDisabled}
-          className="w-full rounded-lg bg-sky-600 px-4 py-2.5 font-medium text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="w-full rounded-lg bg-emerald-700 px-4 py-2.5 font-medium text-white transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:bg-stadium-300"
         >
           {isLoading ? 'Cargando...' : submitLabel}
         </button>
