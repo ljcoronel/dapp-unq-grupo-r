@@ -85,7 +85,7 @@ public class OrdenEntity {
         this.jugador = jugador;
         this.tipoOperacion = orden.getTipoOperacion();
         this.cantidad = orden.getCantidad();
-        this.precio = orden.getPrecio();
+        this.precio = orden.getPrecioUnitario();
         this.tolerancia = orden.getTolerancia();
         this.estado = orden.getEstado();
         this.fechaEmision = orden.getFechaEmision();

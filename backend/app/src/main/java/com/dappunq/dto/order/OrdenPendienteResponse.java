@@ -17,7 +17,7 @@ public record OrdenPendienteResponse(
 ) {
     public static OrdenPendienteResponse from(Orden orden) {
         return new OrdenPendienteResponse(orden.getId(), orden.getTipoOperacion().name(),
-                orden.getJugadorId(), orden.getCantidad(), orden.getPrecio(), orden.getTolerancia(),
+                orden.getJugadorId(), orden.getCantidad(), orden.getPrecioUnitario(), orden.getTolerancia(),
                 orden.getEstado().name(), orden.getFechaEmision());
     }
 }
