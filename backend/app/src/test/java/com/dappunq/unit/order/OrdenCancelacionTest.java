@@ -24,6 +24,7 @@ class OrdenCancelacionTest {
         orden.cancelar(7L, now);
         assertEquals(EstadoOrden.CANCELADA, orden.getEstado());
         assertNull(orden.getFechaEjecucion());
+        assertEquals(now, orden.getFechaCancelacion());
         assertThrows(OrdenException.class, () -> orden.cancelar(7L, now));
     }
 }

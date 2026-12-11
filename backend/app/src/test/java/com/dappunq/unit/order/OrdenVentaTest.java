@@ -8,10 +8,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class OrdenVentaTest {
 
@@ -91,5 +88,13 @@ class OrdenVentaTest {
                 new BigDecimal("20.00"), new BigDecimal("1.00"));
 
         assertFalse(compra.compatibleCon(venta));
+    }
+
+    @Test
+    void noSePuedeCrearUnaOrdenDeVentaCuyoPrecioMinimoTotalSeaMenorACero() {
+        assertDoesNotThrow(() -> Orden.crear(1L, TipoOperacionOrden.VENTA, 8L, 1,
+            new BigDecimal("1.00"), new BigDecimal("1.00")));
+        assertThrows(OrdenException.class, () -> Orden.crear(1L, TipoOperacionOrden.VENTA,
+            8L, 1, new BigDecimal("1.00"), new BigDecimal("1.01")));
     }
 }
