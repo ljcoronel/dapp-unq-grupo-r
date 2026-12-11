@@ -1,12 +1,11 @@
 package com.dappunq.service;
 
 import com.dappunq.model.statistics.PlayerStatistics;
-import com.dappunq.port.statistics.PlayerStatisticsProcessor;
-import com.dappunq.persistence.LeagueEntity;
+import com.dappunq.persistence.entities.LeagueEntity;
 import com.dappunq.persistence.LeagueRepository;
-import com.dappunq.persistence.PlayerEntity;
+import com.dappunq.persistence.entities.PlayerEntity;
 import com.dappunq.persistence.PlayerRepository;
-import com.dappunq.persistence.TeamEntity;
+import com.dappunq.persistence.entities.TeamEntity;
 import com.dappunq.persistence.TeamRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,15 +18,15 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
-public class PlayerStatisticsProcessingService implements PlayerStatisticsProcessor {
+public class PlayerStatisticsProcessingServiceImpl implements PlayerStatisticsProcessorService {
 
     private final LeagueRepository leagueRepository;
     private final TeamRepository teamRepository;
     private final PlayerRepository playerRepository;
 
-    public PlayerStatisticsProcessingService(LeagueRepository leagueRepository,
-                                             TeamRepository teamRepository,
-                                             PlayerRepository playerRepository) {
+    public PlayerStatisticsProcessingServiceImpl(LeagueRepository leagueRepository,
+                                                 TeamRepository teamRepository,
+                                                 PlayerRepository playerRepository) {
         this.leagueRepository = leagueRepository;
         this.teamRepository = teamRepository;
         this.playerRepository = playerRepository;

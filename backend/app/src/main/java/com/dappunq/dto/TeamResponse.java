@@ -1,6 +1,6 @@
 package com.dappunq.dto;
 
-import com.dappunq.persistence.TeamEntity;
+import com.dappunq.persistence.entities.TeamEntity;
 
 public record TeamResponse(
         Long externalId,

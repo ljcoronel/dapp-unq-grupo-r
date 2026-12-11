@@ -1,12 +1,12 @@
 package com.dappunq.e2e;
 
-import com.dappunq.persistence.LeagueEntity;
+import com.dappunq.persistence.entities.LeagueEntity;
 import com.dappunq.persistence.LeagueRepository;
-import com.dappunq.persistence.PlayerEntity;
+import com.dappunq.persistence.entities.PlayerEntity;
 import com.dappunq.persistence.PlayerRepository;
-import com.dappunq.persistence.TeamEntity;
+import com.dappunq.persistence.entities.TeamEntity;
 import com.dappunq.persistence.TeamRepository;
-import com.dappunq.persistence.ApiKeyEntity;
+import com.dappunq.persistence.entities.ApiKeyEntity;
 import com.dappunq.persistence.ApiKeyRepository;
 import com.dappunq.service.ApiKeyService;
 import com.dappunq.service.ScrapingService;

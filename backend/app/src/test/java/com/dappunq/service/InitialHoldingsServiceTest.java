@@ -1,12 +1,12 @@
 package com.dappunq.service;
 
-import com.dappunq.persistence.HoldingEntity;
+import com.dappunq.persistence.entities.HoldingEntity;
 import com.dappunq.persistence.HoldingRepository;
-import com.dappunq.persistence.LeagueEntity;
-import com.dappunq.persistence.PlayerEntity;
+import com.dappunq.persistence.entities.LeagueEntity;
+import com.dappunq.persistence.entities.PlayerEntity;
 import com.dappunq.persistence.PlayerRepository;
-import com.dappunq.persistence.TeamEntity;
-import com.dappunq.persistence.UserEntity;
+import com.dappunq.persistence.entities.TeamEntity;
+import com.dappunq.persistence.entities.UserEntity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

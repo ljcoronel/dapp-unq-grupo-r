@@ -1,6 +1,7 @@
 package com.dappunq.persistence.invitacion;
 
 import com.dappunq.model.invitacion.BeneficioCompra;
+import com.dappunq.persistence.entities.BeneficioCompraEntity;
 import org.springframework.stereotype.Component;
 
 @Component

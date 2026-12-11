@@ -1,4 +1,4 @@
-package com.dappunq.persistence.invitacion;
+package com.dappunq.persistence.entities;
 
 import com.dappunq.model.invitacion.EstadoInvitacion;
 import jakarta.persistence.*;

@@ -5,6 +5,7 @@ import com.dappunq.model.valuation.StrategyStatus;
 import com.dappunq.model.valuation.StrategyType;
 import com.dappunq.model.User;
 import com.dappunq.persistence.*;
+import com.dappunq.persistence.entities.*;
 import com.dappunq.persistence.order.JpaOrdenEntityRepository;
 import com.dappunq.service.ScrapingService;
 import com.dappunq.security.JwtService;
@@ -164,7 +165,7 @@ class OrderManagementControllerE2ETest {
         weights.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
         strategies.save(new StrategyConfigEntity(seller, StrategyType.ESTRATEGIA_A,
                 mapper.write(weights), StrategyStatus.ACTUAL, Instant.now()));
-        holdings.save(new com.dappunq.persistence.HoldingEntity(seller, player, 5));
+        holdings.save(new HoldingEntity(seller, player, 5));
 
         String sellRequest = """
                 {"usuarioId":%d,"playerId":%d,"quantity":2,"price":10.00,"tolerance":0.00}

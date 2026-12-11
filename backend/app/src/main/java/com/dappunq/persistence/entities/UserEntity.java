@@ -1,4 +1,4 @@
-package com.dappunq.persistence;
+package com.dappunq.persistence.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

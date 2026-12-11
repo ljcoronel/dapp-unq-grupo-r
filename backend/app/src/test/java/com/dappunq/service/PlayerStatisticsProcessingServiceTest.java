@@ -1,11 +1,11 @@
 package com.dappunq.service;
 
 import com.dappunq.model.statistics.PlayerStatistics;
-import com.dappunq.persistence.LeagueEntity;
+import com.dappunq.persistence.entities.LeagueEntity;
 import com.dappunq.persistence.LeagueRepository;
-import com.dappunq.persistence.PlayerEntity;
+import com.dappunq.persistence.entities.PlayerEntity;
 import com.dappunq.persistence.PlayerRepository;
-import com.dappunq.persistence.TeamEntity;
+import com.dappunq.persistence.entities.TeamEntity;
 import com.dappunq.persistence.TeamRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -24,8 +24,8 @@ class PlayerStatisticsProcessingServiceTest {
     private final LeagueRepository leagueRepository = mock(LeagueRepository.class);
     private final TeamRepository teamRepository = mock(TeamRepository.class);
     private final PlayerRepository playerRepository = mock(PlayerRepository.class);
-    private final PlayerStatisticsProcessingService service =
-        new PlayerStatisticsProcessingService(leagueRepository, teamRepository, playerRepository);
+    private final PlayerStatisticsProcessingServiceImpl service =
+        new PlayerStatisticsProcessingServiceImpl(leagueRepository, teamRepository, playerRepository);
 
     @Test
     void mapsProviderNeutralStatisticsToEntitiesAndPersistsCatalog() {

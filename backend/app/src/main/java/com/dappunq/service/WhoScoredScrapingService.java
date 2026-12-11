@@ -3,7 +3,6 @@ package com.dappunq.service;
 import com.dappunq.dto.whoscored.PlayerStatDTO;
 import com.dappunq.dto.whoscored.PlayerStatisticsResponse;
 import com.dappunq.model.statistics.PlayerStatistics;
-import com.dappunq.port.statistics.PlayerStatisticsSource;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.microsoft.playwright.*;
@@ -12,7 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class WhoScoredScrapingService implements PlayerStatisticsSource {
+public class WhoScoredScrapingService implements PlayerStatisticsSourceService {
 
     @Override
     public List<PlayerStatistics> scrape(int numberOfPlayers) {

@@ -3,7 +3,7 @@ package com.dappunq.adapter;
 import com.dappunq.model.ranking.RankingFiltros;
 import com.dappunq.model.ranking.RankingJugador;
 import com.dappunq.model.ranking.RankingPagina;
-import com.dappunq.repository.RankingRepository;
+import com.dappunq.persistence.RankingRepository;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 

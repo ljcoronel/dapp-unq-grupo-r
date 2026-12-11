@@ -1,4 +1,4 @@
-package com.dappunq.persistence;
+package com.dappunq.persistence.entities;
 
 import com.dappunq.model.valuation.ValuationDomainException;
 import jakarta.persistence.Column;

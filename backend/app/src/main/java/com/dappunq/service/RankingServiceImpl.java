@@ -2,7 +2,7 @@ package com.dappunq.service;
 
 import com.dappunq.model.ranking.RankingFiltros;
 import com.dappunq.model.ranking.RankingPagina;
-import com.dappunq.repository.RankingRepository;
+import com.dappunq.persistence.RankingRepository;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 

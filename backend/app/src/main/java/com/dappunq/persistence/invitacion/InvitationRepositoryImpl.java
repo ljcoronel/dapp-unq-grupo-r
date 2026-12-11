@@ -2,6 +2,7 @@ package com.dappunq.persistence.invitacion;
 
 import com.dappunq.model.invitacion.EstadoInvitacion;
 import com.dappunq.model.invitacion.Invitacion;
+import com.dappunq.persistence.entities.InvitacionEntity;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
