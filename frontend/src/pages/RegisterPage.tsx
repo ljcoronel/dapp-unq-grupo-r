@@ -4,7 +4,6 @@ import type { MouseEvent } from 'react'
 import AuthForm from '../components/AuthForm'
 import type { AuthFormData } from '../components/AuthForm'
 import { useAuth } from '../context/AuthContext'
-import PublicLayout from '../components/PublicLayout'
 
 const RegisterPage = () => {
   const navigate = useNavigate()
@@ -31,11 +30,11 @@ const RegisterPage = () => {
   }
 
   return (
-    <PublicLayout auth>
-      <div className="mx-auto flex w-full max-w-md flex-col justify-center">
+    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-12">
+      <div className="w-full max-w-md">
         <AuthForm
           title="Crear cuenta"
-          subtitle="Registra tu nombre de usuario, correo electrónico y contraseña para participar en el mercado."
+          subtitle="Registra tu nombre de usuario, correo electrónico y contraseña para continuar."
           submitLabel="Crear cuenta"
           isLoading={isLoading}
           error={error}
@@ -43,19 +42,19 @@ const RegisterPage = () => {
           onSubmit={handleSubmit}
         />
 
-        <p className="mt-4 text-center text-sm text-stadium-800">
+        <p className="mt-4 text-center text-sm text-slate-600">
           ¿Ya tienes una cuenta?{' '}
           <Link
             to="/login"
             onClick={handleLoginNavigation}
             aria-disabled={isLoading}
-            className="font-medium text-emerald-300 hover:text-emerald-200"
+            className="font-medium text-sky-600 hover:text-sky-700"
           >
             Inicia sesión
           </Link>
         </p>
       </div>
-    </PublicLayout>
+    </div>
   )
 }
 

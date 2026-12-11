@@ -87,9 +87,6 @@ const EstrategiaPage = () => {
           <p className="text-sm font-semibold uppercase tracking-wide text-sky-700">Preferencias</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">Estrategia de valuación</h1>
           <p className="mt-1 text-sm text-slate-600">Configure cómo se calcula el valor de los tokens.</p>
-          <p className="mt-2 text-xs text-slate-500">
-            Actualización del mercado: martes a las 13:00 (hora de Argentina).
-          </p>
         </div>
         <button type="button" disabled={isSaving} onClick={() => setIsFormOpen(true)} className="rounded-lg bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-60">
           {strategy?.estrategia ? 'Cambiar estrategia' : 'Crear estrategia'}
