@@ -290,12 +290,12 @@ class OrderMarketIntegrationTest {
 
     private Orden crearCompra(CrearOrdenRequest request) {
         return buys.crear(request.usuarioId(), request.playerId(), request.quantity(),
-                request.price(), request.tolerance());
+                request.unitPrice(), request.tolerance());
     }
 
     private Orden crearVenta(CrearOrdenRequest request) {
         return sells.crear(request.usuarioId(), request.playerId(), request.quantity(),
-                request.price(), request.tolerance());
+                request.unitPrice(), request.tolerance());
     }
 
     private UserEntity userWithStrategy(String name) {

@@ -42,6 +42,12 @@ class OrdenCompraTest {
     }
 
     @Test
+    void compraRechazaPrecioMinimoTotalMenorACero() {
+        assertThrows(OrdenException.class, () -> Orden.crear(1L, TipoOperacionOrden.COMPRA, 9L, 101,
+            new BigDecimal("-1.00"), BigDecimal.ZERO));
+    }
+
+    @Test
     void noSePuedeCancelarUnaOrdenDeCompraQueYaFueEjecutada() {
         Instant now = Instant.now();
         Orden compra = Orden.crear(1L, TipoOperacionOrden.COMPRA, 9L, 1,
