@@ -16,11 +16,7 @@ const metricLabels: Record<string, string> = {
 
 const StrategyDisplay = ({ strategy }: StrategyDisplayProps) => {
   const weights = strategy.actual?.pesos ?? strategy.pesos ?? {}
-  const strategyName = strategy.estrategia === 'ESTRATEGIA_A'
-    ? 'Estrategia A'
-    : strategy.estrategia === 'ESTRATEGIA_B'
-      ? 'Estrategia B'
-      : 'Estrategia no disponible'
+  const strategyName = strategy.estrategia === 'ESTRATEGIA_A' ? 'Estrategia A' : 'Estrategia B'
 
   return (
     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -38,7 +34,7 @@ const StrategyDisplay = ({ strategy }: StrategyDisplayProps) => {
           <div key={metric} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
             <dt className="text-slate-600">{metricLabels[metric] ?? metric}</dt>
             <dd className="font-semibold tabular-nums text-slate-900">
-              {weight === undefined ? 'Peso no disponible' : `${weight.toLocaleString('es-AR')}%`}
+              {(weight).toLocaleString('es-AR')}%
             </dd>
           </div>
         ))}

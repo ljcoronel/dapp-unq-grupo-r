@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 
 import AppLayout from './components/AppLayout'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -13,11 +13,15 @@ import RankingPage from './pages/RankingPage'
 import CotizacionesPage from './pages/CotizacionesPage'
 import ReferidosPage from './pages/ReferidosPage'
 import { useAuth } from './context/AuthContext'
-import PublicLayout from './components/PublicLayout'
 
 const HomeRedirect = () => {
   const { isAuthenticated } = useAuth()
   return <Navigate to={isAuthenticated ? '/app/catalogo' : '/login'} replace />
+}
+
+const LegacyRankingRedirect = () => {
+  const location = useLocation()
+  return <Navigate to={`/app/ranking${location.search}`} replace />
 }
 
 const App = () => {
@@ -27,14 +31,7 @@ const App = () => {
         <Route path="/" element={<HomeRedirect />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route
-          path="/ranking"
-          element={
-            <PublicLayout>
-              <RankingPage />
-            </PublicLayout>
-          }
-        />
+        <Route path="/ranking" element={<LegacyRankingRedirect />} />
         <Route
           path="/app"
           element={

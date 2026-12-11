@@ -17,7 +17,7 @@ const RankingPagination = ({
     className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
     aria-label="Paginación del ranking"
   >
-    <p className="text-sm text-slate-600" aria-live="polite">
+    <p className="text-sm text-slate-600">
       Página {page} de {totalPages} · {total} jugadores
     </p>
     <div className="flex gap-2">

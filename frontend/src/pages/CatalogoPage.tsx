@@ -94,7 +94,7 @@ const CatalogoPage = () => {
           <p className="text-sm font-semibold uppercase tracking-wide text-sky-700">Mercado</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">Catálogo de jugadores</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Compare identidad futbolística, contexto de liga y estado del mercado.
+            Explore y ordene jugadores de todas las ligas disponibles.
           </p>
         </div>
         <Link
@@ -112,7 +112,6 @@ const CatalogoPage = () => {
         isLoading={isLoading}
         error={error}
         onRetry={() => void loadPlayers()}
-        onClearFilters={() => setFilters(initialFilters)}
       />
     </section>
   )

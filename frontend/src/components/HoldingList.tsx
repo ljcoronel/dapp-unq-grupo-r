@@ -17,8 +17,7 @@ const HoldingList = ({ holdings, players }: HoldingListProps) => (
     {holdings.length === 0 ? (
       <p className="p-5 text-sm text-slate-500">Todavía no tiene tokens en su portfolio.</p>
     ) : (
-      <>
-      <div className="hidden overflow-x-auto md:block">
+      <div className="overflow-x-auto">
         <table className="min-w-[600px] w-full text-left text-sm">
           <thead className="bg-slate-50 text-xs uppercase text-slate-500">
             <tr>
@@ -43,22 +42,6 @@ const HoldingList = ({ holdings, players }: HoldingListProps) => (
           </tbody>
         </table>
       </div>
-      <div className="grid gap-3 p-3 md:hidden">
-        {holdings.map((holding, index) => {
-          const playerName = players.find((player) => player.id === holding.jugadorId)?.name
-          return (
-            <article key={holding.id ?? `holding-${index}`} className="rounded-lg border border-slate-200 p-4">
-              <p className="font-semibold text-slate-900">{playerName?.trim() || `Jugador ${holding.jugadorId ?? 'no disponible'}`}</p>
-              <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                <div><dt className="text-slate-500">Cantidad</dt><dd className="tabular-nums">{holding.tokens?.toLocaleString('es-AR') ?? 'No disponible'}</dd></div>
-                <div><dt className="text-slate-500">Valor unitario</dt><dd className="tabular-nums">{formatCredits(holding.valorUnitario)}</dd></div>
-                <div className="col-span-2"><dt className="text-slate-500">Valor actual</dt><dd className="font-semibold tabular-nums">{formatCredits(holding.valorTotal)}</dd></div>
-              </dl>
-            </article>
-          )
-        })}
-      </div>
-      </>
     )}
   </section>
 )
