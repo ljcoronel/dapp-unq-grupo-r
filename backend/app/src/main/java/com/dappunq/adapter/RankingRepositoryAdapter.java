@@ -7,7 +7,6 @@ import com.dappunq.persistence.RankingRepository;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Repository
@@ -20,28 +19,37 @@ public class RankingRepositoryAdapter implements RankingRepository {
 
     @Override
     public RankingPagina buscar(RankingFiltros filtros) {
-        StringBuilder condiciones = new StringBuilder(" WHERE l.external_id IN (2, 3, 4, 5, 22)");
-        List<Object> parametros = new ArrayList<>();
-        agregarFiltro(condiciones, parametros, "l.name", filtros.liga());
-        agregarFiltro(condiciones, parametros, "t.name", filtros.equipo());
-        agregarFiltro(condiciones, parametros, "p.position", filtros.posicion());
+        String liga = normalizarFiltro(filtros.liga());
+        String equipo = normalizarFiltro(filtros.equipo());
+        String posicion = normalizarFiltro(filtros.posicion());
+
+        String countSql = """
+            SELECT COUNT(*)
+            FROM players p
+            JOIN teams t ON t.id = p.team_id
+            JOIN leagues l ON l.id = p.league_id
+            WHERE l.external_id IN (2, 3, 4, 5, 22)
+              AND (CAST(? AS VARCHAR) IS NULL OR LOWER(l.name) LIKE LOWER('%' || ? || '%'))
+              AND (CAST(? AS VARCHAR) IS NULL OR LOWER(t.name) LIKE LOWER('%' || ? || '%'))
+              AND (CAST(? AS VARCHAR) IS NULL OR LOWER(p.position) LIKE LOWER('%' || ? || '%'))
+            """;
 
         long total = jdbcTemplate.queryForObject(
-            "SELECT COUNT(*) FROM players p " +
-                "JOIN teams t ON t.id = p.team_id " +
-                "JOIN leagues l ON l.id = p.league_id" + condiciones,
+            countSql,
             Long.class,
-            parametros.toArray()
+            liga, liga, equipo, equipo, posicion, posicion
         );
 
         String sql = """
             WITH jugadores AS (
-                SELECT p.id, p.name, t.name AS equipo, l.name AS liga, p.position,
-                       p.external_id
+                SELECT p.id, p.name, t.name AS equipo, l.name AS liga, p.position, p.external_id
                 FROM players p
                 JOIN teams t ON t.id = p.team_id
                 JOIN leagues l ON l.id = p.league_id
-            """ + condiciones + """
+                WHERE l.external_id IN (2, 3, 4, 5, 22)
+                  AND (CAST(? AS VARCHAR) IS NULL OR LOWER(l.name) LIKE LOWER('%' || ? || '%'))
+                  AND (CAST(? AS VARCHAR) IS NULL OR LOWER(t.name) LIKE LOWER('%' || ? || '%'))
+                  AND (CAST(? AS VARCHAR) IS NULL OR LOWER(p.position) LIKE LOWER('%' || ? || '%'))
             ),
             vigentes AS (
                 SELECT v.jugador_id,
@@ -107,11 +115,8 @@ public class RankingRepositoryAdapter implements RankingRepository {
             ORDER BY posicion
             """;
 
-        List<Object> parametrosConsulta = new ArrayList<>(parametros);
         int inicio = (filtros.pagina() - 1) * filtros.limite() + 1;
         int fin = inicio + filtros.limite() - 1;
-        parametrosConsulta.add(inicio);
-        parametrosConsulta.add(fin);
 
         List<RankingJugador> items = jdbcTemplate.query(
             sql,
@@ -125,16 +130,13 @@ public class RankingRepositoryAdapter implements RankingRepository {
                 rs.getBigDecimal("valor"),
                 rs.getString("origen")
             ),
-            parametrosConsulta.toArray()
+            liga, liga, equipo, equipo, posicion, posicion, inicio, fin
         );
+
         return new RankingPagina(items, total, filtros.pagina(), filtros.limite());
     }
 
-    private void agregarFiltro(StringBuilder condiciones, List<Object> parametros,
-                               String columna, String valor) {
-        if (valor != null) {
-            condiciones.append(" AND LOWER(").append(columna).append(") LIKE LOWER(?)");
-            parametros.add("%" + valor + "%");
-        }
+    private String normalizarFiltro(String valor) {
+        return (valor == null || valor.isBlank()) ? null : valor;
     }
 }
