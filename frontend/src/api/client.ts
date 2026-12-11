@@ -56,6 +56,11 @@ export const requireApiData = <T>(
 
 export const getUserFacingError = (error: unknown, fallbackMessage: string): string => {
   if (error instanceof ApiRequestError) {
+    if (error.status === 400) return 'Los datos enviados no son válidos. Revise los campos e intente nuevamente.'
+    if (error.status === 401) return 'Su sesión venció. Inicie sesión nuevamente.'
+    if (error.status === 403) return 'No tiene permisos para realizar esta acción.'
+    if (error.status === 404) return 'El recurso solicitado no está disponible.'
+    if (error.status && error.status >= 500) return 'El servidor no pudo completar la solicitud. Intente nuevamente.'
     return error.message
   }
 

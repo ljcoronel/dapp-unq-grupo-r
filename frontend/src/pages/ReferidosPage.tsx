@@ -142,11 +142,6 @@ const ReferidosPage = () => {
         </p>
       </header>
 
-      <p className="rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
-        Su beneficio se aplicará cuando la persona invitada cree una cuenta y realice su primera
-        compra en la plataforma.
-      </p>
-
       {!canInvite ? (
         <FeedbackState
           variant="info"
