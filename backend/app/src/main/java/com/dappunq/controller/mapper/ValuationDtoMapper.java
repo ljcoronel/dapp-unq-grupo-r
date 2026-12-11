@@ -10,8 +10,8 @@ import com.dappunq.model.valuation.Metric;
 import com.dappunq.model.valuation.RecalculationSummary;
 import com.dappunq.model.valuation.StrategyState;
 import com.dappunq.model.valuation.Valuation;
-import com.dappunq.persistence.HoldingEntity;
-import com.dappunq.persistence.StrategyConfigEntity;
+import com.dappunq.persistence.entities.HoldingEntity;
+import com.dappunq.persistence.entities.StrategyConfigEntity;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;

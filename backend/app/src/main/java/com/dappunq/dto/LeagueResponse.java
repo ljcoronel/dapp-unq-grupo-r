@@ -1,6 +1,6 @@
 package com.dappunq.dto;
 
-import com.dappunq.persistence.LeagueEntity;
+import com.dappunq.persistence.entities.LeagueEntity;
 
 public record LeagueResponse(
         String codigo,

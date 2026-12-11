@@ -1,6 +1,7 @@
 package com.dappunq.persistence.invitacion;
 
 import com.dappunq.model.invitacion.EstadoBeneficio;
+import com.dappunq.persistence.entities.BeneficioCompraEntity;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;

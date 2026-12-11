@@ -7,6 +7,7 @@ import com.dappunq.model.valuation.StrategyStatus;
 import com.dappunq.model.valuation.StrategyType;
 import com.dappunq.model.valuation.ValuationDomainException;
 import com.dappunq.persistence.*;
+import com.dappunq.persistence.entities.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

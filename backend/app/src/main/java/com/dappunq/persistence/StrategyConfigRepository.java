@@ -1,6 +1,7 @@
 package com.dappunq.persistence;
 
 import com.dappunq.model.valuation.StrategyStatus;
+import com.dappunq.persistence.entities.StrategyConfigEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

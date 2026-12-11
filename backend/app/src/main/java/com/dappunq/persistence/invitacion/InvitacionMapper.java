@@ -1,6 +1,7 @@
 package com.dappunq.persistence.invitacion;
 
 import com.dappunq.model.invitacion.Invitacion;
+import com.dappunq.persistence.entities.InvitacionEntity;
 import org.springframework.stereotype.Component;
 
 @Component

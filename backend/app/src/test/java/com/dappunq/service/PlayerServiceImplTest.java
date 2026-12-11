@@ -2,10 +2,10 @@ package com.dappunq.service;
 
 import com.dappunq.dto.PlayerResponse;
 import com.dappunq.exception.InvalidPlayerIdException;
-import com.dappunq.persistence.LeagueEntity;
-import com.dappunq.persistence.PlayerEntity;
+import com.dappunq.persistence.entities.LeagueEntity;
+import com.dappunq.persistence.entities.PlayerEntity;
 import com.dappunq.persistence.PlayerRepository;
-import com.dappunq.persistence.TeamEntity;
+import com.dappunq.persistence.entities.TeamEntity;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

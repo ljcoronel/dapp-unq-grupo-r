@@ -1,13 +1,13 @@
 package com.dappunq.service;
 
 import com.dappunq.model.valuation.*;
-import com.dappunq.persistence.HoldingEntity;
+import com.dappunq.persistence.entities.HoldingEntity;
 import com.dappunq.persistence.HoldingRepository;
-import com.dappunq.persistence.MetricNormalizationEntity;
+import com.dappunq.persistence.entities.MetricNormalizationEntity;
 import com.dappunq.persistence.NormalizationRangeRepository;
 import com.dappunq.persistence.PlayerRepository;
-import com.dappunq.persistence.StrategyConfigEntity;
-import com.dappunq.persistence.ValuationEntity;
+import com.dappunq.persistence.entities.StrategyConfigEntity;
+import com.dappunq.persistence.entities.ValuationEntity;
 import com.dappunq.persistence.ValuationRepository;
 import com.dappunq.persistence.ValuationPersistenceMapper;
 import org.slf4j.Logger;

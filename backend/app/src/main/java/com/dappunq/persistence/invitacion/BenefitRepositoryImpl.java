@@ -2,6 +2,7 @@ package com.dappunq.persistence.invitacion;
 
 import com.dappunq.model.invitacion.BeneficioCompra;
 import com.dappunq.model.invitacion.EstadoBeneficio;
+import com.dappunq.persistence.entities.BeneficioCompraEntity;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;

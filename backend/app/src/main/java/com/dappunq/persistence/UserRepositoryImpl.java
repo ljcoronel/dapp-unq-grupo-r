@@ -3,6 +3,7 @@ package com.dappunq.persistence;
 import com.dappunq.model.User;
 import com.dappunq.model.EmailNormalizer;
 import com.dappunq.model.order.SaldoCreditos;
+import com.dappunq.persistence.entities.UserEntity;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;

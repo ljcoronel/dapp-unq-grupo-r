@@ -2,9 +2,9 @@ package com.dappunq.service;
 
 import com.dappunq.model.valuation.*;
 import com.dappunq.persistence.JpaUserEntityRepository;
-import com.dappunq.persistence.StrategyConfigEntity;
+import com.dappunq.persistence.entities.StrategyConfigEntity;
 import com.dappunq.persistence.StrategyConfigRepository;
-import com.dappunq.persistence.UserEntity;
+import com.dappunq.persistence.entities.UserEntity;
 import com.dappunq.persistence.ValuationPersistenceMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

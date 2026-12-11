@@ -23,7 +23,7 @@ public record OrdenResponse(
 ) {
     public static OrdenResponse from(Orden orden) {
         return new OrdenResponse(orden.getId(), orden.getUsuarioId(), orden.getJugadorId(),
-                orden.getTipoOperacion().name(), orden.getCantidad(), orden.getPrecio(),
+                orden.getTipoOperacion().name(), orden.getCantidad(), orden.getPrecioUnitario(),
                 orden.getTolerancia(), orden.getEstado().name(), orden.getFechaEmision(),
                 orden.getFechaEjecucion(), orden.getFechaCancelacion(), orden.getPrecioLiquidado(),
                 orden.getCompradorId(), orden.getVendedorId());

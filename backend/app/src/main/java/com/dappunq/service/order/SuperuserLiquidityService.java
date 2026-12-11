@@ -39,7 +39,7 @@ public class SuperuserLiquidityService {
             return false;
         }
         Orden venta = Orden.crear(superuser.getId(), TipoOperacionOrden.VENTA,
-                compra.getJugadorId(), compra.getCantidad(), compra.getPrecio(), BigDecimal.ZERO);
+                compra.getJugadorId(), compra.getCantidad(), compra.getPrecioUnitario(), BigDecimal.ZERO);
         assets.reservar(venta);
         venta = orders.save(venta);
         settlement.liquidar(compra, venta);

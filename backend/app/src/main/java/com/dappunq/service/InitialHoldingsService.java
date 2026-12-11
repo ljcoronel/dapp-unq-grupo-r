@@ -1,6 +1,9 @@
 package com.dappunq.service;
 
 import com.dappunq.persistence.*;
+import com.dappunq.persistence.entities.HoldingEntity;
+import com.dappunq.persistence.entities.PlayerEntity;
+import com.dappunq.persistence.entities.UserEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

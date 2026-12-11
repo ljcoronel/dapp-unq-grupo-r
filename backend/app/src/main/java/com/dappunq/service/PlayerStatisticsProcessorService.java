@@ -1,10 +1,10 @@
-package com.dappunq.port.statistics;
+package com.dappunq.service;
 
 import com.dappunq.model.statistics.PlayerStatistics;
 
 import java.util.List;
 
-public interface PlayerStatisticsProcessor {
+public interface PlayerStatisticsProcessorService {
 
     void process(List<PlayerStatistics> players);
 }

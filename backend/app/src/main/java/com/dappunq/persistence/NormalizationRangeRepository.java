@@ -1,6 +1,7 @@
 package com.dappunq.persistence;
 
 import com.dappunq.model.valuation.Metric;
+import com.dappunq.persistence.entities.MetricNormalizationEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 

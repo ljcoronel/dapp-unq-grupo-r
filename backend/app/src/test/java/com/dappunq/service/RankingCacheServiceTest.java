@@ -4,7 +4,7 @@ import com.dappunq.config.CacheConfig;
 import com.dappunq.config.RankingCacheKeyGenerator;
 import com.dappunq.model.ranking.RankingFiltros;
 import com.dappunq.model.ranking.RankingPagina;
-import com.dappunq.repository.RankingRepository;
+import com.dappunq.persistence.RankingRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

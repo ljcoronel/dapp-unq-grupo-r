@@ -1,4 +1,4 @@
-package com.dappunq.repository;
+package com.dappunq.persistence;
 
 import com.dappunq.model.ranking.RankingFiltros;
 import com.dappunq.model.ranking.RankingPagina;

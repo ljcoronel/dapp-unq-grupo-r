@@ -1,8 +1,6 @@
 package com.dappunq.service;
 
 import com.dappunq.model.statistics.PlayerStatistics;
-import com.dappunq.port.statistics.PlayerStatisticsProcessor;
-import com.dappunq.port.statistics.PlayerStatisticsSource;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -16,8 +14,8 @@ class ScrapingServiceImplTest {
 
     @Test
     void scrapesThenProcessesProviderNeutralStatistics() {
-        PlayerStatisticsSource source = mock(PlayerStatisticsSource.class);
-        PlayerStatisticsProcessor processor = mock(PlayerStatisticsProcessor.class);
+        PlayerStatisticsSourceService source = mock(PlayerStatisticsSourceService.class);
+        PlayerStatisticsProcessorService processor = mock(PlayerStatisticsProcessorService.class);
         List<PlayerStatistics> statistics = List.of(
             new PlayerStatistics(1L, "Player", 2L, "Team", 3L, "League", "Country",
                 24, 180, 75, "Forward", 10, 900, 2, 1, 1f, 0f, 1.5f, 80f, 2f, 1)

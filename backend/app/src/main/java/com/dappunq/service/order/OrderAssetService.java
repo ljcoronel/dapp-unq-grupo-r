@@ -13,16 +13,17 @@ import com.dappunq.model.valuation.NormalizationContext;
 import com.dappunq.model.valuation.NormalizationRange;
 import com.dappunq.model.valuation.StrategyConfig;
 import com.dappunq.model.valuation.StrategyStatus;
-import com.dappunq.persistence.HoldingEntity;
+import com.dappunq.persistence.entities.HoldingEntity;
 import com.dappunq.persistence.HoldingRepository;
 import com.dappunq.persistence.JpaUserEntityRepository;
-import com.dappunq.persistence.PlayerEntity;
+import com.dappunq.persistence.entities.PlayerEntity;
 import com.dappunq.persistence.PlayerRepository;
 import com.dappunq.persistence.NormalizationRangeRepository;
-import com.dappunq.persistence.StrategyConfigEntity;
+import com.dappunq.persistence.entities.StrategyConfigEntity;
 import com.dappunq.persistence.StrategyConfigRepository;
-import com.dappunq.persistence.UserEntity;
+import com.dappunq.persistence.entities.UserEntity;
 import com.dappunq.persistence.ValuationPersistenceMapper;
+import com.dappunq.persistence.entities.MetricNormalizationEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -200,7 +201,7 @@ public class OrderAssetService {
             context = calculator.buildNormalizationContext(players.findAll().stream()
                     .map(valuationMapper::toSnapshot).toList());
             normalizationRangeRepository.replaceCurrentRanges(context.ranges().values().stream()
-                    .map(range -> new com.dappunq.persistence.MetricNormalizationEntity(
+                    .map(range -> new MetricNormalizationEntity(
                             range.metric(), range.minimum(), range.maximum(), java.time.Instant.now()))
                     .toList());
         }

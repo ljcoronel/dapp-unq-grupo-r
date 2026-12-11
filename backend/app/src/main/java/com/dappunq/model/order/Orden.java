@@ -12,7 +12,7 @@ public final class Orden {
     private final TipoOperacionOrden tipoOperacion;
     private final Long jugadorId;
     private final CantidadTokens cantidad;
-    private final DineroOrden precio;
+    private final DineroOrden precioUnitario;
     private final DineroOrden tolerancia;
     private final Instant fechaEmision;
     private EstadoOrden estado;
@@ -23,7 +23,7 @@ public final class Orden {
     private Long vendedorId;
 
     private Orden(Long id, Long usuarioId, TipoOperacionOrden tipoOperacion, Long jugadorId,
-                  CantidadTokens cantidad, DineroOrden precio, DineroOrden tolerancia,
+                  CantidadTokens cantidad, DineroOrden precioUnitario, DineroOrden tolerancia,
                   EstadoOrden estado, Instant fechaEmision, Instant fechaEjecucion,
                   Instant fechaCancelacion, BigDecimal precioLiquidado,
                   Long compradorId, Long vendedorId) {
@@ -40,7 +40,7 @@ public final class Orden {
         this.tipoOperacion = tipoOperacion;
         this.jugadorId = jugadorId;
         this.cantidad = cantidad;
-        this.precio = precio;
+        this.precioUnitario = precioUnitario;
         this.tolerancia = tolerancia;
         this.estado = estado;
         this.fechaEmision = fechaEmision;
@@ -72,14 +72,14 @@ public final class Orden {
     }
 
     public BigDecimal precioMinimoTotal() {
-        BigDecimal minimoSinTolerancia = precio.valor().multiply(BigDecimal.valueOf(cantidad.valor()));
+        BigDecimal minimoSinTolerancia = precioUnitario.valor().multiply(BigDecimal.valueOf(cantidad.valor()));
         return tipoOperacion == TipoOperacionOrden.COMPRA
             ? minimoSinTolerancia
             : minimoSinTolerancia.subtract(tolerancia.valor()).max(BigDecimal.ZERO);
     }
 
     public BigDecimal precioMaximoTotal() {
-        BigDecimal maximoSinTolerancia = precio.valor().multiply(BigDecimal.valueOf(cantidad.valor()));
+        BigDecimal maximoSinTolerancia = precioUnitario.valor().multiply(BigDecimal.valueOf(cantidad.valor()));
         return tipoOperacion == TipoOperacionOrden.COMPRA
             ? maximoSinTolerancia.add(tolerancia.valor())
             : maximoSinTolerancia;
@@ -102,8 +102,8 @@ public final class Orden {
             throw new OrdenException(CodigoErrorOrden.ORDEN_INVALIDA,
                     "Las órdenes no son compatibles");
         }
-        if (ordenBase.precio == contraparte.precio) {
-            return ordenBase.getPrecio().multiply(BigDecimal.valueOf(ordenBase.getCantidad())).setScale(2);
+        if (ordenBase.precioUnitario == contraparte.precioUnitario) {
+            return ordenBase.getPrecioUnitario().multiply(BigDecimal.valueOf(ordenBase.getCantidad())).setScale(2);
         }
         return ordenBase.precioMinimoTotal().max(contraparte.precioMinimoTotal()).setScale(2);
     }
@@ -151,7 +151,7 @@ public final class Orden {
     public TipoOperacionOrden getTipoOperacion() { return tipoOperacion; }
     public Long getJugadorId() { return jugadorId; }
     public int getCantidad() { return cantidad.valor(); }
-    public BigDecimal getPrecio() { return precio.valor(); }
+    public BigDecimal getPrecioUnitario() { return precioUnitario.valor(); }
     public BigDecimal getTolerancia() { return tolerancia.valor(); }
     public EstadoOrden getEstado() { return estado; }
     public Instant getFechaEmision() { return fechaEmision; }

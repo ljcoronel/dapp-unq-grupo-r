@@ -5,7 +5,7 @@ import com.dappunq.dto.PlayerResponse;
 import com.dappunq.dto.TeamResponse;
 import com.dappunq.exception.InvalidPlayerIdException;
 import com.dappunq.exception.PlayerNotFoundException;
-import com.dappunq.persistence.PlayerEntity;
+import com.dappunq.persistence.entities.PlayerEntity;
 import com.dappunq.persistence.PlayerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

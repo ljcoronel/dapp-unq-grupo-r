@@ -1,6 +1,6 @@
 package com.dappunq.service;
 
-import com.dappunq.persistence.ApiKeyEntity;
+import com.dappunq.persistence.entities.ApiKeyEntity;
 import com.dappunq.persistence.ApiKeyRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

@@ -1,4 +1,4 @@
-package com.dappunq.persistence;
+package com.dappunq.persistence.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -8,8 +8,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "teams")
-public class TeamEntity {
+@Table(name = "leagues")
+public class LeagueEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,12 +21,16 @@ public class TeamEntity {
     @Column(name = "name", nullable = false)
     private String name;
 
-    protected TeamEntity() {
+    @Column(name = "country")
+    private String country;
+
+    protected LeagueEntity() {
     }
 
-    public TeamEntity(Long externalId, String name) {
+    public LeagueEntity(Long externalId, String name, String country) {
         this.externalId = externalId;
         this.name = name;
+        this.country = country;
     }
 
     public Long getId() {
@@ -41,7 +45,15 @@ public class TeamEntity {
         return name;
     }
 
+    public String getCountry() {
+        return country;
+    }
+
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
     }
 }

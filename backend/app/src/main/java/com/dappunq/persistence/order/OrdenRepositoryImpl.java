@@ -7,7 +7,7 @@ import com.dappunq.model.order.exception.CodigoErrorOrden;
 import com.dappunq.model.order.exception.OrdenException;
 import com.dappunq.persistence.JpaUserEntityRepository;
 import com.dappunq.persistence.PlayerRepository;
-import com.dappunq.persistence.UserEntity;
+import com.dappunq.persistence.entities.UserEntity;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;

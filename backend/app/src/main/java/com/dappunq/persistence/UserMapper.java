@@ -1,6 +1,7 @@
 package com.dappunq.persistence;
 
 import com.dappunq.model.User;
+import com.dappunq.persistence.entities.UserEntity;
 import org.springframework.stereotype.Component;
 
 @Component

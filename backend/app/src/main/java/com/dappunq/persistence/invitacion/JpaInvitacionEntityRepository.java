@@ -1,6 +1,7 @@
 package com.dappunq.persistence.invitacion;
 
 import com.dappunq.model.invitacion.EstadoInvitacion;
+import com.dappunq.persistence.entities.InvitacionEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
