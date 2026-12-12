@@ -27,6 +27,7 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
   const [priceState, setPriceState] = useState<{
     playerId: string
     value: number | null
+    origin: string | null
     error: string
   } | null>(null)
 
@@ -44,6 +45,7 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
           setPriceState({
             playerId,
             value: valuation.valorUnitario ?? null,
+            origin: valuation.tipoEstrategia ?? null,
             error: '',
           })
         }
@@ -53,6 +55,7 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
           setPriceState({
             playerId,
             value: null,
+            origin: null,
             error: getUserFacingError(requestError, 'No se pudo cargar la cotización.'),
           })
         }
@@ -65,6 +68,7 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
 
   const unitPrice = priceState?.playerId === playerId ? priceState.value : null
   const priceError = priceState?.playerId === playerId ? priceState.error : ''
+  const priceOrigin = priceState?.playerId === playerId ? priceState.origin : null
   const isLoadingPrice = Boolean(playerId) && priceState?.playerId !== playerId
   const parsedQuantity = Number(quantity)
   const parsedTolerance = Number(tolerance)
@@ -128,7 +132,7 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h2 id="buy-modal-title" className="text-xl font-bold text-slate-900">Comprar tokens</h2>
-            <p className="mt-1 text-sm text-slate-600">La orden quedará pendiente hasta ser ejecutada.</p>
+            <p className="mt-1 text-sm text-slate-600">Crear orden de compra pendiente hasta su ejecución.</p>
           </div>
           <button type="button" onClick={closeModal} aria-label="Cerrar" className="rounded-lg px-2 py-1 text-xl text-slate-500 hover:bg-slate-100">×</button>
         </div>
@@ -186,12 +190,13 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
               {unitPrice !== null && (
                 <>
                   <p>Precio unitario: <strong>{formatCredits(unitPrice)}</strong></p>
+                  <p>Origen de la cotización: <strong>{priceOrigin === 'ESTRATEGIA_A' ? 'Estrategia A' : priceOrigin === 'ESTRATEGIA_B' ? 'Estrategia B' : 'No disponible'}</strong></p>
                   <p>Total sin tolerancia: <strong>{formatCredits(totalWithoutTolerance ?? 0)}</strong></p>
                   <p>Total con tolerancia: <strong>{formatCredits(totalWithTolerance ?? 0)}</strong></p>
                 </>
               )}
               <p className="pt-2 text-xs text-slate-500">
-                La disponibilidad de créditos se valida al confirmar la orden.
+                Los totales son estimaciones. La disponibilidad de créditos no se puede verificar desde esta vista.
               </p>
             </div>
           )}
