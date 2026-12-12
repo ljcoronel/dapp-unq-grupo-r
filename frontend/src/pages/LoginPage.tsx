@@ -75,7 +75,7 @@ const LoginPage = () => {
   }
 
   return (
-    <PublicLayout auth>
+    <PublicLayout>
       <div className="mx-auto flex w-full max-w-md flex-col justify-center">
         <AuthForm
           title="Iniciar sesión"
@@ -88,13 +88,13 @@ const LoginPage = () => {
           onSubmit={handleSubmit}
         />
 
-        <p className="mt-4 text-center text-sm text-stadium-800">
+        <p className="mt-4 text-center text-sm text-slate-600">
           ¿Todavía no tienes una cuenta?{' '}
           <Link
             to="/register"
             onClick={handleRegisterNavigation}
             aria-disabled={isLoading}
-            className="font-medium text-emerald-300 hover:text-emerald-200"
+            className="font-medium text-sky-600 hover:text-sky-700"
           >
             Crear cuenta
           </Link>
