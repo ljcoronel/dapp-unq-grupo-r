@@ -92,9 +92,11 @@ class OrdenVentaTest {
 
     @Test
     void noSePuedeCrearUnaOrdenDeVentaCuyoPrecioMinimoTotalSeaMenorACero() {
+        BigDecimal unoComaCeroUno = new BigDecimal("1.01");
+
         assertDoesNotThrow(() -> Orden.crear(1L, TipoOperacionOrden.VENTA, 8L, 1,
-            new BigDecimal("1.00"), new BigDecimal("1.00")));
+            BigDecimal.ONE, BigDecimal.ONE));
         assertThrows(OrdenException.class, () -> Orden.crear(1L, TipoOperacionOrden.VENTA,
-            8L, 1, new BigDecimal("1.00"), new BigDecimal("1.01")));
+            8L, 1, BigDecimal.ONE, unoComaCeroUno));
     }
 }

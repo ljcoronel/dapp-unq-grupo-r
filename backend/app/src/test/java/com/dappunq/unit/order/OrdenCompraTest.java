@@ -43,8 +43,10 @@ class OrdenCompraTest {
 
     @Test
     void compraRechazaPrecioMinimoTotalMenorACero() {
+        BigDecimal menosUno = new BigDecimal("-1.00");
+
         assertThrows(OrdenException.class, () -> Orden.crear(1L, TipoOperacionOrden.COMPRA, 9L, 101,
-            new BigDecimal("-1.00"), BigDecimal.ZERO));
+            menosUno, BigDecimal.ZERO));
     }
 
     @Test
