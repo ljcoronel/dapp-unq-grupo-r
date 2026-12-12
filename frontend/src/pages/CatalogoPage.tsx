@@ -9,6 +9,7 @@ import type { Player, PlayerFilters as Filters, PlayerSort } from '../types/mark
 
 const initialFilters: Filters = { league: '', team: '', nationality: '' }
 const initialSort: PlayerSort = { column: null, direction: 'asc' }
+const PAGE_SIZE = 20
 
 const CatalogoPage = () => {
   const [players, setPlayers] = useState<Player[]>([])
@@ -16,6 +17,7 @@ const CatalogoPage = () => {
   const [error, setError] = useState('')
   const [filters, setFilters] = useState(initialFilters)
   const [sort, setSort] = useState(initialSort)
+  const [page, setPage] = useState(1)
 
   const loadPlayers = useCallback(async () => {
     setIsLoading(true)
@@ -87,6 +89,24 @@ const CatalogoPage = () => {
     })
   }, [players, filters, sort])
 
+  const totalPages = Math.max(1, Math.ceil(visiblePlayers.length / PAGE_SIZE))
+  const currentPage = Math.min(page, totalPages)
+
+  const paginatedPlayers = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE
+    return visiblePlayers.slice(start, start + PAGE_SIZE)
+  }, [visiblePlayers, currentPage])
+
+  const handleFiltersChange = (nextFilters: Filters) => {
+    setFilters(nextFilters)
+    setPage(1)
+  }
+
+  const handleSortChange = (nextSort: PlayerSort) => {
+    setSort(nextSort)
+    setPage(1)
+  }
+
   return (
     <section className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -104,16 +124,44 @@ const CatalogoPage = () => {
           Ver ranking
         </Link>
       </header>
-      <PlayerFilters filters={filters} options={options} onChange={setFilters} />
+      <PlayerFilters filters={filters} options={options} onChange={handleFiltersChange} />
       <PlayerTable
-        players={visiblePlayers}
+        players={paginatedPlayers}
         sort={sort}
-        onSortChange={setSort}
+        onSortChange={handleSortChange}
         isLoading={isLoading}
         error={error}
         onRetry={() => void loadPlayers()}
-        onClearFilters={() => setFilters(initialFilters)}
+        onClearFilters={() => handleFiltersChange(initialFilters)}
       />
+      {!isLoading && !error && visiblePlayers.length > 0 && (
+        <nav
+          className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+          aria-label="Paginación del catálogo"
+        >
+          <p className="text-sm text-slate-600" aria-live="polite">
+            Página {currentPage} de {totalPages} · {visiblePlayers.length} jugadores
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={currentPage <= 1}
+              onClick={() => setPage(currentPage - 1)}
+              className="flex-1 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
+            >
+              Anterior
+            </button>
+            <button
+              type="button"
+              disabled={currentPage >= totalPages}
+              onClick={() => setPage(currentPage + 1)}
+              className="flex-1 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
+            >
+              Siguiente
+            </button>
+          </div>
+        </nav>
+      )}
     </section>
   )
 }
