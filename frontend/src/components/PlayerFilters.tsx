@@ -17,6 +17,8 @@ const PlayerFilters = ({ filters, options, onChange }: PlayerFiltersProps) => {
     { key: 'nationality' as const, label: 'País', values: options.nationalities },
   ]
 
+  const hasActiveFilters = controls.some(({ key }) => Boolean(filters[key]))
+
   return (
     <div className="grid gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
       {controls.map(({ key, label, values }) => (
@@ -37,8 +39,9 @@ const PlayerFilters = ({ filters, options, onChange }: PlayerFiltersProps) => {
       <div className="flex items-end">
         <button
           type="button"
+          disabled={!hasActiveFilters}
           onClick={() => onChange({ league: '', team: '', nationality: '' })}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Limpiar filtros
         </button>
