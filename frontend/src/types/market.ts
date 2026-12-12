@@ -9,8 +9,9 @@ export type PlayerSortColumn =
   | 'minutesPlayed'
   | 'goals'
   | 'assists'
-  | 'yellowCards'
   | 'passSuccessPercentage'
+  | 'aerialsWon'
+  | 'timesManOfTheMatch'
 
 export interface PlayerFilters {
   league: string
