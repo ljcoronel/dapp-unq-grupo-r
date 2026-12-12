@@ -23,7 +23,7 @@ public interface JpaOrdenEntityRepository extends JpaRepository<OrdenEntity, Lon
             + "and o.tipoOperacion = com.dappunq.model.order.TipoOperacionOrden.COMPRA")
     long sumExecutedPurchaseQuantity();
 
-    @Query("select coalesce(sum(o.cantidad * o.precioLiquidado), 0) from OrdenEntity o "
+    @Query("select coalesce(sum(o.precioLiquidado), 0) from OrdenEntity o "
             + "where o.estado = com.dappunq.model.order.EstadoOrden.EJECUTADA "
             + "and o.tipoOperacion = com.dappunq.model.order.TipoOperacionOrden.COMPRA")
     BigDecimal sumExecutedPurchaseVolume();
