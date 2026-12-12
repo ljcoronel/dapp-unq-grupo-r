@@ -23,12 +23,12 @@ public class CrearOrdenVentaService {
 
     @Transactional
     public Orden crear(Long usuarioId, Long playerId, Integer quantity,
-                       BigDecimal price, BigDecimal tolerance) {
+                       BigDecimal unitPrice, BigDecimal tolerance) {
         assets.bloquearJugador(playerId);
         assets.validarUsuario(usuarioId);
         assets.validarEstrategiaActiva(usuarioId);
         Orden orden = Orden.crear(usuarioId, TipoOperacionOrden.VENTA,
-                playerId, quantity, price, tolerance);
+                playerId, quantity, unitPrice, tolerance);
         assets.reservar(orden);
         orden = orders.save(orden);
         matching.intentarCoincidencia(orden);

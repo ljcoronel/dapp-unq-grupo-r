@@ -21,7 +21,7 @@ public record CrearOrdenRequest(
         @NotNull(message = "El precio es obligatorio")
         @DecimalMin(value = "0.00", message = "El precio no puede ser negativo")
         @Digits(integer = 13, fraction = 2, message = "El precio debe tener como máximo dos decimales")
-        BigDecimal price,
+        BigDecimal unitPrice,
         @NotNull(message = "La tolerancia es obligatoria")
         @DecimalMin(value = "0.00", message = "La tolerancia no puede ser negativa")
         @Digits(integer = 13, fraction = 2, message = "La tolerancia debe tener como máximo dos decimales")

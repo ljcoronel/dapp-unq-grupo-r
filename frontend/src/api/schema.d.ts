@@ -75,6 +75,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/{userId}/saldo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar saldo de creditos del usuario */
+        get: operations["getSaldoCreditos"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/players": {
         parameters: {
             query?: never;
@@ -388,6 +405,12 @@ export interface components {
         UserResponse: {
             nombre: string;
         };
+        SaldoCreditosResponse: {
+            /** Format: double */
+            disponibles: number;
+            /** Format: double */
+            bloqueados: number;
+        };
         MessageError: {
             message?: string;
             mensaje?: string;
@@ -468,7 +491,7 @@ export interface components {
             playerId: number;
             quantity: number;
             /** Format: double */
-            price: number;
+            unitPrice: number;
             /** Format: double */
             tolerance: number;
         };
@@ -482,7 +505,7 @@ export interface components {
             operation?: string;
             quantity?: number;
             /** Format: double */
-            price?: number;
+            unitPrice?: number;
             /** Format: double */
             tolerance?: number;
             status?: string;
@@ -642,6 +665,7 @@ export interface components {
     };
     parameters: {
         UserId: number;
+        UserIdSaldo: number;
         UserIdQuotes: number;
         UserIdUsuario: number;
         PlayerId: number;
@@ -770,6 +794,30 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getSaldoCreditos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: components["parameters"]["UserIdSaldo"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saldo disponible y bloqueado del usuario. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SaldoCreditosResponse"];
                 };
             };
             400: components["responses"]["BadRequest"];

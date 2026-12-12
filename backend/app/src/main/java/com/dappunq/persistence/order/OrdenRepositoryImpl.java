@@ -103,7 +103,7 @@ public class OrdenRepositoryImpl implements OrdenRepository {
     private Orden toModel(OrdenEntity entity) {
         return Orden.rehidratar(entity.getId(), entity.getUsuario().getId(),
                 entity.getTipoOperacion(), entity.getJugador().getId(), entity.getCantidad(),
-                entity.getPrecio(), entity.getTolerancia(), entity.getEstado(), entity.getFechaEmision(),
+                entity.getPrecioUnitario(), entity.getTolerancia(), entity.getEstado(), entity.getFechaEmision(),
                 entity.getFechaEjecucion(), entity.getFechaCancelacion(), entity.getPrecioLiquidado(),
                 entity.getComprador() == null ? null : entity.getComprador().getId(),
                 entity.getVendedor() == null ? null : entity.getVendedor().getId());

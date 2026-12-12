@@ -26,12 +26,12 @@ public class CrearOrdenCompraService {
 
     @Transactional
     public Orden crear(Long usuarioId, Long playerId, Integer quantity,
-                       BigDecimal price, BigDecimal tolerance) {
+                       BigDecimal unitPrice, BigDecimal tolerance) {
         assets.bloquearJugador(playerId);
         assets.validarUsuario(usuarioId);
         assets.validarEstrategiaActiva(usuarioId);
         Orden orden = Orden.crear(usuarioId, TipoOperacionOrden.COMPRA,
-                playerId, quantity, price, tolerance);
+                playerId, quantity, unitPrice, tolerance);
         assets.reservar(orden);
         orden = orders.save(orden);
         if (!superuserLiquidity.intentarLiquidezPrioritaria(orden)) {
