@@ -58,8 +58,11 @@ const AuthForm = ({
     onSubmit(formData)
   }
 
+  const getAssociatedError = (fieldError: string, fieldId: string) =>
+    fieldError ? `${fieldId}-error` : undefined
+
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
       <div className="mb-6">
         {title ? <h1 className="text-2xl font-bold text-slate-900">{title}</h1> : null}
         {subtitle ? <p className="mt-2 text-sm text-slate-600">{subtitle}</p> : null}
@@ -76,12 +79,14 @@ const AuthForm = ({
             type="text"
             value={formData.nombre}
             onChange={handleChange}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            aria-invalid={showValidationErrors && Boolean(nombreError)}
+            aria-describedby={getAssociatedError(showValidationErrors ? nombreError : '', 'nombre')}
+            className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
             placeholder="Ingrese su nombre"
             autoComplete="username"
           />
           {showValidationErrors && nombreError ? (
-            <p className="mt-2 text-sm text-red-600">{nombreError}</p>
+            <p id="nombre-error" role="alert" className="mt-2 text-sm text-red-600">{nombreError}</p>
           ) : null}
         </div>
 
@@ -96,12 +101,14 @@ const AuthForm = ({
               type="email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+              aria-invalid={showValidationErrors && Boolean(emailError)}
+              aria-describedby={getAssociatedError(showValidationErrors ? emailError : '', 'email')}
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
               placeholder="Ingrese su correo electrónico"
               autoComplete="email"
             />
             {showValidationErrors && emailError ? (
-              <p className="mt-2 text-sm text-red-600">{emailError}</p>
+              <p id="email-error" role="alert" className="mt-2 text-sm text-red-600">{emailError}</p>
             ) : null}
           </div>
         ) : null}
@@ -116,12 +123,14 @@ const AuthForm = ({
             type="password"
             value={formData.password}
             onChange={handleChange}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            aria-invalid={showValidationErrors && Boolean(passwordError)}
+            aria-describedby={getAssociatedError(showValidationErrors ? passwordError : '', 'password')}
+            className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
             placeholder="Ingrese su contraseña"
             autoComplete="current-password"
           />
           {showValidationErrors && passwordError ? (
-            <p className="mt-2 text-sm text-red-600">{passwordError}</p>
+            <p id="password-error" role="alert" className="mt-2 text-sm text-red-600">{passwordError}</p>
           ) : null}
         </div>
 
@@ -135,7 +144,7 @@ const AuthForm = ({
         ) : null}
 
         {error ? (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <div role="alert" aria-live="assertive" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
           </div>
         ) : null}

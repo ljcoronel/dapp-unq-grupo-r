@@ -4,6 +4,7 @@ import type { MouseEvent } from 'react'
 import AuthForm from '../components/AuthForm'
 import type { AuthFormData } from '../components/AuthForm'
 import { useAuth } from '../context/AuthContext'
+import PublicLayout from '../components/PublicLayout'
 
 interface RedirectLocation {
   pathname: string
@@ -74,11 +75,11 @@ const LoginPage = () => {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-12">
-      <div className="w-full max-w-md">
+    <PublicLayout>
+      <div className="mx-auto flex w-full max-w-md flex-col justify-center">
         <AuthForm
           title="Iniciar sesión"
-          subtitle="Ingresa tus credenciales para acceder a tu cuenta."
+          subtitle="Ingresa tus credenciales para acceder al mercado de jugadores."
           submitLabel="iniciar sesión"
           isLoading={isLoading}
           error={error}
@@ -99,7 +100,7 @@ const LoginPage = () => {
           </Link>
         </p>
       </div>
-    </div>
+    </PublicLayout>
   )
 }
 
