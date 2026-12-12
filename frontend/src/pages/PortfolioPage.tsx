@@ -3,10 +3,11 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { getUserFacingError } from '../api/client'
 import FeedbackState from '../components/FeedbackState'
 import HoldingList from '../components/HoldingList'
+import OrderList from '../components/OrderList'
 import TransactionHistory from '../components/TransactionHistory'
 import { useAuth } from '../context/AuthContext'
 import { getHoldings, type Holding } from '../services/holdingService'
-import { getTransactions, type Transaction } from '../services/orderService'
+import { getPendingOrders, getTransactions, type PendingOrder, type Transaction } from '../services/orderService'
 import { getPlayers } from '../services/playerService'
 import type { Player } from '../types/market'
 
@@ -16,6 +17,7 @@ const PortfolioPage = () => {
   const { userId } = useAuth()
   const [holdings, setHoldings] = useState<Holding[]>([])
   const [transactions, setTransactions] = useState<Transaction[]>([])
+  const [pendingOrders, setPendingOrders] = useState<PendingOrder[]>([])
   const [players, setPlayers] = useState<Player[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
@@ -25,13 +27,15 @@ const PortfolioPage = () => {
       return
     }
     try {
-      const [loadedHoldings, loadedTransactions, loadedPlayers] = await Promise.all([
+      const [loadedHoldings, loadedTransactions, loadedPendingOrders, loadedPlayers] = await Promise.all([
         getHoldings(userId),
         getTransactions(userId),
+        getPendingOrders(userId),
         getPlayers(),
       ])
       setHoldings(loadedHoldings)
       setTransactions(loadedTransactions)
+      setPendingOrders(loadedPendingOrders)
       setPlayers(loadedPlayers)
     } catch (requestError) {
       setError(getUserFacingError(requestError, 'No se pudo cargar el portfolio.'))
@@ -45,11 +49,12 @@ const PortfolioPage = () => {
       return
     }
     let active = true
-    void Promise.all([getHoldings(userId), getTransactions(userId), getPlayers()])
-      .then(([loadedHoldings, loadedTransactions, loadedPlayers]) => {
+    void Promise.all([getHoldings(userId), getTransactions(userId), getPendingOrders(userId), getPlayers()])
+      .then(([loadedHoldings, loadedTransactions, loadedPendingOrders, loadedPlayers]) => {
         if (active) {
           setHoldings(loadedHoldings)
           setTransactions(loadedTransactions)
+          setPendingOrders(loadedPendingOrders)
           setPlayers(loadedPlayers)
         }
       })
@@ -87,10 +92,31 @@ const PortfolioPage = () => {
         <p className="mt-1 text-sm text-slate-600">Consulte sus tenencias, valuación actual e historial de operaciones.</p>
       </header>
       {holdings.length === 0 ? (
-        <FeedbackState variant="empty" title="Portfolio vacío" message="Cuando concrete compras de tokens, sus tenencias aparecerán aquí." />
+        <FeedbackState
+          variant="empty"
+          title="Portfolio vacío"
+          message="Cuando concrete compras de tokens, sus tenencias aparecerán aquí."
+          action={{ label: 'Ir al catálogo', onClick: () => window.location.assign('/app/catalogo') }}
+        />
       ) : (
         <HoldingList holdings={holdings} players={players} />
       )}
+      <div className="grid gap-5 xl:grid-cols-2">
+        <OrderList
+          orders={pendingOrders.filter((order) => order.operation === 'BUY' || order.operation === 'COMPRA')}
+          type="BUY"
+          players={players}
+          onCancel={() => undefined}
+          allowCancel={false}
+        />
+        <OrderList
+          orders={pendingOrders.filter((order) => order.operation === 'SELL' || order.operation === 'VENTA')}
+          type="SELL"
+          players={players}
+          onCancel={() => undefined}
+          allowCancel={false}
+        />
+      </div>
       <TransactionHistory transactions={transactions} players={players} />
       {holdings.length > 0 && (
         <Suspense fallback={<FeedbackState variant="loading" message="Preparando el gráfico del portfolio..." />}>

@@ -6,8 +6,9 @@
   font-family: Inter, 'Segoe UI', sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color: #0f172a;
-  background: #f8fafc;
+  color: #e6eee9;
+  background: #0b1511;
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -21,19 +22,225 @@ body,
   height: 100%;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  @apply bg-slate-100 text-slate-900 antialiased;
+  @apply bg-stadium-50 text-stadium-900 antialiased;
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
 button:focus-visible,
-input:focus-visible {
-  outline: 2px solid #0284c7;
-  outline-offset: 2px;
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  @apply outline-none ring-2 ring-emerald-500 ring-offset-2;
+}
+
+.tabular-numbers,
+.market-number,
+time,
+output {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (max-width: 320px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+.dark-site [class~='bg-white'] {
+  background-color: #14251e;
+}
+
+.dark-site [class~='bg-slate-50'] {
+  background-color: #101d17;
+}
+
+.dark-site [class~='bg-slate-100'] {
+  background-color: #1d3027;
+}
+
+.dark-site [class~='text-slate-900'] {
+  color: #f1f5f2;
+}
+
+.dark-site [class~='text-slate-800'] {
+  color: #e3ebe6;
+}
+
+.dark-site [class~='text-slate-700'] {
+  color: #cad6cf;
+}
+
+.dark-site [class~='text-slate-600'] {
+  color: #b2c2b9;
+}
+
+.dark-site [class~='text-slate-500'] {
+  color: #91a599;
+}
+
+.dark-site [class~='border-slate-100'],
+.dark-site [class~='border-slate-200'],
+.dark-site [class~='border-slate-300'] {
+  border-color: #30453a;
+}
+
+.dark-site [class~='bg-emerald-50'],
+.dark-site [class~='bg-emerald-100'] {
+  background-color: #173c2b;
+}
+
+.dark-site [class~='text-emerald-900'],
+.dark-site [class~='text-emerald-800'],
+.dark-site [class~='text-emerald-950'] {
+  color: #a7f3d0;
+}
+
+.dark-site [class~='text-emerald-700'],
+.dark-site [class~='text-emerald-600'] {
+  color: #6ee7b7;
+}
+
+.dark-site [class~='border-emerald-200'],
+.dark-site [class~='border-emerald-300'] {
+  border-color: #276344;
+}
+
+.dark-site [class~='bg-sky-600'] {
+  background-color: #15803d;
+}
+
+.dark-site [class~='hover:bg-sky-700']:hover {
+  background-color: #166534;
+}
+
+.dark-site [class~='bg-sky-700'] {
+  background-color: #166534;
+}
+
+.dark-site [class~='hover:bg-sky-800']:hover {
+  background-color: #14532d;
+}
+
+.dark-site [class~='text-sky-700'],
+.dark-site [class~='text-sky-600'] {
+  color: #86efac;
+}
+
+.dark-site [class~='bg-sky-50'],
+.dark-site [class~='bg-sky-100'] {
+  background-color: #173323;
+}
+
+.dark-site [class~='text-red-700'],
+.dark-site [class~='text-red-600'],
+.dark-site [class~='text-red-800'] {
+  color: #fca5a5;
+}
+
+.dark-site [class~='bg-red-50'] {
+  background-color: #3a1c20;
+}
+
+.dark-site [class~='border-red-200'] {
+  border-color: #77343c;
+}
+
+.dark-site [class~='bg-amber-50'],
+.dark-site [class~='bg-amber-100'] {
+  background-color: #3a2d16;
+}
+
+.dark-site [class~='bg-amber-50/50'] {
+  background-color: rgb(58 45 22 / 50%);
+}
+
+.dark-site [class~='text-amber-900'],
+.dark-site [class~='text-amber-800'] {
+  color: #fcd34d;
+}
+
+.dark-site [class~='border-amber-200'],
+.dark-site [class~='border-amber-300'] {
+  border-color: #72521e;
+}
+
+.dark-site [class~='bg-rose-50'] {
+  background-color: #3a1c20;
+}
+
+.dark-site [class~='text-rose-800'] {
+  color: #fda4af;
+}
+
+.dark-site [class~='text-rose-700'] {
+  color: #fda4af;
+}
+
+.dark-site [class~='border-rose-200'] {
+  border-color: #77343c;
+}
+
+.dark-site [class~='text-sky-900'],
+.dark-site [class~='text-sky-800'] {
+  color: #bae6fd;
+}
+
+.dark-site [class~='border-sky-100'],
+.dark-site [class~='border-sky-200'] {
+  border-color: #24566a;
+}
+
+.dark-site [class~='hover:bg-slate-50']:hover {
+  background-color: #22372c;
+}
+
+.dark-site [class~='hover:bg-slate-100']:hover {
+  background-color: #2b4135;
+}
+
+.auth-scene {
+  background-image:
+    linear-gradient(135deg, rgb(5 15 10 / 78%), rgb(7 20 13 / 65%)),
+    url('/football-stadium.jpg');
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.auth-header {
+  background-color: rgb(7 18 12 / 78%);
+  backdrop-filter: blur(12px);
+}
+
+.auth-main {
+  display: flex;
+  min-height: calc(100vh - 65px);
+  align-items: center;
+  justify-content: center;
+  padding-block: 2rem;
+}
+
+@media (max-width: 640px) {
+  .auth-scene {
+    background-attachment: scroll;
+  }
 }
