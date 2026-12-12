@@ -80,7 +80,7 @@ const PlayerTable = ({
     <>
       <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:block">
       <div className="overflow-x-auto">
-        <table className="min-w-[780px] divide-y divide-slate-200 text-left text-sm">
+        <table className="w-full min-w-[780px] divide-y divide-slate-200 text-left text-sm">
           <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
             <tr>
               {columns.map(({ key, label }) => (
