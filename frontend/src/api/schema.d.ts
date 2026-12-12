@@ -468,7 +468,7 @@ export interface components {
             playerId: number;
             quantity: number;
             /** Format: double */
-            price: number;
+            unitPrice: number;
             /** Format: double */
             tolerance: number;
         };
@@ -482,7 +482,7 @@ export interface components {
             operation?: string;
             quantity?: number;
             /** Format: double */
-            price?: number;
+            unitPrice?: number;
             /** Format: double */
             tolerance?: number;
             status?: string;

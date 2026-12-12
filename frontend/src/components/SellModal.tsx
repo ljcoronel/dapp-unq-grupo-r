@@ -121,7 +121,7 @@ const SellModal = ({
         usuarioId: userId,
         playerId: selectedPlayerId,
         quantity: parsedQuantity,
-        price: unitPrice,
+        unitPrice: unitPrice,
         tolerance: parsedTolerance,
       })
       closeModal()

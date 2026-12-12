@@ -106,7 +106,7 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
         usuarioId: userId,
         playerId: Number(playerId),
         quantity: parsedQuantity,
-        price: unitPrice,
+        unitPrice: unitPrice,
         tolerance: parsedTolerance,
       })
       closeModal()

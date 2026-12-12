@@ -702,12 +702,12 @@ components:
         tipoEjecucion: {type: string, enum: [DOMINICAL, MANUAL]}
     CrearOrdenRequest:
       type: object
-      required: [usuarioId, playerId, quantity, price, tolerance]
+      required: [usuarioId, playerId, quantity, unitPrice, tolerance]
       properties:
         usuarioId: {type: integer, format: int64, minimum: 1}
         playerId: {type: integer, format: int64, minimum: 1}
         quantity: {type: integer, minimum: 1}
-        price: {type: number, format: double, minimum: 0}
+        unitPrice: {type: number, format: double, minimum: 0}
         tolerance: {type: number, format: double, minimum: 0}
     OrdenResponse:
       type: object
@@ -717,7 +717,7 @@ components:
         playerId: {type: integer, format: int64}
         operation: {type: string}
         quantity: {type: integer}
-        price: {type: number, format: double}
+        unitPrice: {type: number, format: double}
         tolerance: {type: number, format: double}
         status: {type: string}
         issuedAt: {type: string, format: date-time}

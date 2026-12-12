@@ -121,6 +121,13 @@
             "method": "GET",
             "url": "{{baseUrl}}/users/{{userId}}"
           }
+        },
+        {
+          "name": "GET /users/{userId}/saldo",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/{{userId}}/saldo"
+          }
         }
       ]
     },
@@ -138,7 +145,7 @@
           "name": "GET /players/ranking",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/players/ranking?page={{page}}&limit={{limit}}"
+            "url": "{{baseUrl}}/players/ranking?page={{page}}&limit={{limit}}&league={{league}}&team={{team}}&position={{position}}"
           }
         },
         {
@@ -190,7 +197,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\"usuarioId\":1,\"playerId\":1,\"quantity\":10,\"price\":100.00,\"tolerance\":5.00}"
+              "raw": "{\"usuarioId\":1,\"playerId\":1,\"quantity\":10,\"unitPrice\":100.00,\"tolerance\":5.00}"
             },
             "url": "{{baseUrl}}/orders/buy"
           }
@@ -211,7 +218,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\"usuarioId\":1,\"playerId\":1,\"quantity\":10,\"price\":100.00,\"tolerance\":5.00}"
+              "raw": "{\"usuarioId\":1,\"playerId\":1,\"quantity\":10,\"unitPrice\":100.00,\"tolerance\":5.00}"
             },
             "url": "{{baseUrl}}/orders/sell"
           }
