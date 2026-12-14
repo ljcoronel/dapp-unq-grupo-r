@@ -24,6 +24,7 @@ import com.dappunq.persistence.TeamRepository;
 import com.dappunq.persistence.entities.UserEntity;
 import com.dappunq.persistence.ValuationRepository;
 import com.dappunq.persistence.ValuationPersistenceMapper;
+import com.dappunq.persistence.invitacion.JpaInvitacionEntityRepository;
 import com.dappunq.persistence.order.JpaOrdenEntityRepository;
 import com.dappunq.persistence.order.OrdenEntity;
 import com.dappunq.service.AuthService;
@@ -95,6 +96,7 @@ class OrderMarketIntegrationTest {
 
     @Autowired private InvitacionService invitacionService;
     @Autowired private AuthService authService;
+    @Autowired private JpaInvitacionEntityRepository invitationRepository;
 
     private UserEntity buyer;
     private UserEntity seller;
@@ -386,6 +388,7 @@ class OrderMarketIntegrationTest {
         teams.deleteAll();
         leagues.deleteAll();
         users.deleteAll();
+        invitationRepository.deleteAll();
     }
 
     private static void await(CountDownLatch latch) {
