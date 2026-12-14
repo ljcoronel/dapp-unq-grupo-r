@@ -114,12 +114,24 @@ public final class Orden {
     }
 
     public void ejecutar(Long compradorId, Long vendedorId, BigDecimal precioFinal, Instant fecha) {
+        ejecutar(compradorId, vendedorId, precioFinal, precioFinal, fecha);
+    }
+
+    public void ejecutarConPrecioDeReferencia(Long compradorId, Long vendedorId, BigDecimal precioFinal,
+                                               BigDecimal precioDeReferencia, Instant fecha) {
+        ejecutar(compradorId, vendedorId, precioFinal, precioDeReferencia, fecha);
+    }
+
+    private void ejecutar(Long compradorId, Long vendedorId, BigDecimal precioFinal,
+                          BigDecimal precioDeReferencia, Instant fecha) {
         exigirPendiente();
         if (compradorId == null || vendedorId == null || compradorId.equals(vendedorId)
                 || !usuarioId.equals(tipoOperacion == TipoOperacionOrden.COMPRA ? compradorId : vendedorId)
-                || fecha == null || precioFinal == null || precioFinal.scale() > 2
-                || precioFinal.compareTo(precioMinimoTotal()) < 0
-                || precioFinal.compareTo(precioMaximoTotal()) > 0) {
+                || fecha == null || precioFinal == null || precioDeReferencia == null
+                || precioFinal.scale() > 2 || precioDeReferencia.scale() > 2
+                || precioFinal.signum() < 0 || precioFinal.compareTo(precioDeReferencia) > 0
+                || precioDeReferencia.compareTo(precioMinimoTotal()) < 0
+                || precioDeReferencia.compareTo(precioMaximoTotal()) > 0) {
             throw new OrdenException(CodigoErrorOrden.ORDEN_INVALIDA,
                     "Los datos de liquidación de la orden no son válidos");
         }
