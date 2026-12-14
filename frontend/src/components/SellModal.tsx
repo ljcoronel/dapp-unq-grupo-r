@@ -90,7 +90,7 @@ const SellModal = ({
   const totalWithoutTolerance = unitPrice === null ? null : parsedQuantity * unitPrice
   const totalWithTolerance = totalWithoutTolerance === null
     ? null
-    : totalWithoutTolerance - parsedQuantity * parsedTolerance
+    : totalWithoutTolerance - parsedTolerance
   const canSubmit = useMemo(() =>
     isOpen
     && Boolean(playerId)
@@ -190,7 +190,7 @@ const SellModal = ({
           </label>
 
           <label className="block text-sm font-medium text-slate-700">
-            Tolerancia por token (máximo 2 decimales)
+            Tolerancia total
             <input
               type="number"
               min="0"
