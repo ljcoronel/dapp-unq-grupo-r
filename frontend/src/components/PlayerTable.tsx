@@ -18,8 +18,9 @@ const columns: { key: PlayerSortColumn; label: string }[] = [
   { key: 'minutesPlayed', label: 'Minutos jugados' },
   { key: 'goals', label: 'Goles' },
   { key: 'assists', label: 'Asistencias' },
-  { key: 'yellowCards', label: 'Tarjetas amarillas' },
   { key: 'passSuccessPercentage', label: '% pases exitosos' },
+  { key: 'aerialsWon', label: 'Duelos aéreos ganados' },
+  { key: 'timesManOfTheMatch', label: 'Jugador del partido' },
 ]
 
 const formatNumber = (value: number | undefined, suffix = '') =>
@@ -79,7 +80,7 @@ const PlayerTable = ({
     <>
       <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:block">
       <div className="overflow-x-auto">
-        <table className="min-w-[780px] divide-y divide-slate-200 text-left text-sm">
+        <table className="w-full min-w-[780px] divide-y divide-slate-200 text-left text-sm">
           <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
             <tr>
               {columns.map(({ key, label }) => (
@@ -111,10 +112,11 @@ const PlayerTable = ({
                 <td className="whitespace-nowrap px-4 py-3">{formatNumber(player.minutesPlayed)}</td>
                 <td className="whitespace-nowrap px-4 py-3">{formatNumber(player.goals)}</td>
                 <td className="whitespace-nowrap px-4 py-3">{formatNumber(player.assists)}</td>
-                <td className="whitespace-nowrap px-4 py-3">{formatNumber(player.yellowCards)}</td>
                 <td className="whitespace-nowrap px-4 py-3">
                   {formatNumber(player.passSuccessPercentage, '%')}
                 </td>
+                <td className="whitespace-nowrap px-4 py-3">{formatNumber(player.aerialsWon)}</td>
+                <td className="whitespace-nowrap px-4 py-3">{formatNumber(player.timesManOfTheMatch)}</td>
               </tr>
             ))}
           </tbody>

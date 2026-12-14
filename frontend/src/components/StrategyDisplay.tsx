@@ -5,13 +5,13 @@ interface StrategyDisplayProps {
 }
 
 const metricLabels: Record<string, string> = {
-  goals: 'Goles',
-  assists: 'Asistencias',
-  passSuccessPercentage: 'Porcentaje de pases exitosos',
-  aerialsWon: 'Duelos aéreos ganados',
-  timesManOfTheMatch: 'Jugador del partido',
-  minutesPlayed: 'Minutos jugados',
-  appearances: 'Apariciones',
+  GOALS: 'Goles',
+  ASSISTS: 'Asistencias',
+  PASS_SUCCESS_PERCENTAGE: 'Porcentaje de pases exitosos',
+  AERIALS_WON: 'Duelos aéreos ganados',
+  TIMES_MAN_OF_THE_MATCH: 'Jugador del partido',
+  MINUTES_PLAYED: 'Minutos jugados',
+  APPEARANCES: 'Apariciones',
 }
 
 const StrategyDisplay = ({ strategy }: StrategyDisplayProps) => {
