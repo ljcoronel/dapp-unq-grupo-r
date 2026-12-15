@@ -52,22 +52,27 @@ public final class Orden {
     }
 
     public static Orden crear(Long usuarioId, TipoOperacionOrden tipoOperacion, Long jugadorId,
-                              Integer cantidad, BigDecimal precio, BigDecimal tolerancia) {
+                              Integer cantidad, BigDecimal precioUnitario, BigDecimal tolerancia) {
         if (cantidad == null) {
             throw new OrdenException(CodigoErrorOrden.ORDEN_INVALIDA, "La cantidad de tokens es obligatoria");
         }
+        if (tipoOperacion == TipoOperacionOrden.VENTA &&
+            precioUnitario.multiply(BigDecimal.valueOf(cantidad)).compareTo(tolerancia) < 0) {
+            throw new OrdenException(CodigoErrorOrden.ORDEN_INVALIDA,
+                    "El precio mínimo total de la orden de venta no puede ser menor a cero");
+        }
         return new Orden(null, usuarioId, tipoOperacion, jugadorId, new CantidadTokens(cantidad),
-                new DineroOrden(precio), new DineroOrden(tolerancia), EstadoOrden.PENDIENTE,
+                new DineroOrden(precioUnitario), new DineroOrden(tolerancia), EstadoOrden.PENDIENTE,
                 Instant.now(), null, null, null, null, null);
     }
 
     public static Orden rehidratar(Long id, Long usuarioId, TipoOperacionOrden tipoOperacion,
-                                   Long jugadorId, Integer cantidad, BigDecimal precio,
+                                   Long jugadorId, Integer cantidad, BigDecimal precioUnitario,
                                    BigDecimal tolerancia, EstadoOrden estado, Instant fechaEmision,
                                    Instant fechaEjecucion, Instant fechaCancelacion,
                                    BigDecimal precioLiquidado, Long compradorId, Long vendedorId) {
         return new Orden(id, usuarioId, tipoOperacion, jugadorId, new CantidadTokens(cantidad),
-                new DineroOrden(precio), new DineroOrden(tolerancia), estado, fechaEmision,
+                new DineroOrden(precioUnitario), new DineroOrden(tolerancia), estado, fechaEmision,
                 fechaEjecucion, fechaCancelacion, precioLiquidado, compradorId, vendedorId);
     }
 
@@ -109,12 +114,24 @@ public final class Orden {
     }
 
     public void ejecutar(Long compradorId, Long vendedorId, BigDecimal precioFinal, Instant fecha) {
+        ejecutar(compradorId, vendedorId, precioFinal, precioFinal, fecha);
+    }
+
+    public void ejecutarConPrecioDeReferencia(Long compradorId, Long vendedorId, BigDecimal precioFinal,
+                                               BigDecimal precioDeReferencia, Instant fecha) {
+        ejecutar(compradorId, vendedorId, precioFinal, precioDeReferencia, fecha);
+    }
+
+    private void ejecutar(Long compradorId, Long vendedorId, BigDecimal precioFinal,
+                          BigDecimal precioDeReferencia, Instant fecha) {
         exigirPendiente();
         if (compradorId == null || vendedorId == null || compradorId.equals(vendedorId)
                 || !usuarioId.equals(tipoOperacion == TipoOperacionOrden.COMPRA ? compradorId : vendedorId)
-                || fecha == null || precioFinal == null || precioFinal.scale() > 2
-                || precioFinal.compareTo(precioMinimoTotal()) < 0
-                || precioFinal.compareTo(precioMaximoTotal()) > 0) {
+                || fecha == null || precioFinal == null || precioDeReferencia == null
+                || precioFinal.scale() > 2 || precioDeReferencia.scale() > 2
+                || precioFinal.signum() < 0 || precioFinal.compareTo(precioDeReferencia) > 0
+                || precioDeReferencia.compareTo(precioMinimoTotal()) < 0
+                || precioDeReferencia.compareTo(precioMaximoTotal()) > 0) {
             throw new OrdenException(CodigoErrorOrden.ORDEN_INVALIDA,
                     "Los datos de liquidación de la orden no son válidos");
         }

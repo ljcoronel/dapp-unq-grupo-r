@@ -16,13 +16,12 @@ public class OrderMatchingService {
     }
 
     @Transactional
-    public boolean intentarCoincidencia(Orden nueva) {
+    public void intentarCoincidencia(Orden nueva) {
         for (Orden pendiente : orders.findContrariasPendientes(nueva)) {
             if (pendiente.compatibleCon(nueva)) {
                 settlement.liquidar(pendiente, nueva);
-                return true;
+                return;
             }
         }
-        return false;
     }
 }

@@ -11,7 +11,7 @@ public record OrdenResponse(
         Long playerId,
         String operation,
         Integer quantity,
-        BigDecimal price,
+        BigDecimal unitPrice,
         BigDecimal tolerance,
         String status,
         Instant issuedAt,

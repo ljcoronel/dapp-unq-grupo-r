@@ -38,6 +38,7 @@ const SellModal = ({
   const [priceState, setPriceState] = useState<{
     playerId: string
     value: number | null
+    origin: string | null
     error: string
   } | null>(null)
   const selectedPlayerId = Number(playerId)
@@ -59,6 +60,7 @@ const SellModal = ({
           setPriceState({
             playerId,
             value: valuation.valorUnitario ?? null,
+            origin: valuation.tipoEstrategia ?? null,
             error: '',
           })
         }
@@ -68,6 +70,7 @@ const SellModal = ({
           setPriceState({
             playerId,
             value: null,
+            origin: null,
             error: getUserFacingError(requestError, 'No se pudo cargar la cotización.'),
           })
         }
@@ -80,13 +83,14 @@ const SellModal = ({
 
   const unitPrice = priceState?.playerId === playerId ? priceState.value : null
   const priceError = priceState?.playerId === playerId ? priceState.error : ''
+  const priceOrigin = priceState?.playerId === playerId ? priceState.origin : null
   const isLoadingPrice = Boolean(playerId) && priceState?.playerId !== playerId
   const parsedQuantity = Number(quantity)
   const parsedTolerance = Number(tolerance)
   const totalWithoutTolerance = unitPrice === null ? null : parsedQuantity * unitPrice
   const totalWithTolerance = totalWithoutTolerance === null
     ? null
-    : totalWithoutTolerance - parsedQuantity * parsedTolerance
+    : totalWithoutTolerance - parsedTolerance
   const canSubmit = useMemo(() =>
     isOpen
     && Boolean(playerId)
@@ -121,7 +125,7 @@ const SellModal = ({
         usuarioId: userId,
         playerId: selectedPlayerId,
         quantity: parsedQuantity,
-        price: unitPrice,
+        unitPrice: unitPrice,
         tolerance: parsedTolerance,
       })
       closeModal()
@@ -186,7 +190,7 @@ const SellModal = ({
           </label>
 
           <label className="block text-sm font-medium text-slate-700">
-            Tolerancia por token (máximo 2 decimales)
+            Tolerancia total
             <input
               type="number"
               min="0"
@@ -204,6 +208,7 @@ const SellModal = ({
               {unitPrice !== null && (
                 <>
                   <p>Precio unitario: <strong>{formatCredits(unitPrice)}</strong></p>
+                  <p>Origen de la cotización: <strong>{priceOrigin === 'ESTRATEGIA_A' ? 'Estrategia A' : priceOrigin === 'ESTRATEGIA_B' ? 'Estrategia B' : 'No disponible'}</strong></p>
                   <p>Total sin tolerancia: <strong>{formatCredits(totalWithoutTolerance ?? 0)}</strong></p>
                   <p>Total con tolerancia: <strong>{formatCredits(totalWithTolerance ?? 0)}</strong></p>
                 </>

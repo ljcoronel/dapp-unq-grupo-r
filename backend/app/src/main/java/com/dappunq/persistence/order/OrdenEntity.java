@@ -48,7 +48,7 @@ public class OrdenEntity {
     private Integer cantidad;
 
     @Column(nullable = false, precision = 15, scale = 2)
-    private BigDecimal precio;
+    private BigDecimal precioUnitario;
 
     @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal tolerancia;
@@ -85,7 +85,7 @@ public class OrdenEntity {
         this.jugador = jugador;
         this.tipoOperacion = orden.getTipoOperacion();
         this.cantidad = orden.getCantidad();
-        this.precio = orden.getPrecioUnitario();
+        this.precioUnitario = orden.getPrecioUnitario();
         this.tolerancia = orden.getTolerancia();
         this.estado = orden.getEstado();
         this.fechaEmision = orden.getFechaEmision();
@@ -106,7 +106,7 @@ public class OrdenEntity {
     public TipoOperacionOrden getTipoOperacion() { return tipoOperacion; }
     public PlayerEntity getJugador() { return jugador; }
     public Integer getCantidad() { return cantidad; }
-    public BigDecimal getPrecio() { return precio; }
+    public BigDecimal getPrecioUnitario() { return precioUnitario; }
     public BigDecimal getTolerancia() { return tolerancia; }
     public EstadoOrden getEstado() { return estado; }
     public Instant getFechaEmision() { return fechaEmision; }

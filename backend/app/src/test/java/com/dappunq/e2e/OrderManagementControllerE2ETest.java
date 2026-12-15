@@ -103,7 +103,7 @@ class OrderManagementControllerE2ETest {
     @Test
     void endpointsPublicosPermitenCrearConsultarYCancelarConLiberacionDeReserva() throws Exception {
         String request = """
-                {"usuarioId":%d,"playerId":%d,"quantity":2,"price":10.00,"tolerance":1.00}
+                {"usuarioId":%d,"playerId":%d,"quantity":2,"unitPrice":10.00,"tolerance":1.00}
                 """.formatted(user.getId(), player.getId());
 
         mockMvc.perform(orderPost("/orders/buy", request, user))
@@ -137,7 +137,7 @@ class OrderManagementControllerE2ETest {
     @Test
     void creacionDeOrdenRequiereJwtValidoYNoPermiteSuplantarUsuario() throws Exception {
         String request = """
-                {"usuarioId":%d,"playerId":%d,"quantity":1,"price":10.00,"tolerance":0.00}
+                {"usuarioId":%d,"playerId":%d,"quantity":1,"unitPrice":10.00,"tolerance":0.00}
                 """.formatted(user.getId(), player.getId());
 
         mockMvc.perform(post("/orders/buy").contentType(MediaType.APPLICATION_JSON).content(request))
@@ -168,28 +168,28 @@ class OrderManagementControllerE2ETest {
         holdings.save(new HoldingEntity(seller, player, 5));
 
         String sellRequest = """
-                {"usuarioId":%d,"playerId":%d,"quantity":2,"price":10.00,"tolerance":0.00}
+                {"usuarioId":%d,"playerId":%d,"quantity":2,"unitPrice":10.00,"tolerance":0.00}
                 """.formatted(seller.getId(), player.getId());
         mockMvc.perform(orderPost("/orders/sell", sellRequest, seller))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("PENDIENTE"));
 
         String invalidSell = """
-                {"usuarioId":%d,"playerId":%d,"quantity":0,"price":10.00,"tolerance":0.00}
+                {"usuarioId":%d,"playerId":%d,"quantity":0,"unitPrice":10.00,"tolerance":0.00}
                 """.formatted(seller.getId(), player.getId());
         mockMvc.perform(orderPost("/orders/sell", invalidSell, seller))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").exists());
 
         String invalidBuy = """
-                {"usuarioId":%d,"playerId":%d,"quantity":101,"price":10.00,"tolerance":0.00}
+                {"usuarioId":%d,"playerId":%d,"quantity":101,"unitPrice":10.00,"tolerance":0.00}
                 """.formatted(user.getId(), player.getId());
         mockMvc.perform(orderPost("/orders/buy", invalidBuy, user))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").exists());
 
         String buyRequest = """
-                {"usuarioId":%d,"playerId":%d,"quantity":2,"price":10.00,"tolerance":0.00}
+                {"usuarioId":%d,"playerId":%d,"quantity":2,"unitPrice":10.00,"tolerance":0.00}
                 """.formatted(user.getId(), player.getId());
         mockMvc.perform(orderPost("/orders/buy", buyRequest, user))
                 .andExpect(status().isCreated())
@@ -220,14 +220,14 @@ class OrderManagementControllerE2ETest {
                 mapper.write(weights), StrategyStatus.ACTUAL, Instant.now()));
         holdings.save(new HoldingEntity(superuser, player, 2));
         String request = """
-                {"usuarioId":%d,"playerId":%d,"quantity":2,"price":10.00,"tolerance":0.00}
+                {"usuarioId":%d,"playerId":%d,"quantity":2,"unitPrice":10.00,"tolerance":0.00}
                 """.formatted(user.getId(), player.getId());
 
         mockMvc.perform(orderPost("/orders/buy", request, user))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("EJECUTADA"));
         mockMvc.perform(orderPost("/orders/buy", """
-                {"usuarioId":%d,"playerId":%d,"quantity":1,"price":10.00,"tolerance":0.00}
+                {"usuarioId":%d,"playerId":%d,"quantity":1,"unitPrice":10.00,"tolerance":0.00}
                 """.formatted(user.getId(), player.getId()), user))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("PENDIENTE"));

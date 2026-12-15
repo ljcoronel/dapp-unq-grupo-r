@@ -48,7 +48,7 @@ public class OrderControllerRest {
                                               @Valid @RequestBody CrearOrdenRequest request) {
         validateOwner(principal, request);
         return created(buyOrders.crear(request.usuarioId(), request.playerId(), request.quantity(),
-                request.price(), request.tolerance()));
+                request.unitPrice(), request.tolerance()));
     }
 
     @PostMapping("/orders/sell")
@@ -56,7 +56,7 @@ public class OrderControllerRest {
                                                @Valid @RequestBody CrearOrdenRequest request) {
         validateOwner(principal, request);
         return created(sellOrders.crear(request.usuarioId(), request.playerId(), request.quantity(),
-                request.price(), request.tolerance()));
+                request.unitPrice(), request.tolerance()));
     }
 
     private void validateOwner(UserPrincipal principal, CrearOrdenRequest request) {

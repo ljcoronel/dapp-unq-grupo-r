@@ -75,6 +75,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/{userId}/saldo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar saldo de creditos del usuario */
+        get: operations["getSaldoCreditos"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/players": {
         parameters: {
             query?: never;
@@ -82,7 +99,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Obtener todos los jugadores */
+        /** Obtener jugadores paginados y filtrados */
         get: operations["getPlayers"];
         put?: never;
         post?: never;
@@ -388,6 +405,12 @@ export interface components {
         UserResponse: {
             nombre: string;
         };
+        SaldoCreditosResponse: {
+            /** Format: double */
+            disponibles: number;
+            /** Format: double */
+            bloqueados: number;
+        };
         MessageError: {
             message?: string;
             mensaje?: string;
@@ -427,6 +450,14 @@ export interface components {
             /** Format: float */
             aerialsWon?: number;
             timesManOfTheMatch?: number;
+        };
+        PlayerPageResponse: {
+            items: components["schemas"]["PlayerResponse"][];
+            page: number;
+            limit: number;
+            /** Format: int64 */
+            totalElements: number;
+            totalPages: number;
         };
         RankingPage: {
             items: components["schemas"]["RankingPlayer"][];
@@ -468,7 +499,7 @@ export interface components {
             playerId: number;
             quantity: number;
             /** Format: double */
-            price: number;
+            unitPrice: number;
             /** Format: double */
             tolerance: number;
         };
@@ -482,7 +513,7 @@ export interface components {
             operation?: string;
             quantity?: number;
             /** Format: double */
-            price?: number;
+            unitPrice?: number;
             /** Format: double */
             tolerance?: number;
             status?: string;
@@ -642,6 +673,7 @@ export interface components {
     };
     parameters: {
         UserId: number;
+        UserIdSaldo: number;
         UserIdQuotes: number;
         UserIdUsuario: number;
         PlayerId: number;
@@ -776,22 +808,65 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
-    getPlayers: {
+    getSaldoCreditos: {
         parameters: {
             query?: never;
+            header?: never;
+            path: {
+                userId: components["parameters"]["UserIdSaldo"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saldo disponible y bloqueado del usuario. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SaldoCreditosResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getPlayers: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description ID externo positivo de liga. */
+                league?: number;
+                /** @description ID externo positivo de equipo. */
+                team?: number;
+                /** @description Posición exacta normalizada con trim y sin distinguir mayúsculas. */
+                position?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description Jugadores persistidos. */
+            /** @description Página del catálogo persistido. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PlayerResponse"][];
+                    "application/json": components["schemas"]["PlayerPageResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            /** @description Catálogo no disponible. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageError"];
                 };
             };
         };

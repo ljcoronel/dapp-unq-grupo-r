@@ -44,13 +44,10 @@ public class OrderSettlementService {
         Orden venta = base.getTipoOperacion() == TipoOperacionOrden.VENTA ? base : contraparte;
         BigDecimal precioTotal = Orden.precioDeLiquidacion(base, contraparte);
         Instant ahora = Instant.now();
-        compra.ejecutar(compra.getUsuarioId(), venta.getUsuarioId(), precioTotal, ahora);
-        venta.ejecutar(compra.getUsuarioId(), venta.getUsuarioId(), precioTotal, ahora);
 
+        // TODO: podría hacer un método especializado para conseguir este booleano
         boolean hasPriorPurchase = orders.findEjecutadasByUsuario(compra.getUsuarioId()).stream()
                 .anyMatch(order -> order.getTipoOperacion() == TipoOperacionOrden.COMPRA);
-        orders.save(compra);
-        orders.save(venta);
 
         BigDecimal importeComprador = precioTotal;
         var available = benefits.findOldestAvailableForUpdate(compra.getUsuarioId());
@@ -61,6 +58,12 @@ public class OrderSettlementService {
             importeComprador = precioTotal.multiply(new BigDecimal("0.95"))
                     .setScale(2, RoundingMode.HALF_UP);
         }
+
+        compra.ejecutarConPrecioDeReferencia(compra.getUsuarioId(), venta.getUsuarioId(),
+            importeComprador, precioTotal, ahora);
+        venta.ejecutar(compra.getUsuarioId(), venta.getUsuarioId(), precioTotal, ahora);
+        orders.save(compra);
+        orders.save(venta);
 
         assets.liquidar(compra, venta, precioTotal, importeComprador);
 

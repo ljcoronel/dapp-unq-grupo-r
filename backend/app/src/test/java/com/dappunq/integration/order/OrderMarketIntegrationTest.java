@@ -1,5 +1,6 @@
 package com.dappunq.integration.order;
 
+import com.dappunq.adapter.InvitationMailSender;
 import com.dappunq.model.valuation.Metric;
 import com.dappunq.dto.order.CrearOrdenRequest;
 import com.dappunq.model.order.EstadoOrden;
@@ -23,8 +24,11 @@ import com.dappunq.persistence.TeamRepository;
 import com.dappunq.persistence.entities.UserEntity;
 import com.dappunq.persistence.ValuationRepository;
 import com.dappunq.persistence.ValuationPersistenceMapper;
+import com.dappunq.persistence.invitacion.JpaInvitacionEntityRepository;
 import com.dappunq.persistence.order.JpaOrdenEntityRepository;
 import com.dappunq.persistence.order.OrdenEntity;
+import com.dappunq.service.AuthService;
+import com.dappunq.service.InvitacionService;
 import com.dappunq.service.ScrapingService;
 import com.dappunq.service.order.CancelarOrdenService;
 import com.dappunq.service.order.ConsultarOrdenesService;
@@ -45,6 +49,7 @@ import java.time.Instant;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -71,6 +76,8 @@ class OrderMarketIntegrationTest {
 
     @MockitoBean
     private ScrapingService scrapingService;
+    @MockitoBean
+    private InvitationMailSender mailSender;
 
     @Autowired private CrearOrdenCompraService buys;
     @Autowired private CrearOrdenVentaService sells;
@@ -86,6 +93,10 @@ class OrderMarketIntegrationTest {
     @Autowired private ValuationRepository valuationHistory;
     @Autowired private ApiKeyRepository apiKeys;
     @Autowired private ValuationPersistenceMapper valuationMapper;
+
+    @Autowired private InvitacionService invitacionService;
+    @Autowired private AuthService authService;
+    @Autowired private JpaInvitacionEntityRepository invitationRepository;
 
     private UserEntity buyer;
     private UserEntity seller;
@@ -279,6 +290,50 @@ class OrderMarketIntegrationTest {
         assertTrue(queries.ejecutadas(buyerTwoId()).isEmpty());
     }
 
+    @Test
+    void unaCompraConDescuentoTieneUnPrecioLiquidadoMenorAlDeLaContraparte() {
+        UserEntity superuser = userWithStrategy("superuser");
+        holdings.save(new HoldingEntity(superuser, player, 2));
+
+        Orden compra = crearCompra(request(buyer, 1, "1.00", "0.00"));
+        assertEquals(EstadoOrden.EJECUTADA, compra.getEstado());
+        invitacionService.invitar(buyer.getId(), "antonio@example.com");
+        UserEntity invitado = userWithStrategy("antonio");
+
+        Orden compraDeBeneficiado = crearCompra(request(invitado, 1, "1.00", "0.00"));
+        Orden ventaDeContraparte = queries.ejecutadas(compraDeBeneficiado.getVendedorId())
+            .stream().filter(orden -> Objects.equals(orden.getCompradorId(), invitado.getId())).findFirst().orElseThrow();
+
+        assertEquals(invitado.getId(), ventaDeContraparte.getCompradorId());
+        assertNotEquals(compraDeBeneficiado.getPrecioLiquidado(), ventaDeContraparte.getPrecioLiquidado());
+        assertEquals(0.95f, compraDeBeneficiado.getPrecioLiquidado().floatValue());
+        assertEquals(1.00f, ventaDeContraparte.getPrecioLiquidado().floatValue());
+    }
+
+    @Test
+    void habiendoDosComprasPendientesSoloSeAplicaDescuentoALaPrimeraEnEjecutarse() {
+        UserEntity superuser = userWithStrategy("superuser");
+        holdings.save(new HoldingEntity(superuser, player, 4));
+        crearCompra(request(buyer, 4, "1.00", "0.00"));
+        invitacionService.invitar(buyer.getId(), "antonio@example.com");
+        UserEntity invitado = userWithStrategy("antonio");
+        Orden compraDeBeneficiadoPendiente = crearCompra(request(invitado, 1, "1.00", "0.00"));
+        Orden compraDeBeneficiadoPendiente2 = crearCompra(request(invitado, 2, "2.00", "0.00"));
+
+        Orden ventaInvitador = crearVenta(request(buyer, 1, "1.00", "0.00"));
+        Orden ventaInvitador2 = crearVenta(request(buyer, 2, "2.00", "0.00"));
+
+        OrdenEntity compraBeneficiadoLiquidada = orders.findById(compraDeBeneficiadoPendiente.getId()).orElseThrow();
+        OrdenEntity compraBeneficiadoLiquidada2 = orders.findById(compraDeBeneficiadoPendiente2.getId()).orElseThrow();
+
+        assertEquals(1.00f, ventaInvitador.getPrecioLiquidado().floatValue());
+        assertEquals(4.00f, ventaInvitador2.getPrecioLiquidado().floatValue());
+        assertNotEquals(compraBeneficiadoLiquidada.getPrecioLiquidado(), ventaInvitador.getPrecioLiquidado());
+        assertEquals(compraBeneficiadoLiquidada2.getPrecioLiquidado(), ventaInvitador2.getPrecioLiquidado());
+        assertEquals(0.95f, compraBeneficiadoLiquidada.getPrecioLiquidado().floatValue());
+        assertEquals(4.00f, compraBeneficiadoLiquidada2.getPrecioLiquidado().floatValue());
+    }
+
     private Long buyerTwoId() {
         return userWithStrategy("unrelated_user").getId();
     }
@@ -290,16 +345,17 @@ class OrderMarketIntegrationTest {
 
     private Orden crearCompra(CrearOrdenRequest request) {
         return buys.crear(request.usuarioId(), request.playerId(), request.quantity(),
-                request.price(), request.tolerance());
+                request.unitPrice(), request.tolerance());
     }
 
     private Orden crearVenta(CrearOrdenRequest request) {
         return sells.crear(request.usuarioId(), request.playerId(), request.quantity(),
-                request.price(), request.tolerance());
+                request.unitPrice(), request.tolerance());
     }
 
     private UserEntity userWithStrategy(String name) {
-        UserEntity user = users.save(new UserEntity(name, name + "@example.com", "password"));
+        authService.register(name, name + "@example.com", "password");
+        UserEntity user = users.findByNombreIgnoreCase(name).orElseThrow();
         Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.GOALS, BigDecimal.valueOf(30));
         weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
@@ -332,6 +388,7 @@ class OrderMarketIntegrationTest {
         teams.deleteAll();
         leagues.deleteAll();
         users.deleteAll();
+        invitationRepository.deleteAll();
     }
 
     private static void await(CountDownLatch latch) {

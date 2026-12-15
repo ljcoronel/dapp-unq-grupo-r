@@ -15,11 +15,4 @@ public record DineroOrden(BigDecimal valor) {
         valor = valor.setScale(2, RoundingMode.UNNECESSARY);
     }
 
-    public DineroOrden sumar(DineroOrden otro) {
-        return new DineroOrden(valor.add(otro.valor));
-    }
-
-    public DineroOrden restar(DineroOrden otro) {
-        return new DineroOrden(valor.subtract(otro.valor));
-    }
 }
