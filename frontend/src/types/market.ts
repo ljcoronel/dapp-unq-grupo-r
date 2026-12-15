@@ -16,7 +16,7 @@ export type PlayerSortColumn =
 export interface PlayerFilters {
   league: string
   team: string
-  nationality: string
+  position: string
 }
 
 export interface PlayerSort {
