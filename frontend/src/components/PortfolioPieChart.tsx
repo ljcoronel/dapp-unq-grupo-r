@@ -9,7 +9,7 @@ import {
 } from 'recharts'
 
 import type { Holding } from '../services/holdingService'
-import type { Player } from '../types/market'
+import type { Player } from '../services/playerService'
 import FeedbackState from './FeedbackState'
 
 interface PortfolioPieChartProps {

@@ -1,5 +1,5 @@
 import type { Transaction } from '../services/orderService'
-import type { Player } from '../types/market'
+import type { Player } from '../services/playerService'
 import { isBuyOperation } from '../utils/orderValidation'
 
 interface TransactionHistoryProps {

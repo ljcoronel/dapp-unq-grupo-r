@@ -497,6 +497,25 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/HoldingResponse'
+  /users/{usuarioId}/portfolio:
+    get:
+      tags: [Tenencias]
+      summary: Consultar portfolio del usuario
+      operationId: getPortfolio
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/UserIdUsuario'
+      responses:
+        '200':
+          description: Tenencias con precios promedio, ganancias o perdidas e historial de operaciones.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /quotes/recalculate:
     post:
       tags: [Cotizaciones]
@@ -887,6 +906,24 @@ components:
         tokens: {type: integer}
         valorTotal: {type: number, format: double}
         valorUnitario: {type: number, format: double}
+    HoldingPortfolioResponse:
+      type: object
+      properties:
+        holding: {$ref: '#/components/schemas/HoldingResponse'}
+        precioPromedioCompra: {type: [number, "null"], format: double}
+        gananciaPerdida: {type: [number, "null"], format: double}
+    PortfolioResponse:
+      type: object
+      properties:
+        tenencias:
+          type: array
+          items:
+            $ref: '#/components/schemas/HoldingPortfolioResponse'
+        valorActual: {type: number, format: double}
+        historialOperaciones:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrdenResponse'
     RecalculationResult:
       type: object
       properties:

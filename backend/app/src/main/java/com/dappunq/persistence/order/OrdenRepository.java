@@ -5,6 +5,7 @@ import com.dappunq.model.order.Orden;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public interface OrdenRepository {
@@ -17,4 +18,5 @@ public interface OrdenRepository {
     long countExecutedPurchases();
     long sumExecutedPurchaseQuantity();
     BigDecimal sumExecutedPurchaseVolume();
+    Map<Long, Double> findPrecioPromedioCompraPorJugador(Long usuarioId);
 }
