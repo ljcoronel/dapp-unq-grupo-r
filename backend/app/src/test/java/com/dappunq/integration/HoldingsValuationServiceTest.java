@@ -123,23 +123,23 @@ class HoldingsValuationServiceTest {
         BigDecimal valorActualUser = service.valorActual(user.getId());
         BigDecimal valorActualOtherUser = service.valorActual(otherUser.getId());
         BigDecimal valorActualEmptyUser = service.valorActual(emptyUser.getId());
-        assertTrue(valorActualUser.compareTo(new BigDecimal("61.00")) == 0);
-        assertTrue(valorActualOtherUser.compareTo(new BigDecimal("35.00")) == 0);
-        assertTrue(valorActualEmptyUser.compareTo(BigDecimal.ZERO) == 0);
+        assertEquals(0, valorActualUser.compareTo(new BigDecimal("61.00")));
+        assertEquals(0, valorActualOtherUser.compareTo(new BigDecimal("35.00")));
+        assertEquals(0, valorActualEmptyUser.compareTo(BigDecimal.ZERO));
     }
 
     private UserEntity userWithStrategy(String name) {
         authService.register(name, name + "@example.com", "password");
-        UserEntity user = users.findByNombreIgnoreCase(name).orElseThrow();
+        UserEntity userWithStrategy = users.findByNombreIgnoreCase(name).orElseThrow();
         Map<Metric, BigDecimal> weights = new EnumMap<>(Metric.class);
         weights.put(Metric.GOALS, BigDecimal.valueOf(30));
         weights.put(Metric.ASSISTS, BigDecimal.valueOf(25));
         weights.put(Metric.PASS_SUCCESS_PERCENTAGE, BigDecimal.valueOf(15));
         weights.put(Metric.AERIALS_WON, BigDecimal.valueOf(15));
         weights.put(Metric.TIMES_MAN_OF_THE_MATCH, BigDecimal.valueOf(15));
-        strategies.save(new StrategyConfigEntity(user, StrategyType.ESTRATEGIA_A, mapper.write(weights),
+        strategies.save(new StrategyConfigEntity(userWithStrategy, StrategyType.ESTRATEGIA_A, mapper.write(weights),
                 StrategyStatus.ACTUAL, Instant.now()));
-        return user;
+        return userWithStrategy;
     }
 
     private void clean() {
