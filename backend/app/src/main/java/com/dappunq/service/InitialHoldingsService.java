@@ -42,6 +42,11 @@ public class InitialHoldingsService {
         }
     }
 
+    @Transactional
+    public boolean thereAreNoHoldings() {
+        return holdingRepository.count() == 0;
+    }
+
     private void saveHoldingIfNotExists(UserEntity superuser, PlayerEntity player, boolean exists) {
         if (!exists) {
             holdingRepository.save(new HoldingEntity(

@@ -81,8 +81,8 @@ public class SuperuserInitializationService {
     @Transactional
     public void initializeSuperuser() {
         UserEntity superuser = getOrCreateSuperuser();
-        initialHoldingsService.initializeHoldingsForAllPlayers(superuser);
-        if (strategyConfigRepository.findFirstByUserIdAndEstado(superuser.getId(), StrategyStatus.ACTUAL).isEmpty()) {
+        if (initialHoldingsService.thereAreNoHoldings()) {
+            initialHoldingsService.initializeHoldingsForAllPlayers(superuser);
             StrategyConfigEntity config = initializeSuperuserStrategy(superuser);
             holdingsValuationService.revalue(superuser.getId(), config, ExecutionType.MANUAL);
         }
