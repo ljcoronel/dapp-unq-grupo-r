@@ -45,7 +45,6 @@ public class OrderSettlementService {
         BigDecimal precioTotal = Orden.precioDeLiquidacion(base, contraparte);
         Instant ahora = Instant.now();
 
-        // TODO: podría hacer un método especializado para conseguir este booleano
         boolean hasPriorPurchase = orders.findEjecutadasByUsuario(compra.getUsuarioId()).stream()
                 .anyMatch(order -> order.getTipoOperacion() == TipoOperacionOrden.COMPRA);
 
