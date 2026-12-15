@@ -14,22 +14,43 @@ const metricLabels: Record<string, string> = {
   APPEARANCES: 'Apariciones',
 }
 
-const StrategyDisplay = ({ strategy }: StrategyDisplayProps) => {
-  const weights = strategy.actual?.pesos ?? strategy.pesos ?? {}
-  const strategyName = strategy.estrategia === 'ESTRATEGIA_A'
-    ? 'Estrategia A'
-    : strategy.estrategia === 'ESTRATEGIA_B'
-      ? 'Estrategia B'
-      : 'Estrategia no disponible'
+type StrategyConfig = NonNullable<StrategyState['actual']>
+
+interface StrategyCardProps {
+  title: string
+  config: StrategyConfig
+  isPending?: boolean
+}
+
+const getStrategyName = (estrategia?: string) => {
+  if (estrategia === 'ESTRATEGIA_A') {
+    return 'Estrategia A'
+  }
+  if (estrategia === 'ESTRATEGIA_B') {
+    return 'Estrategia B'
+  }
+  return 'Estrategia no disponible'
+}
+
+const StrategyCard = ({ title, config, isPending = false }: StrategyCardProps) => {
+  const weights = config.pesos ?? {}
+  const strategyName = getStrategyName(config.estrategia)
 
   return (
     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <div className="border-b border-slate-200 px-5 py-4">
-        <p className="text-sm text-slate-500">Estrategia actual</p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm text-slate-500">{title}</p>
+          {isPending && (
+            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800">
+              Pendiente
+            </span>
+          )}
+        </div>
         <h2 className="mt-1 text-lg font-semibold text-slate-900">{strategyName}</h2>
-        {strategy.vigenteDesde && (
+        {config.vigenteDesde && (
           <p className="mt-1 text-xs text-slate-500">
-            Vigente desde {new Date(strategy.vigenteDesde).toLocaleString('es-AR')}
+            Vigente desde {new Date(config.vigenteDesde).toLocaleString('es-AR')}
           </p>
         )}
       </div>
@@ -47,6 +68,25 @@ const StrategyDisplay = ({ strategy }: StrategyDisplayProps) => {
         )}
       </dl>
     </section>
+  )
+}
+
+const StrategyDisplay = ({ strategy }: StrategyDisplayProps) => {
+  const currentConfig: StrategyConfig | undefined =
+    strategy.actual ??
+    (!strategy.pendiente && strategy.estrategia
+      ? {
+          estrategia: strategy.estrategia,
+          pesos: strategy.pesos,
+          vigenteDesde: strategy.vigenteDesde ?? undefined,
+        }
+      : undefined)
+
+  return (
+    <div className="space-y-6">
+      {currentConfig && <StrategyCard title="Estrategia actual" config={currentConfig} />}
+      {strategy.pendiente && <StrategyCard title="Estrategia pendiente" config={strategy.pendiente} isPending />}
+    </div>
   )
 }
 
