@@ -138,7 +138,7 @@
           "name": "GET /players",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/players"
+            "url": "{{baseUrl}}/players?page={{page}}&limit={{limit}}&league={{league}}&team={{team}}&position={{position}}"
           }
         },
         {
