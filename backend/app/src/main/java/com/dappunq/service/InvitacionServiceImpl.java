@@ -1,6 +1,7 @@
 package com.dappunq.service;
 
 import com.dappunq.adapter.InvitationMailSender;
+import com.dappunq.dto.InvitacionResponse;
 import com.dappunq.exception.UserNotFoundException;
 import com.dappunq.model.EmailNormalizer;
 import com.dappunq.model.invitacion.EstadoInvitacion;
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.util.List;
 
 @Service
 public class InvitacionServiceImpl implements InvitacionService {
@@ -75,5 +77,16 @@ public class InvitacionServiceImpl implements InvitacionService {
             throw new MailInvitacionException();
         }
         return "Invitación enviada.";
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<InvitacionResponse> findByInvitadorId(Long invitadorId) {
+        return invitations.findAllByInvitadorId(invitadorId).stream()
+            .map(invitation -> new InvitacionResponse(
+                invitation.getEmailNormalizado(),
+                invitation.getEstado(),
+                invitation.getFechaEnvio()))
+            .toList();
     }
 }

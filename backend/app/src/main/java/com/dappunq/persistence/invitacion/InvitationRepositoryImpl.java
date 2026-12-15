@@ -5,6 +5,7 @@ import com.dappunq.model.invitacion.Invitacion;
 import com.dappunq.persistence.entities.InvitacionEntity;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -24,6 +25,13 @@ public class InvitationRepositoryImpl implements InvitationRepository {
         Invitacion domain = mapper.toDomain(saved);
         invitacion.setId(saved.getId());
         return domain;
+    }
+
+    @Override
+    public List<Invitacion> findAllByInvitadorId(Long invitadorId) {
+        return jpaRepository.findAllByInvitadorId(invitadorId).stream()
+                .map(mapper::toDomain)
+                .toList();
     }
 
     @Override

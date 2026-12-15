@@ -90,6 +90,14 @@
       "name": "InvitacionControllerRest",
       "item": [
         {
+          "name": "GET /users/{invitadorId}/invitations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/users/{{userId}}/invitations"
+          }
+        },
+        {
           "name": "POST /users/{invitadorId}/invite",
           "request": {
             "method": "POST",

@@ -64,6 +64,31 @@ paths:
                 $ref: '#/components/schemas/UserResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
+  /users/{invitadorId}/invitations:
+    get:
+      tags: [Invitaciones]
+      summary: Obtener las invitaciones enviadas por un usuario
+      operationId: getInvitationsByInviter
+      security: []
+      parameters:
+        - name: invitadorId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          description: Invitaciones del usuario invitador.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/InvitacionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
   /users/{invitadorId}/invite:
     post:
       tags: [Invitaciones]
@@ -686,6 +711,19 @@ components:
           type: string
           format: email
           example: invitado@ejemplo.com
+    InvitacionResponse:
+      type: object
+      required: [email, estado, fechaEnvio]
+      properties:
+        email:
+          type: string
+          format: email
+        estado:
+          type: string
+          enum: [PENDIENTE_ENVIO, ENVIADA, FALLIDA, ACEPTADA]
+        fechaEnvio:
+          type: [string, 'null']
+          format: date-time
     MessageResponse:
       type: object
       required: [message]
