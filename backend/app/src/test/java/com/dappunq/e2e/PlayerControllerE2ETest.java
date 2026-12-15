@@ -46,48 +46,6 @@ class PlayerControllerE2ETest {
             .setControllerAdvice(new com.dappunq.exception.GlobalExceptionHandler())
             .build();
 
-        var first = new PlayerResponse(
-            1L,
-            7L,
-            "Jugador",
-            new TeamResponse(12L, "Equipo"),
-            new LeagueResponse("PL", "Premier League", "Inglaterra"),
-            24,
-            180,
-            75,
-            "Delantero",
-            12,
-            900,
-            3,
-            2,
-            1,
-            0,
-            2.5f,
-            81.5f,
-            4.1f,
-            1
-        );
-        var second = new PlayerResponse(
-            2L, 42L,
-            "Jugador 2",
-            new TeamResponse(16L, "Equipo 2"),
-            new LeagueResponse("SA", "Serie A", "Italia"),
-            27,
-            182,
-            78,
-            "Mediocampista",
-            20,
-            1500,
-            5,
-            4,
-            0,
-            1,
-            1.2f,
-            76.0f,
-            2.0f,
-            0
-        );
-
         when(playerService.consultar(any())).thenReturn(new PaginaCatalogo(List.of(
             new JugadorCatalogo(1L, 7L, "Jugador", 12L, "Equipo", "22", "Premier League", "Inglaterra",
                 24, 180, 75, "Delantero", 12, 900, 3, 2, 1, 0, 2.5f, 81.5f, 4.1f, 1),
@@ -125,46 +83,6 @@ class PlayerControllerE2ETest {
         var mockMvc = MockMvcBuilders.standaloneSetup(new PlayerControllerRest(playerService, valuationService, mapper, rankingService, rankingMapper))
             .setControllerAdvice(new com.dappunq.exception.GlobalExceptionHandler())
             .build();
-        var premierLeaguePlayer = new PlayerResponse(
-            null, 7L,
-            "Jugador PL",
-            new TeamResponse(17L, "Equipo PL"),
-            new LeagueResponse("PL", "Premier League", "Inglaterra"),
-            1,
-            null,
-            null,
-            "Delantero",
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-        );
-        var serieAPlayer = new PlayerResponse(
-            null, 42L,
-            "Jugador SA",
-            new TeamResponse(18L, "Equipo SA"),
-            new LeagueResponse("SA", "Serie A", "Italia"),
-            2,
-            null,
-            null,
-            "Defensa",
-            2,
-            null,
-            0,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-        );
 
         when(playerService.consultar(any())).thenReturn(new PaginaCatalogo(List.of(
             new JugadorCatalogo(null, 7L, "Jugador PL", 17L, "Equipo PL", "PL", "Premier League", "Inglaterra",
