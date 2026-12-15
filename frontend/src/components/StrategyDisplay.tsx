@@ -48,7 +48,7 @@ const StrategyCard = ({ title, config, isPending = false }: StrategyCardProps) =
           )}
         </div>
         <h2 className="mt-1 text-lg font-semibold text-slate-900">{strategyName}</h2>
-        {config.vigenteDesde && (
+        {!isPending && config.vigenteDesde && (
           <p className="mt-1 text-xs text-slate-500">
             Vigente desde {new Date(config.vigenteDesde).toLocaleString('es-AR')}
           </p>
