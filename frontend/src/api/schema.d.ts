@@ -99,7 +99,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Obtener todos los jugadores */
+        /** Obtener jugadores paginados y filtrados */
         get: operations["getPlayers"];
         put?: never;
         post?: never;
@@ -467,6 +467,14 @@ export interface components {
             /** Format: float */
             aerialsWon?: number;
             timesManOfTheMatch?: number;
+        };
+        PlayerPageResponse: {
+            items: components["schemas"]["PlayerResponse"][];
+            page: number;
+            limit: number;
+            /** Format: int64 */
+            totalElements: number;
+            totalPages: number;
         };
         RankingPage: {
             items: components["schemas"]["RankingPlayer"][];
@@ -856,20 +864,39 @@ export interface operations {
     };
     getPlayers: {
         parameters: {
-            query?: never;
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description ID externo positivo de liga. */
+                league?: number;
+                /** @description ID externo positivo de equipo. */
+                team?: number;
+                /** @description Posición exacta normalizada con trim y sin distinguir mayúsculas. */
+                position?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description Jugadores persistidos. */
+            /** @description Página del catálogo persistido. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PlayerResponse"][];
+                    "application/json": components["schemas"]["PlayerPageResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            /** @description Catálogo no disponible. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageError"];
                 };
             };
         };

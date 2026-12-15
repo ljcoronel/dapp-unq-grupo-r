@@ -13,6 +13,8 @@ import com.dappunq.exception.PlayerNotFoundException;
 import com.dappunq.model.valuation.ExecutionType;
 import com.dappunq.model.valuation.StrategyType;
 import com.dappunq.model.valuation.Valuation;
+import com.dappunq.model.catalogo.JugadorCatalogo;
+import com.dappunq.model.catalogo.PaginaCatalogo;
 import com.dappunq.service.PlayerServiceImpl;
 import com.dappunq.service.RankingService;
 import com.dappunq.service.ValuationService;
@@ -24,6 +26,7 @@ import java.time.Instant;
 import java.util.List;
 
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -43,64 +46,31 @@ class PlayerControllerE2ETest {
             .setControllerAdvice(new com.dappunq.exception.GlobalExceptionHandler())
             .build();
 
-        var first = new PlayerResponse(
-            1L,
-            7L,
-            "Jugador",
-            new TeamResponse(12L, "Equipo"),
-            new LeagueResponse("PL", "Premier League", "Inglaterra"),
-            24,
-            180,
-            75,
-            "Delantero",
-            12,
-            900,
-            3,
-            2,
-            1,
-            0,
-            2.5f,
-            81.5f,
-            4.1f,
-            1
-        );
-        var second = new PlayerResponse(
-            2L, 42L,
-            "Jugador 2",
-            new TeamResponse(16L, "Equipo 2"),
-            new LeagueResponse("SA", "Serie A", "Italia"),
-            27,
-            182,
-            78,
-            "Mediocampista",
-            20,
-            1500,
-            5,
-            4,
-            0,
-            1,
-            1.2f,
-            76.0f,
-            2.0f,
-            0
-        );
-
-        when(playerService.getAll()).thenReturn(List.of(first, second));
+        when(playerService.consultar(any())).thenReturn(new PaginaCatalogo(List.of(
+            new JugadorCatalogo(1L, 7L, "Jugador", 12L, "Equipo", "22", "Premier League", "Inglaterra",
+                24, 180, 75, "Delantero", 12, 900, 3, 2, 1, 0, 2.5f, 81.5f, 4.1f, 1),
+            new JugadorCatalogo(2L, 42L, "Jugador 2", 16L, "Equipo 2", "SA", "Serie A", "Italia",
+                27, 182, 78, "Mediocampista", 20, 1500, 5, 4, 0, 1, 1.2f, 76.0f, 2.0f, 0)
+        ), 1, 20, 2, 1));
 
         mockMvc.perform(get("/players"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$").isArray())
-            .andExpect(jsonPath("$.length()").value(2))
-            .andExpect(jsonPath("$[0].id").value(1))
-            .andExpect(jsonPath("$[0].externalId").value(7))
-            .andExpect(jsonPath("$[0].name").value("Jugador"))
-            .andExpect(jsonPath("$[0].team.externalId").value(12))
-            .andExpect(jsonPath("$[0].team.name").value("Equipo"))
-            .andExpect(jsonPath("$[0].league.codigo").value("PL"))
-            .andExpect(jsonPath("$[0].league.nombre").value("Premier League"))
-            .andExpect(jsonPath("$[0].goals").value(3))
-            .andExpect(jsonPath("$[1].externalId").value(42))
-            .andExpect(jsonPath("$[1].league.codigo").value("SA"));
+            .andExpect(jsonPath("$.items").isArray())
+            .andExpect(jsonPath("$.items.length()").value(2))
+            .andExpect(jsonPath("$.items[0].id").value(1))
+            .andExpect(jsonPath("$.items[0].externalId").value(7))
+            .andExpect(jsonPath("$.items[0].name").value("Jugador"))
+            .andExpect(jsonPath("$.items[0].team.externalId").value(12))
+            .andExpect(jsonPath("$.items[0].team.name").value("Equipo"))
+            .andExpect(jsonPath("$.items[0].league.codigo").value("22"))
+            .andExpect(jsonPath("$.items[0].league.nombre").value("Premier League"))
+            .andExpect(jsonPath("$.items[0].goals").value(3))
+            .andExpect(jsonPath("$.items[1].externalId").value(42))
+            .andExpect(jsonPath("$.items[1].league.codigo").value("SA"))
+            .andExpect(jsonPath("$.page").value(1))
+            .andExpect(jsonPath("$.limit").value(20))
+            .andExpect(jsonPath("$.totalElements").value(2))
+            .andExpect(jsonPath("$.totalPages").value(1));
     }
 
     @Test
@@ -113,57 +83,22 @@ class PlayerControllerE2ETest {
         var mockMvc = MockMvcBuilders.standaloneSetup(new PlayerControllerRest(playerService, valuationService, mapper, rankingService, rankingMapper))
             .setControllerAdvice(new com.dappunq.exception.GlobalExceptionHandler())
             .build();
-        var premierLeaguePlayer = new PlayerResponse(
-            null, 7L,
-            "Jugador PL",
-            new TeamResponse(17L, "Equipo PL"),
-            new LeagueResponse("PL", "Premier League", "Inglaterra"),
-            1,
-            null,
-            null,
-            "Delantero",
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-        );
-        var serieAPlayer = new PlayerResponse(
-            null, 42L,
-            "Jugador SA",
-            new TeamResponse(18L, "Equipo SA"),
-            new LeagueResponse("SA", "Serie A", "Italia"),
-            2,
-            null,
-            null,
-            "Defensa",
-            2,
-            null,
-            0,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-        );
 
-        when(playerService.getAll()).thenReturn(List.of(premierLeaguePlayer, serieAPlayer));
+        when(playerService.consultar(any())).thenReturn(new PaginaCatalogo(List.of(
+            new JugadorCatalogo(null, 7L, "Jugador PL", 17L, "Equipo PL", "PL", "Premier League", "Inglaterra",
+                1, null, null, "Delantero", 1, null, null, null, null, null, null, null, null, null),
+            new JugadorCatalogo(null, 42L, "Jugador SA", 18L, "Equipo SA", "SA", "Serie A", "Italia",
+                2, null, null, "Defensa", 2, null, 0, 1, null, null, null, null, null, null)
+        ), 1, 20, 2, 1));
 
         mockMvc.perform(get("/players"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$").isArray())
-            .andExpect(jsonPath("$.length()").value(2))
-            .andExpect(jsonPath("$[0].league.codigo").value("PL"))
-            .andExpect(jsonPath("$[0].team.name").value("Equipo PL"))
-            .andExpect(jsonPath("$[1].league.codigo").value("SA"))
-            .andExpect(jsonPath("$[1].team.name").value("Equipo SA"));
+            .andExpect(jsonPath("$.items").isArray())
+            .andExpect(jsonPath("$.items.length()").value(2))
+            .andExpect(jsonPath("$.items[0].league.codigo").value("PL"))
+            .andExpect(jsonPath("$.items[0].team.name").value("Equipo PL"))
+            .andExpect(jsonPath("$.items[1].league.codigo").value("SA"))
+            .andExpect(jsonPath("$.items[1].team.name").value("Equipo SA"));
     }
 
     @Test
@@ -176,34 +111,18 @@ class PlayerControllerE2ETest {
         var mockMvc = MockMvcBuilders.standaloneSetup(new PlayerControllerRest(playerService, valuationService, mapper, rankingService, rankingMapper))
             .setControllerAdvice(new com.dappunq.exception.GlobalExceptionHandler())
             .build();
-        when(playerService.getAll()).thenReturn(List.of(new PlayerResponse(
-            null, 42L,
-            "Jugador",
-            new TeamResponse(99L, "Equipo"),
-            new LeagueResponse("PL", "Premier League", "Inglaterra"),
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            0,
-            null,
-            0,
-            null,
-            null,
-            null,
-            null,
-            null
-        )));
+        when(playerService.consultar(any())).thenReturn(new PaginaCatalogo(List.of(
+            new JugadorCatalogo(null, 42L, "Jugador", 99L, "Equipo", "PL", "Premier League", "Inglaterra",
+                null, null, null, null, null, null, 0, null, 0, null, null, null, null, null)
+        ), 1, 20, 1, 1));
 
         mockMvc.perform(get("/players"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$[0].name").value("Jugador"))
-            .andExpect(jsonPath("$[0].age").doesNotExist())
-            .andExpect(jsonPath("$[0].goals").value(0))
-            .andExpect(jsonPath("$[0].assists").doesNotExist())
-            .andExpect(jsonPath("$[0].yellowCards").value(0));
+            .andExpect(jsonPath("$.items[0].name").value("Jugador"))
+            .andExpect(jsonPath("$.items[0].age").doesNotExist())
+            .andExpect(jsonPath("$.items[0].goals").value(0))
+            .andExpect(jsonPath("$.items[0].assists").doesNotExist())
+            .andExpect(jsonPath("$.items[0].yellowCards").value(0));
     }
 
     @Test
@@ -216,7 +135,7 @@ class PlayerControllerE2ETest {
         var mockMvc = MockMvcBuilders.standaloneSetup(new PlayerControllerRest(playerService, valuationService, mapper, rankingService, rankingMapper))
             .setControllerAdvice(new com.dappunq.exception.GlobalExceptionHandler())
             .build();
-        when(playerService.getAll()).thenThrow(
+        when(playerService.consultar(any())).thenThrow(
             new CatalogUnavailableException("fallo interno", new RuntimeException()));
 
         mockMvc.perform(get("/players"))
@@ -299,6 +218,40 @@ class PlayerControllerE2ETest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.mensaje").value(
                         "El identificador del jugador debe ser un número entero positivo"));
+    }
+
+    @Test
+    void returnsEmptyCatalogPageAndRejectsInvalidPaginationParameters() throws Exception {
+        var playerService = mock(PlayerServiceImpl.class);
+        var valuationService = mock(ValuationService.class);
+        var mapper = mock(ValuationDtoMapper.class);
+        var rankingService = mock(RankingService.class);
+        var rankingMapper = mock(RankingDtoMapper.class);
+        var mockMvc = MockMvcBuilders.standaloneSetup(new PlayerControllerRest(
+                playerService, valuationService, mapper, rankingService, rankingMapper))
+            .setControllerAdvice(new com.dappunq.exception.GlobalExceptionHandler())
+            .build();
+        when(playerService.consultar(any())).thenReturn(new PaginaCatalogo(List.of(), 999, 20, 0, 0));
+
+        mockMvc.perform(get("/players").param("page", "999"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.items").isArray())
+            .andExpect(jsonPath("$.items.length()").value(0))
+            .andExpect(jsonPath("$.totalElements").value(0))
+            .andExpect(jsonPath("$.totalPages").value(0));
+
+        mockMvc.perform(get("/players").param("page", "0"))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.mensaje").value("El parámetro page debe ser mayor o igual a 1"));
+        mockMvc.perform(get("/players").param("limit", "101"))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.mensaje").value("El parámetro limit debe estar entre 1 y 100"));
+        mockMvc.perform(get("/players").param("league", "no-numerico"))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.mensaje").value("El parámetro league debe ser un ID entero positivo"));
+        mockMvc.perform(get("/players").param("team", "0"))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.mensaje").value("El parámetro team debe ser un ID entero positivo"));
     }
 
     @Test

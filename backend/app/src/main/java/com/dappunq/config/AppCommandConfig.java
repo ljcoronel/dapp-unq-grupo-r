@@ -21,7 +21,7 @@ public class AppCommandConfig {
         return _ -> {
             try {
                 String result = apiKeyService.rotateScrapingApiKey();
-                System.out.println(result);
+                log.info("{}", result);
             } catch (Exception ex) {
                 log.error("Error: no se pudo rotar la API key de scraping. Detalle: {}", describeFailure(ex), ex);
                 System.exit(1);

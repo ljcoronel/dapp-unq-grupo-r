@@ -2,7 +2,10 @@ package com.dappunq.controller;
 
 import com.dappunq.controller.mapper.ValuationDtoMapper;
 import com.dappunq.controller.mapper.RankingDtoMapper;
+import com.dappunq.controller.mapper.PlayerDtoMapper;
 import com.dappunq.dto.PlayerResponse;
+import com.dappunq.dto.PlayerPageResponse;
+import com.dappunq.model.catalogo.FiltrosCatalogo;
 import com.dappunq.dto.valuation.ValuationResponse;
 import com.dappunq.dto.ranking.RankingPageResponse;
 import com.dappunq.model.ranking.RankingFiltros;
@@ -10,6 +13,7 @@ import com.dappunq.service.PlayerService;
 import com.dappunq.service.RankingService;
 import com.dappunq.service.ValuationService;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
@@ -24,6 +28,7 @@ public class PlayerControllerRest {
     private final ValuationDtoMapper mapper;
     private final RankingService rankingService;
     private final RankingDtoMapper rankingMapper;
+    private final PlayerDtoMapper playerDtoMapper;
 
     public PlayerControllerRest(PlayerService playerService, ValuationService valuationService, ValuationDtoMapper mapper,
                                 RankingService rankingService, RankingDtoMapper rankingMapper) {
@@ -32,11 +37,30 @@ public class PlayerControllerRest {
         this.mapper = mapper;
         this.rankingService = rankingService;
         this.rankingMapper = rankingMapper;
+        this.playerDtoMapper = new PlayerDtoMapper();
+    }
+
+    @Autowired
+    public PlayerControllerRest(PlayerService playerService, ValuationService valuationService, ValuationDtoMapper mapper,
+                                RankingService rankingService, RankingDtoMapper rankingMapper,
+                                PlayerDtoMapper playerDtoMapper) {
+        this.playerService = playerService;
+        this.valuationService = valuationService;
+        this.mapper = mapper;
+        this.rankingService = rankingService;
+        this.rankingMapper = rankingMapper;
+        this.playerDtoMapper = playerDtoMapper;
     }
 
     @GetMapping
-    public List<PlayerResponse> getPlayers() {
-        return playerService.getAll();
+    public PlayerPageResponse getPlayers(
+            @RequestParam(defaultValue = "1") Integer page,
+            @RequestParam(defaultValue = "20") Integer limit,
+            @RequestParam(required = false) String league,
+            @RequestParam(required = false) String team,
+            @RequestParam(required = false) String position) {
+        var filtros = new FiltrosCatalogo(league, team, position, page, limit);
+        return playerDtoMapper.toResponse(playerService.consultar(filtros));
     }
 
     @GetMapping("/ranking")

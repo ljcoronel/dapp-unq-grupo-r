@@ -62,8 +62,8 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, String>> handleIllegalArgument(IllegalArgumentException ex) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(MESSAGE_FIELD, ex.getMessage()));
+    public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorResponse(ex.getMessage()));
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
@@ -82,8 +82,15 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErrorResponse> handlePathTypeMismatch(MethodArgumentTypeMismatchException ex) {
-        return ResponseEntity.badRequest()
-                .body(new ErrorResponse("El identificador del jugador debe ser un número entero positivo"));
+        String name = ex.getName();
+        String message = switch (name) {
+            case "page" -> "El parámetro page debe ser un entero válido";
+            case "limit" -> "El parámetro limit debe ser un entero válido";
+            case "league" -> "El parámetro league debe ser un ID entero positivo";
+            case "team" -> "El parámetro team debe ser un ID entero positivo";
+            default -> "El identificador del jugador debe ser un número entero positivo";
+        };
+        return ResponseEntity.badRequest().body(new ErrorResponse(message));
     }
 
     @ExceptionHandler(PlayerNotFoundException.class)
