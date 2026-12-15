@@ -83,7 +83,7 @@ Como consumidor de la plataforma, quiero que las páginas sin resultados sean re
 - **FR-005**: `limit` DEBE usar 20 por defecto y aceptar únicamente valores entre 1 y 100, inclusive.
 - **FR-006**: `totalElements` DEBE indicar la cantidad de jugadores que cumplen los filtros antes de paginar; `totalPages` DEBE ser el techo de `totalElements / limit` y ser cero cuando no hay coincidencias.
 - **FR-007**: El listado DEBE tener un orden determinístico ascendente por nombre de jugador y usar el identificador estable del jugador como desempate ascendente.
-- **FR-008**: El endpoint DEBE aceptar los filtros opcionales `league`, `team` y `position`; `league` y `team` identifican sus entidades por ID.
+- **FR-008**: El endpoint DEBE aceptar los filtros opcionales `league`, `team` y `position`; `league` y `team` DEBEN identificar liga y equipo por sus IDs externos numéricos (`LeagueEntity.externalId` y `TeamEntity.externalId`), no por sus claves primarias internas.
 - **FR-009**: El filtro por posición DEBE comparar la posición después de quitar espacios en los extremos y sin distinguir mayúsculas de minúsculas.
 - **FR-010**: Cuando se proporcionen varios filtros, el resultado DEBE contener solo jugadores que satisfagan todos los criterios.
 - **FR-011**: Los filtros omitidos o cuyo valor esté en blanco DEBEN tratarse como no aplicados.
@@ -98,8 +98,8 @@ Como consumidor de la plataforma, quiero que las páginas sin resultados sean re
 ### Entidades clave
 
 - **Jugador**: Registro del catálogo con identificador estable, nombre, posición y asociaciones a liga y equipo, además de los demás atributos públicos vigentes.
-- **Liga**: Competencia identificada por un ID, a la que pertenecen jugadores del catálogo.
-- **Equipo**: Equipo identificado por un ID y asociado a una liga y a sus jugadores.
+- **Liga**: Competencia identificada por su ID externo numérico, persistido en `LeagueEntity.externalId`, a la que pertenecen jugadores del catálogo.
+- **Equipo**: Equipo identificado por su ID externo numérico, persistido en `TeamEntity.externalId`, asociado a una liga y a sus jugadores.
 - **Página de jugadores**: Resultado de una consulta que contiene una colección de jugadores, los valores de página y límite solicitados y los totales del conjunto filtrado.
 - **Filtros del catálogo**: Criterios opcionales de liga, equipo y posición que se combinan para seleccionar jugadores.
 
@@ -119,7 +119,7 @@ Como consumidor de la plataforma, quiero que las páginas sin resultados sean re
 
 - La paginación conserva el convenio vigente del ranking: `page` comienza en 1, `limit` predeterminado 20 y límite máximo 100.
 - La respuesta conserva el nombre de colección `items` y los campos de paginación `page` y `limit` del ranking, y añade los totales explícitos `totalElements` y `totalPages`.
-- Los IDs de liga y equipo se expresan como enteros positivos; un valor en blanco equivale a no aplicar el filtro.
+- Los IDs externos de liga y equipo se expresan como enteros positivos; un valor en blanco equivale a no aplicar el filtro. Las claves primarias internas no forman parte del contrato de estos filtros.
 - La posición se compara por igualdad después de normalizar mayúsculas y espacios externos; no se solicita búsqueda parcial.
 - `totalPages` es cero cuando `totalElements` es cero; una página posterior a la última conserva el número solicitado en `page`.
 - El endpoint mantiene sus reglas actuales de acceso y el formato de error común de la plataforma.
