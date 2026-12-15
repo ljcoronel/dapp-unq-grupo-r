@@ -13,10 +13,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface JpaOrdenEntityRepository extends JpaRepository<OrdenEntity, Long> {
-    interface PrecioPromedioCompraProjection {
-        Long getJugadorId();
-        Double getPrecioPromedio();
-    }
 
     @Query("select o.jugador.id as jugadorId, avg(o.precioUnitario) as precioPromedio "
             + "from OrdenEntity o "

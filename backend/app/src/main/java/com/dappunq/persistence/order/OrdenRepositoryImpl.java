@@ -101,8 +101,8 @@ public class OrdenRepositoryImpl implements OrdenRepository {
     public Map<Long, Double> findPrecioPromedioCompraPorJugador(Long usuarioId) {
         return ordenes.findPrecioPromedioCompraPorJugador(usuarioId).stream()
             .collect(Collectors.toMap(
-                JpaOrdenEntityRepository.PrecioPromedioCompraProjection::getJugadorId,
-                JpaOrdenEntityRepository.PrecioPromedioCompraProjection::getPrecioPromedio));
+                PrecioPromedioCompraProjection::jugadorId,
+                PrecioPromedioCompraProjection::precioPromedio));
     }
 
     private UserEntity findUser(Long id) {
