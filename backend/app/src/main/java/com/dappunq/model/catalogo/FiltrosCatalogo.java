@@ -4,8 +4,8 @@ import java.util.Locale;
 
 public record FiltrosCatalogo(Long league, Long team, String position, int pagina, int limite) {
     public FiltrosCatalogo {
-        league = parsePositiveId(league, "league");
-        team = parsePositiveId(team, "team");
+        validarIdPositivo(league, "league");
+        validarIdPositivo(team, "team");
         position = normalizarPosicion(position);
         if (pagina < 1) {
             throw new IllegalArgumentException("El parámetro page debe ser mayor o igual a 1");
@@ -24,17 +24,18 @@ public record FiltrosCatalogo(Long league, Long team, String position, int pagin
             return null;
         }
         try {
-            return parsePositiveId(Long.valueOf(valor.trim()), campo);
+            Long id = Long.valueOf(valor.trim());
+            validarIdPositivo(id, campo);
+            return id;
         } catch (NumberFormatException _) {
             throw new IllegalArgumentException("El parámetro " + campo + " debe ser un ID entero positivo");
         }
     }
 
-    private static Long parsePositiveId(Long valor, String campo) {
+    private static void validarIdPositivo(Long valor, String campo) {
         if (valor != null && valor < 1) {
             throw new IllegalArgumentException("El parámetro " + campo + " debe ser un ID entero positivo");
         }
-        return valor;
     }
 
     private static String normalizarPosicion(String valor) {
