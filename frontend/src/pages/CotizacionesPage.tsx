@@ -9,11 +9,11 @@ import {
   getClosestValuation,
   getCurrentValuation,
   getPlayerValuations,
-  getPlayers,
 } from '../services/playerService'
 import { getStrategy } from '../services/strategyService'
 import type { Player } from '../types/market'
 import type { Valuation } from '../services/playerService'
+import {getAllPlayers} from "../api/players.ts";
 
 type ValuationView = 'current' | 'closest' | 'history'
 
@@ -97,7 +97,7 @@ const CotizacionesPage = () => {
         setStrategyStatus('configured')
         setIsLoadingPlayers(true)
         try {
-          const loadedPlayers = await getPlayers()
+          const loadedPlayers = await getAllPlayers()
           if (active) {
             setPlayers(loadedPlayers)
           }
@@ -238,7 +238,7 @@ const CotizacionesPage = () => {
     setIsLoadingPlayers(true)
     setPlayersError('')
     try {
-      setPlayers(await getPlayers())
+      setPlayers(await getAllPlayers())
     } catch (requestError) {
       setPlayersError(getUserFacingError(requestError, 'No se pudo cargar el catálogo de jugadores.'))
     } finally {
@@ -266,7 +266,7 @@ const CotizacionesPage = () => {
       setStrategyStatus('configured')
       setIsLoadingPlayers(true)
       try {
-        setPlayers(await getPlayers())
+        setPlayers(await getAllPlayers())
       } catch (requestError) {
         setPlayersError(getUserFacingError(requestError, 'No se pudo cargar el catálogo de jugadores.'))
       } finally {

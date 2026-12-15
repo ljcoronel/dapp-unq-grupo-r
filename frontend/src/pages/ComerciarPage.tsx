@@ -15,10 +15,10 @@ import {
   getPendingOrders,
   type PendingOrder,
 } from '../services/orderService'
-import { getPlayers } from '../services/playerService'
 import { getStrategy, type StrategyState } from '../services/strategyService'
 import type { Player } from '../types/market'
 import { isBuyOperation, isSellOperation } from '../utils/orderValidation'
+import {getAllPlayers} from "../api/players.ts";
 
 const ComerciarPage = () => {
   const { userId } = useAuth()
@@ -43,7 +43,7 @@ const ComerciarPage = () => {
     }
     try {
       const [loadedPlayers, loadedOrders, loadedHoldings, loadedStrategy] = await Promise.all([
-        getPlayers(),
+        getAllPlayers(),
         getPendingOrders(userId),
         getHoldings(userId),
         getStrategy(userId),
@@ -65,7 +65,7 @@ const ComerciarPage = () => {
     }
     let active = true
     void Promise.all([
-      getPlayers(),
+      getAllPlayers(),
       getPendingOrders(userId),
       getHoldings(userId),
       getStrategy(userId),

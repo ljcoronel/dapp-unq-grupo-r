@@ -10,6 +10,7 @@ import com.dappunq.model.valuation.StrategyState;
 import com.dappunq.model.valuation.StrategyType;
 import com.dappunq.service.HoldingsValuationService;
 import com.dappunq.service.StrategyConfigurationServiceImpl;
+import com.dappunq.service.order.ConsultarOrdenesService;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -31,6 +32,7 @@ class SuperuserStartupE2ETest {
     void startupExponeEstrategiaActualYTenenciasValuadas() throws Exception {
         StrategyConfigurationServiceImpl strategies = mock(StrategyConfigurationServiceImpl.class);
         HoldingsValuationService holdings = mock(HoldingsValuationService.class);
+        ConsultarOrdenesService orderService = mock(ConsultarOrdenesService.class);
         Map<Metric, BigDecimal> weights = Map.of(
                 Metric.GOALS, BigDecimal.valueOf(30),
                 Metric.ASSISTS, BigDecimal.valueOf(25),
@@ -50,7 +52,7 @@ class SuperuserStartupE2ETest {
                 new Holding(1L, 8L, 100, new BigDecimal("2.00"))));
 
         MockMvc mockMvc = standaloneSetup(new HoldingControllerRest(
-            holdings, new ValuationDtoMapper())).build();
+            holdings, new ValuationDtoMapper(), orderService)).build();
 
         mockMvc.perform(get("/users/1/holdings"))
                 .andExpect(status().isOk())
