@@ -108,7 +108,7 @@ class WeeklyValuationServiceTest {
         RecalculationSummary result = service.execute(ExecutionType.DOMINICAL);
 
         InOrder inOrder = inOrder(scrapingService, playerRepository, holdingRepository);
-        inOrder.verify(scrapingService).scrape(50);
+        inOrder.verify(scrapingService).scrape(500);
         inOrder.verify(playerRepository).findAll();
         inOrder.verify(holdingRepository).save(any(HoldingEntity.class));
 

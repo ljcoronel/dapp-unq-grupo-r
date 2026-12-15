@@ -4,11 +4,16 @@ import com.dappunq.service.ApiKeyService;
 import com.dappunq.service.SuperuserInitializationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 
 @Configuration
 public class AppCommandConfig {
@@ -17,11 +22,21 @@ public class AppCommandConfig {
 
     @Bean
     @ConditionalOnProperty(name = "app.command", havingValue = "rotate-scraping-api-key")
-    public ApplicationRunner rotateScrapingApiKeyCommand(ApiKeyService apiKeyService) {
+    public ApplicationRunner rotateScrapingApiKeyCommand(ApiKeyService apiKeyService, @Value("${app.command.output-file:scraping-api-key.txt}") String outputFile) {
         return _ -> {
             try {
                 String result = apiKeyService.rotateScrapingApiKey();
-                log.info("{}", result);
+                Path outputPath = Path.of(outputFile).toAbsolutePath().normalize();
+                if (outputPath.getParent() != null) {
+                    Files.createDirectories(outputPath.getParent());
+                }
+                Files.writeString(
+                    outputPath,
+                    result,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING
+                );
+                log.info("API key rotada y guardada temporalmente en {}", outputPath);
             } catch (Exception ex) {
                 log.error("Error: no se pudo rotar la API key de scraping. Detalle: {}", describeFailure(ex), ex);
                 System.exit(1);

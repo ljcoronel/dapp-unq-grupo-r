@@ -1,6 +1,7 @@
 package com.dappunq.controller;
 
 import com.dappunq.dto.InvitacionRequestDTO;
+import com.dappunq.dto.InvitacionResponse;
 import com.dappunq.model.invitacion.exception.InvitacionNoElegibleException;
 import com.dappunq.security.UserPrincipal;
 import com.dappunq.service.InvitacionService;
@@ -8,11 +9,9 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -21,6 +20,11 @@ public class InvitacionControllerRest {
 
     public InvitacionControllerRest(InvitacionService invitations) {
         this.invitations = invitations;
+    }
+
+    @GetMapping("/users/{invitadorId}/invitations")
+    public ResponseEntity<List<InvitacionResponse>> getInvitations(@PathVariable Long invitadorId) {
+        return ResponseEntity.ok(invitations.findByInvitadorId(invitadorId));
     }
 
     @PostMapping("/users/{invitadorId}/invite")

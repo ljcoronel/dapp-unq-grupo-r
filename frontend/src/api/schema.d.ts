@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/{invitadorId}/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener las invitaciones enviadas por un usuario */
+        get: operations["getInvitationsByInviter"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/{invitadorId}/invite": {
         parameters: {
             query?: never;
@@ -330,6 +347,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/{usuarioId}/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar portfolio del usuario */
+        get: operations["getPortfolio"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/quotes/recalculate": {
         parameters: {
             query?: never;
@@ -397,6 +431,14 @@ export interface components {
              * @example invitado@ejemplo.com
              */
             email: string;
+        };
+        InvitacionResponse: {
+            /** Format: email */
+            email: string;
+            /** @enum {string} */
+            estado: "PENDIENTE_ENVIO" | "ENVIADA" | "FALLIDA" | "ACEPTADA";
+            /** Format: date-time */
+            fechaEnvio: string | null;
         };
         MessageResponse: {
             /** @example Invitacion enviada. */
@@ -616,6 +658,19 @@ export interface components {
             /** Format: double */
             valorUnitario?: number;
         };
+        HoldingPortfolioResponse: {
+            holding?: components["schemas"]["HoldingResponse"];
+            /** Format: double */
+            precioPromedioCompra?: number | null;
+            /** Format: double */
+            gananciaPerdida?: number | null;
+        };
+        PortfolioResponse: {
+            tenencias?: components["schemas"]["HoldingPortfolioResponse"][];
+            /** Format: double */
+            valorActual?: number;
+            historialOperaciones?: components["schemas"]["OrdenResponse"][];
+        };
         RecalculationResult: {
             status?: string;
             playersScraped?: number;
@@ -731,6 +786,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+        };
+    };
+    getInvitationsByInviter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitadorId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invitaciones del usuario invitador. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvitacionResponse"][];
                 };
             };
             400: components["responses"]["BadRequest"];
@@ -1191,6 +1269,30 @@ export interface operations {
                     "application/json": components["schemas"]["HoldingResponse"][];
                 };
             };
+        };
+    };
+    getPortfolio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                usuarioId: components["parameters"]["UserIdUsuario"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Tenencias con precios promedio, ganancias o perdidas e historial de operaciones. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
         };
     };
     recalculate: {

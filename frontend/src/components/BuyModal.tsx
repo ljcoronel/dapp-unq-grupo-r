@@ -4,6 +4,8 @@ import type { FormEvent } from 'react'
 import { getUserFacingError } from '../api/client'
 import type { CreateOrderRequest } from '../services/orderService'
 import { getCurrentValuation } from '../services/playerService'
+import { getUserSaldo } from '../services/userService'
+import type { UserSaldo } from '../services/userService'
 import type { Player } from '../types/market'
 import { isValidIntegerQuantity, isValidTolerance } from '../utils/orderValidation'
 
@@ -30,6 +32,43 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
     origin: string | null
     error: string
   } | null>(null)
+  const [saldoState, setSaldoState] = useState<{
+    userId: number
+    data: UserSaldo | null
+    error: string
+  } | null>(null)
+
+  useEffect(() => {
+    if (!isOpen) {
+      return
+    }
+
+    let active = true
+
+    void getUserSaldo(userId)
+      .then((saldoData) => {
+        if (active) {
+          setSaldoState({
+            userId,
+            data: saldoData,
+            error: '',
+          })
+        }
+      })
+      .catch((requestError: unknown) => {
+        if (active) {
+          setSaldoState({
+            userId,
+            data: null,
+            error: getUserFacingError(requestError, 'No se pudo cargar el saldo.'),
+          })
+        }
+      })
+
+    return () => {
+      active = false
+    }
+  }, [isOpen, userId])
 
   useEffect(() => {
     if (!isOpen || !playerId) {
@@ -70,12 +109,18 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
   const priceError = priceState?.playerId === playerId ? priceState.error : ''
   const priceOrigin = priceState?.playerId === playerId ? priceState.origin : null
   const isLoadingPrice = Boolean(playerId) && priceState?.playerId !== playerId
+  const userSaldo = saldoState?.userId === userId ? saldoState.data : null
+  const saldoError = saldoState?.userId === userId ? saldoState.error : ''
+  const isLoadingSaldo = isOpen && saldoState?.userId !== userId
   const parsedQuantity = Number(quantity)
   const parsedTolerance = Number(tolerance)
   const totalWithoutTolerance = unitPrice === null ? null : parsedQuantity * unitPrice
   const totalWithTolerance = totalWithoutTolerance === null
     ? null
     : totalWithoutTolerance + parsedTolerance
+  const hasInsufficientCredits = userSaldo !== null
+    && totalWithTolerance !== null
+    && totalWithTolerance > userSaldo.disponibles
   const canSubmit = useMemo(() =>
     isOpen
     && Boolean(playerId)
@@ -83,8 +128,11 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
     && isValidTolerance(tolerance)
     && unitPrice !== null
     && !isLoadingPrice
+    && userSaldo !== null
+    && !isLoadingSaldo
+    && !hasInsufficientCredits
     && !isSubmitting,
-  [isOpen, playerId, quantity, tolerance, unitPrice, isLoadingPrice, isSubmitting])
+  [isOpen, playerId, quantity, tolerance, unitPrice, isLoadingPrice, userSaldo, isLoadingSaldo, hasInsufficientCredits, isSubmitting])
 
   const closeModal = () => {
     setPlayerId('')
@@ -187,16 +235,26 @@ const BuyModal = ({ isOpen, players, userId, onConfirm, onClose }: BuyModalProps
             <div className="space-y-1 rounded-lg bg-slate-50 p-4 text-sm">
               {isLoadingPrice && <p className="text-slate-600">Cargando cotización...</p>}
               {priceError && <p className="text-red-700">{priceError}</p>}
+              {isLoadingSaldo && <p className="text-slate-600">Cargando saldo...</p>}
+              {saldoError && <p className="text-red-700">{saldoError}</p>}
               {unitPrice !== null && (
                 <>
                   <p>Precio unitario: <strong>{formatCredits(unitPrice)}</strong></p>
                   <p>Origen de la cotización: <strong>{priceOrigin === 'ESTRATEGIA_A' ? 'Estrategia A' : priceOrigin === 'ESTRATEGIA_B' ? 'Estrategia B' : 'No disponible'}</strong></p>
                   <p>Total sin tolerancia: <strong>{formatCredits(totalWithoutTolerance ?? 0)}</strong></p>
                   <p>Total con tolerancia: <strong>{formatCredits(totalWithTolerance ?? 0)}</strong></p>
+                  {userSaldo !== null && (
+                    <p>Saldo disponible: <strong>{formatCredits(userSaldo.disponibles)}</strong></p>
+                  )}
                 </>
               )}
+              {hasInsufficientCredits && (
+                <p role="alert" className="pt-1 font-medium text-red-700">
+                  No tenés créditos disponibles suficientes para esta compra.
+                </p>
+              )}
               <p className="pt-2 text-xs text-slate-500">
-                Los totales son estimaciones. La disponibilidad de créditos no se puede verificar desde esta vista.
+                Los totales son estimaciones.
               </p>
             </div>
           )}

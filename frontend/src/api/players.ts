@@ -33,3 +33,18 @@ export const getPlayers = async (signal?: AbortSignal): Promise<Player[]> => {
   const page = await getPlayersPage({}, signal)
   return page.items
 }
+
+export const getAllPlayers = async (signal?: AbortSignal): Promise<Player[]> => {
+  const firstPage = await getPlayersPage({ page: 1, limit: 100 }, signal)
+  if (firstPage.totalPages <= 1) {
+    return firstPage.items
+  }
+
+  const remainingPages = await Promise.all(
+    Array.from({ length: firstPage.totalPages - 1 }, (_, index) =>
+      getPlayersPage({ page: index + 2, limit: 100 }, signal),
+    ),
+  )
+
+  return [...firstPage.items, ...remainingPages.flatMap(({ items }) => items)]
+}

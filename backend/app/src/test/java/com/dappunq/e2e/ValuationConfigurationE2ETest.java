@@ -9,6 +9,7 @@ import com.dappunq.model.valuation.ExecutionType;
 import com.dappunq.service.HoldingsValuationService;
 import com.dappunq.service.ScrapingService;
 import com.dappunq.service.WeeklyValuationService;
+import com.dappunq.service.order.ConsultarOrdenesService;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -28,11 +29,12 @@ class ValuationConfigurationE2ETest {
     @Test
     void holdingsEndpointExponeElValorUnitarioAcumulado() throws Exception {
         HoldingsValuationService holdings = mock(HoldingsValuationService.class);
+        ConsultarOrdenesService orderService = mock(ConsultarOrdenesService.class);
         when(holdings.list(7L)).thenReturn(List.of(
                 new Holding(7L, 3L, 100, BigDecimal.valueOf(4))));
 
         MockMvc mockMvc = standaloneSetup(new HoldingControllerRest(
-            holdings, new ValuationDtoMapper())).build();
+            holdings, new ValuationDtoMapper(), orderService)).build();
 
         mockMvc.perform(get("/users/7/holdings"))
                 .andExpect(status().isOk())
@@ -46,6 +48,7 @@ class ValuationConfigurationE2ETest {
         HoldingsValuationService holdings = mock(HoldingsValuationService.class);
         ScrapingService scraping = mock(ScrapingService.class);
         WeeklyValuationService weekly = mock(WeeklyValuationService.class);
+        ConsultarOrdenesService orderService = mock(ConsultarOrdenesService.class);
         when(weekly.execute(ExecutionType.MANUAL))
                 .thenReturn(new RecalculationSummary("OK", 1, 1, Instant.parse("2026-01-01T00:00:00Z")));
         when(holdings.list(7L)).thenReturn(List.of(
@@ -54,7 +57,7 @@ class ValuationConfigurationE2ETest {
         ValuationDtoMapper mapper = new ValuationDtoMapper();
         MockMvc mockMvc = standaloneSetup(
                 new QuoteControllerRest(weekly, scraping, mapper),
-                new HoldingControllerRest(holdings, mapper)).build();
+                new HoldingControllerRest(holdings, mapper, orderService)).build();
 
         mockMvc.perform(post("/quotes/recalculate").header("X-API-Key", "validScrapingKey-1234567890"))
                 .andExpect(status().isOk())

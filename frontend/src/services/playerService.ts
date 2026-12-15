@@ -1,6 +1,7 @@
 import type { components } from '../api/schema'
 import { apiClient, requireApiData } from '../api/client'
 import {
+  getAllPlayers as fetchAllPlayers,
   getPlayers as fetchPlayers,
   getPlayersPage,
   type PlayerPage,
@@ -15,6 +16,10 @@ export { getPlayersPage }
 
 export const getPlayers = async (signal?: AbortSignal): Promise<Player[]> => {
   return fetchPlayers(signal)
+}
+
+export const getAllPlayers = async (signal?: AbortSignal): Promise<Player[]> => {
+  return fetchAllPlayers(signal)
 }
 
 export const getCurrentValuation = async (
