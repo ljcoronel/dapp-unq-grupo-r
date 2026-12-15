@@ -69,16 +69,22 @@ public class HoldingsValuationService {
         return n;
     }
 
-    private NormalizationContext currentNormalizationContext() {
-        EnumMap<Metric, NormalizationRange> ranges = new EnumMap<>(Metric.class);
-        normalizationRangeRepository.findCurrentRanges().forEach(entity ->
-                ranges.put(entity.getMetric(), mapper.toNormalizationRange(entity)));
-        return new NormalizationContext(ranges);
-    }
-
+    @Transactional
     public List<Holding> list(Long id) {
         return holdings.findByUserId(id).stream()
                 .map(mapper::toModel)
                 .toList();
+    }
+
+    @Transactional
+    public int valorActual(Long usuarioId) {
+        return holdings.valorActual(usuarioId);
+    }
+
+    private NormalizationContext currentNormalizationContext() {
+        EnumMap<Metric, NormalizationRange> ranges = new EnumMap<>(Metric.class);
+        normalizationRangeRepository.findCurrentRanges().forEach(entity ->
+            ranges.put(entity.getMetric(), mapper.toNormalizationRange(entity)));
+        return new NormalizationContext(ranges);
     }
 }

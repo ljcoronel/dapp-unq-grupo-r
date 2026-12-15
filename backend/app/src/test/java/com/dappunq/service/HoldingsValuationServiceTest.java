@@ -70,4 +70,5 @@ class HoldingsValuationServiceTest {
         verify(holdings).save(holding);
         verify(history).save(any(ValuationEntity.class));
     }
+
 }

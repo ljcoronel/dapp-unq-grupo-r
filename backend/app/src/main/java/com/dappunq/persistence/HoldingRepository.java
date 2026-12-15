@@ -21,4 +21,7 @@ public interface HoldingRepository extends JpaRepository<HoldingEntity, Long> {
     @Query("select h from HoldingEntity h where h.user.id = :userId and h.player.id = :playerId")
     Optional<HoldingEntity> findByUserIdAndPlayerIdForUpdate(@Param("userId") Long userId,
                                                               @Param("playerId") Long playerId);
+
+    @Query("select sum(h.valorTotal) from HoldingEntity h where h.user.id = :userId")
+    int valorActual(@Param("userId") Long userId);
 }

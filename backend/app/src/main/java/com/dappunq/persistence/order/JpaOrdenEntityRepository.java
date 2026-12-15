@@ -13,6 +13,20 @@ import java.util.List;
 import java.util.Optional;
 
 public interface JpaOrdenEntityRepository extends JpaRepository<OrdenEntity, Long> {
+    interface PrecioPromedioCompraProjection {
+        Long getJugadorId();
+        Double getPrecioPromedio();
+    }
+
+    @Query("select o.jugador.id as jugadorId, avg(o.precioUnitario) as precioPromedio "
+            + "from OrdenEntity o "
+            + "where o.usuario.id = :usuarioId "
+            + "and o.estado = com.dappunq.model.order.EstadoOrden.EJECUTADA "
+            + "and o.tipoOperacion = com.dappunq.model.order.TipoOperacionOrden.COMPRA "
+            + "group by o.jugador.id")
+    List<PrecioPromedioCompraProjection> findPrecioPromedioCompraPorJugador(
+            @Param("usuarioId") Long usuarioId);
+
     @Query("select count(o) from OrdenEntity o "
             + "where o.estado = com.dappunq.model.order.EstadoOrden.EJECUTADA "
             + "and o.tipoOperacion = com.dappunq.model.order.TipoOperacionOrden.COMPRA")

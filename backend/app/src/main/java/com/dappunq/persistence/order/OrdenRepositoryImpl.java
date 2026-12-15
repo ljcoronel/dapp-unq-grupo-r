@@ -12,7 +12,9 @@ import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Repository
 public class OrdenRepositoryImpl implements OrdenRepository {
@@ -93,6 +95,14 @@ public class OrdenRepositoryImpl implements OrdenRepository {
     public BigDecimal sumExecutedPurchaseVolume() {
         BigDecimal volume = ordenes.sumExecutedPurchaseVolume();
         return volume == null ? BigDecimal.ZERO : volume;
+    }
+
+    @Override
+    public Map<Long, Double> findPrecioPromedioCompraPorJugador(Long usuarioId) {
+        return ordenes.findPrecioPromedioCompraPorJugador(usuarioId).stream()
+            .collect(Collectors.toMap(
+                JpaOrdenEntityRepository.PrecioPromedioCompraProjection::getJugadorId,
+                JpaOrdenEntityRepository.PrecioPromedioCompraProjection::getPrecioPromedio));
     }
 
     private UserEntity findUser(Long id) {
