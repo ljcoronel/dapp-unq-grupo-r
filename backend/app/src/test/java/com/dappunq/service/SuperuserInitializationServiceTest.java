@@ -78,6 +78,7 @@ class SuperuserInitializationServiceTest {
     @Test
     void initializeSuperuserEjecutaTenenciasEstrategiaYValuacionEnOrden() {
         when(userRepository.findByNombreIgnoreCase("superuser")).thenReturn(Optional.of(superuser));
+        when(initialHoldingsService.thereAreNoHoldings()).thenReturn(true);
         when(strategyConfigRepository.findFirstByUserIdAndEstado(999L, StrategyStatus.ACTUAL))
                 .thenReturn(Optional.empty());
         when(strategyConfigRepository.save(any(StrategyConfigEntity.class)))
@@ -88,6 +89,7 @@ class SuperuserInitializationServiceTest {
         suService.initializeSuperuser();
 
         var order = inOrder(initialHoldingsService, strategyConfigRepository, holdingsValuationService);
+        order.verify(initialHoldingsService).thereAreNoHoldings();
         order.verify(initialHoldingsService).initializeHoldingsForAllPlayers(superuser);
         order.verify(strategyConfigRepository).save(any(StrategyConfigEntity.class));
         order.verify(holdingsValuationService).revalue(org.mockito.ArgumentMatchers.eq(999L),
@@ -96,17 +98,16 @@ class SuperuserInitializationServiceTest {
     }
 
     @Test
-    void initializeSuperuserEsIdempotenteCuandoYaExisteEstrategiaActual() {
-        StrategyConfigEntity existing = new StrategyConfigEntity(superuser, StrategyType.ESTRATEGIA_A,
-                mapper.write(Map.of(Metric.GOALS, BigDecimal.valueOf(100))), StrategyStatus.ACTUAL, java.time.Instant.now());
+    void initializeSuperuserNoInicializaCuandoYaExistenTenencias() {
         when(userRepository.findByNombreIgnoreCase("superuser")).thenReturn(Optional.of(superuser));
-        when(strategyConfigRepository.findFirstByUserIdAndEstado(999L, StrategyStatus.ACTUAL))
-                .thenReturn(Optional.of(existing));
+        when(initialHoldingsService.thereAreNoHoldings()).thenReturn(false);
         suService = new SuperuserInitializationService(userRepository, strategyConfigRepository,
                 mapper, passwordEncoder, holdingsValuationService, initialHoldingsService);
 
         suService.initializeSuperuser();
 
+        verify(initialHoldingsService, never()).initializeHoldingsForAllPlayers(any());
+        verify(strategyConfigRepository, never()).findFirstByUserIdAndEstado(any(), any());
         verify(holdingsValuationService, never()).revalue(any(), any(), any());
         verify(strategyConfigRepository, never()).save(any());
     }
