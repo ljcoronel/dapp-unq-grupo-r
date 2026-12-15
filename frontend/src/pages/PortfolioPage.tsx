@@ -6,7 +6,7 @@ import HoldingList from '../components/HoldingList'
 import TransactionHistory from '../components/TransactionHistory'
 import { useAuth } from '../context/AuthContext'
 import { getPortfolio, type Portfolio } from '../services/portfolioService'
-import { getPlayers, type Player } from '../services/playerService'
+import { getAllPlayers, type Player } from '../services/playerService'
 
 const PortfolioPieChart = lazy(() => import('../components/PortfolioPieChart'))
 
@@ -20,7 +20,7 @@ const PortfolioPage = () => {
   const requestPortfolioData = useCallback(
     (signal?: AbortSignal) => userId === null
       ? Promise.resolve(null)
-      : Promise.all([getPortfolio(userId, signal), getPlayers(signal)]),
+      : Promise.all([getPortfolio(userId, signal), getAllPlayers(signal)]),
     [userId],
   )
 
