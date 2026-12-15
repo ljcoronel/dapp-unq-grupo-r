@@ -25,7 +25,7 @@ public record FiltrosCatalogo(Long league, Long team, String position, int pagin
         }
         try {
             return parsePositiveId(Long.valueOf(valor.trim()), campo);
-        } catch (NumberFormatException ex) {
+        } catch (NumberFormatException _) {
             throw new IllegalArgumentException("El parámetro " + campo + " debe ser un ID entero positivo");
         }
     }
