@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/{invitadorId}/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener las invitaciones enviadas por un usuario */
+        get: operations["getInvitationsByInviter"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/{invitadorId}/invite": {
         parameters: {
             query?: never;
@@ -415,6 +432,14 @@ export interface components {
              */
             email: string;
         };
+        InvitacionResponse: {
+            /** Format: email */
+            email: string;
+            /** @enum {string} */
+            estado: "PENDIENTE_ENVIO" | "ENVIADA" | "FALLIDA" | "ACEPTADA";
+            /** Format: date-time */
+            fechaEnvio: string | null;
+        };
         MessageResponse: {
             /** @example Invitacion enviada. */
             message: string;
@@ -761,6 +786,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+        };
+    };
+    getInvitationsByInviter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitadorId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invitaciones del usuario invitador. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvitacionResponse"][];
                 };
             };
             400: components["responses"]["BadRequest"];

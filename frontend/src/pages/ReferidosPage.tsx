@@ -1,10 +1,14 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 
 import { getUserFacingError } from '../api/client'
 import FeedbackState from '../components/FeedbackState'
 import { useAuth } from '../context/AuthContext'
-import { inviteUserByEmail } from '../services/invitationService'
+import {
+  getInvitations,
+  inviteUserByEmail,
+  type SentInvitation,
+} from '../services/invitationService'
 import { getTransactions } from '../services/orderService'
 
 interface InvitationResult {
@@ -15,6 +19,13 @@ interface InvitationResult {
 const isValidEmail = (email: string): boolean =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
+const invitationStatuses: Record<SentInvitation['estado'], string> = {
+  PENDIENTE_ENVIO: 'Pendiente de envío',
+  ENVIADA: 'Enviada',
+  FALLIDA: 'Fallida',
+  ACEPTADA: 'Aceptada',
+}
+
 const ReferidosPage = () => {
   const { userId } = useAuth()
   const [canInvite, setCanInvite] = useState(false)
@@ -24,6 +35,10 @@ const ReferidosPage = () => {
   const [emailError, setEmailError] = useState('')
   const [isSending, setIsSending] = useState(false)
   const [result, setResult] = useState<InvitationResult | null>(null)
+  const [invitations, setInvitations] = useState<SentInvitation[]>([])
+  const [isLoadingInvitations, setIsLoadingInvitations] = useState(true)
+  const [invitationsError, setInvitationsError] = useState('')
+  const invitationsRequestId = useRef(0)
 
   const checkEligibility = useCallback(async () => {
     if (userId === null) {
@@ -74,6 +89,63 @@ const ReferidosPage = () => {
     }
   }, [userId])
 
+  useEffect(() => {
+    let active = true
+    if (userId === null) {
+      return
+    }
+    const requestId = ++invitationsRequestId.current
+
+    void getInvitations(userId)
+      .then((loadedInvitations) => {
+        if (active && requestId === invitationsRequestId.current) {
+          setInvitations(loadedInvitations)
+        }
+      })
+      .catch((requestError: unknown) => {
+        if (active && requestId === invitationsRequestId.current) {
+          setInvitationsError(
+            getUserFacingError(requestError, 'No se pudieron obtener las invitaciones.'),
+          )
+        }
+      })
+      .finally(() => {
+        if (active && requestId === invitationsRequestId.current) {
+          setIsLoadingInvitations(false)
+        }
+      })
+
+    return () => {
+      active = false
+    }
+  }, [userId])
+
+  const refreshInvitations = async () => {
+    if (userId === null) {
+      return
+    }
+
+    const requestId = ++invitationsRequestId.current
+    setIsLoadingInvitations(true)
+    setInvitationsError('')
+    try {
+      const loadedInvitations = await getInvitations(userId)
+      if (requestId === invitationsRequestId.current) {
+        setInvitations(loadedInvitations)
+      }
+    } catch (requestError) {
+      if (requestId === invitationsRequestId.current) {
+        setInvitationsError(
+          getUserFacingError(requestError, 'No se pudieron obtener las invitaciones.'),
+        )
+      }
+    } finally {
+      if (requestId === invitationsRequestId.current) {
+        setIsLoadingInvitations(false)
+      }
+    }
+  }
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const normalizedEmail = email.trim()
@@ -101,6 +173,7 @@ const ReferidosPage = () => {
         variant: 'success',
         message: response.message || 'La invitación se envió correctamente.',
       })
+      await refreshInvitations()
     } catch (requestError) {
       setResult({
         variant: 'error',
@@ -215,8 +288,60 @@ const ReferidosPage = () => {
               {result.message}
             </p>
           )}
+          {isLoadingInvitations && invitations.length === 0 && (
+            <p role="status" className="text-sm text-slate-600">
+              Cargando invitaciones...
+            </p>
+          )}
+          {invitationsError && (
+            <div
+              role="alert"
+              className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p>{invitationsError}</p>
+              <button
+                type="button"
+                onClick={() => void refreshInvitations()}
+                disabled={isLoadingInvitations}
+                className="self-start font-semibold underline disabled:opacity-60 sm:self-auto"
+              >
+                Reintentar
+              </button>
+            </div>
+          )}
         </form>
-      )}
+        )}
+        {invitations.length > 0 && (
+          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="border-b border-slate-200 px-4 py-4 sm:px-5">
+              <h2 className="font-semibold text-slate-900">Invitaciones enviadas</h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                  <tr>
+                    <th scope="col" className="px-4 py-3">Correo electrónico</th>
+                    <th scope="col" className="px-4 py-3">Estado</th>
+                    <th scope="col" className="px-4 py-3">Fecha de envío</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {invitations.map((invitation) => (
+                    <tr key={`${invitation.email}-${invitation.fechaEnvio ?? invitation.estado}`}>
+                      <td className="px-4 py-3">{invitation.email}</td>
+                      <td className="px-4 py-3">{invitationStatuses[invitation.estado]}</td>
+                      <td className="px-4 py-3">
+                        {invitation.fechaEnvio
+                          ? new Date(invitation.fechaEnvio).toLocaleString('es-AR')
+                          : '—'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
     </section>
   )
 }
