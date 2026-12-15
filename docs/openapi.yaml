@@ -874,7 +874,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/HoldingPortfolioResponse'
-        valorActual: {type: integer}
+        valorActual: {type: number, format: double}
         historialOperaciones:
           type: array
           items:

@@ -58,7 +58,7 @@ public class HoldingControllerRest {
                             gananciasPerdidas.get(holdingResponse.jugadorId()));
                 })
                 .toList();
-        int valorActual = holdings.valorActual(usuarioId);
+        BigDecimal valorActual = holdings.valorActual(usuarioId);
         List<OrdenResponse> ordenes = ordenesEjecutadas.stream()
                 .map(OrdenResponse::from)
                 .toList();

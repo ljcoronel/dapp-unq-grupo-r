@@ -85,7 +85,7 @@ public class HoldingsValuationService {
     }
 
     @Transactional
-    public int valorActual(Long usuarioId) {
+    public BigDecimal valorActual(Long usuarioId) {
         return holdings.valorActual(usuarioId);
     }
 

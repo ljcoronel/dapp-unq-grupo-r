@@ -120,9 +120,12 @@ class HoldingsValuationServiceTest {
 
     @Test
     void totalTenencias() {
-        assertEquals(2, service.valorActual(user.getId()));
-        assertEquals(1, service.valorActual(otherUser.getId()));
-        assertEquals(0, service.valorActual(emptyUser.getId()));
+        BigDecimal valorActualUser = service.valorActual(user.getId());
+        BigDecimal valorActualOtherUser = service.valorActual(otherUser.getId());
+        BigDecimal valorActualEmptyUser = service.valorActual(emptyUser.getId());
+        assertTrue(valorActualUser.compareTo(new BigDecimal("61.00")) == 0);
+        assertTrue(valorActualOtherUser.compareTo(new BigDecimal("35.00")) == 0);
+        assertTrue(valorActualEmptyUser.compareTo(BigDecimal.ZERO) == 0);
     }
 
     private UserEntity userWithStrategy(String name) {

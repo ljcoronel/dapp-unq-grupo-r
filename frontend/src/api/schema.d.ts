@@ -634,6 +634,7 @@ export interface components {
         };
         PortfolioResponse: {
             tenencias?: components["schemas"]["HoldingPortfolioResponse"][];
+            /** Format: double */
             valorActual?: number;
             historialOperaciones?: components["schemas"]["OrdenResponse"][];
         };
