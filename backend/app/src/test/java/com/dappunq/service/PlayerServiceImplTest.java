@@ -2,11 +2,15 @@ package com.dappunq.service;
 
 import com.dappunq.dto.PlayerResponse;
 import com.dappunq.exception.InvalidPlayerIdException;
+import com.dappunq.model.catalogo.FiltrosCatalogo;
 import com.dappunq.persistence.entities.LeagueEntity;
 import com.dappunq.persistence.entities.PlayerEntity;
 import com.dappunq.persistence.PlayerRepository;
 import com.dappunq.persistence.entities.TeamEntity;
 import org.junit.jupiter.api.Test;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.util.List;
 
@@ -18,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.any;
 
 class PlayerServiceImplTest {
     @Test
@@ -144,5 +149,40 @@ class PlayerServiceImplTest {
 
         assertThrows(InvalidPlayerIdException.class, () -> service.findPlayer(0L));
         assertThrows(InvalidPlayerIdException.class, () -> service.findPlayer(null));
+    }
+
+    @Test
+    void consultarAplicaPaginacionConteoYOrdenEstable() {
+        var repository = mock(PlayerRepository.class);
+        var service = new PlayerServiceImpl(repository);
+        var team = new TeamEntity(10L, "Equipo");
+        var league = new LeagueEntity(2L, "Liga", "Pais");
+        var entity = new PlayerEntity(7L, "Jugador", team, league, 24, 180, 75,
+                "Forward", 12, 900, 3, 2, 1, 0, 2.5f, 81.5f, 4.1f, 1);
+        entity.setId(1L);
+        when(repository.findAll(any(Specification.class), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(entity), org.springframework.data.domain.PageRequest.of(0, 20), 21));
+
+        var pagina = service.consultar(new FiltrosCatalogo((Long) null, null, "  FORWARD ", 1, 20));
+
+        assertEquals(21, pagina.totalElements());
+        assertEquals(2, pagina.totalPages());
+        assertEquals(1, pagina.items().size());
+        assertEquals("Forward", pagina.items().getFirst().position());
+    }
+
+    @Test
+    void filtrosCatalogoRechazanValoresInvalidosYNormalizanPosicion() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new FiltrosCatalogo("league-invalida", null, null, 1, 20));
+        assertThrows(IllegalArgumentException.class,
+                () -> new FiltrosCatalogo((Long) null, 0L, null, 1, 20));
+        assertThrows(IllegalArgumentException.class,
+                () -> new FiltrosCatalogo((Long) null, null, null, 0, 20));
+        assertThrows(IllegalArgumentException.class,
+                () -> new FiltrosCatalogo((Long) null, null, null, 1, 101));
+
+        var filtros = new FiltrosCatalogo((Long) null, null, "  Forward  ", 1, 20);
+        assertEquals("forward", filtros.position());
     }
 }

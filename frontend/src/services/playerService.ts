@@ -1,12 +1,20 @@
 import type { components } from '../api/schema'
 import { apiClient, requireApiData } from '../api/client'
+import {
+  getPlayers as fetchPlayers,
+  getPlayersPage,
+  type PlayerPage,
+  type PlayersQuery,
+} from '../api/players'
 
 export type Player = components['schemas']['PlayerResponse']
 export type Valuation = components['schemas']['ValuationResponse']
+export type { PlayerPage, PlayersQuery }
+
+export { getPlayersPage }
 
 export const getPlayers = async (signal?: AbortSignal): Promise<Player[]> => {
-  const { data, error, response } = await apiClient.GET('/players', { signal })
-  return requireApiData(data, error, response, 'No se pudo cargar el catálogo de jugadores.')
+  return fetchPlayers(signal)
 }
 
 export const getCurrentValuation = async (
