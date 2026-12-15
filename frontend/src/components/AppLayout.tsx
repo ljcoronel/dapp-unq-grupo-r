@@ -12,6 +12,7 @@ const formatCredits = (amount: number) =>
 const AppLayout = () => {
   const { userId } = useAuth()
   const [saldoState, setSaldoState] = useState<{ userId: number; data: UserSaldo | null } | null>(null)
+  const [saldoRefreshKey, setSaldoRefreshKey] = useState(0)
 
   useEffect(() => {
     if (userId === null) {
@@ -35,9 +36,10 @@ const AppLayout = () => {
     return () => {
       active = false
     }
-  }, [userId])
+  }, [userId, saldoRefreshKey])
 
   const saldo = userId !== null && saldoState?.userId === userId ? saldoState.data : null
+  const refreshSaldo = () => setSaldoRefreshKey((key) => key + 1)
 
   return (
     <div className="min-h-screen bg-stadium-50 md:flex">
@@ -58,7 +60,7 @@ const AppLayout = () => {
           </div>
         </header>
         <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <Outlet />
+          <Outlet context={{ refreshSaldo }} />
         </main>
       </div>
     </div>

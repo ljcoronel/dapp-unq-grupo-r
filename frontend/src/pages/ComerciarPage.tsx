@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useOutletContext } from 'react-router'
 
 import { getUserFacingError } from '../api/client'
 import BuyModal from '../components/BuyModal'
@@ -22,6 +22,7 @@ import {getAllPlayers} from "../api/players.ts";
 
 const ComerciarPage = () => {
   const { userId } = useAuth()
+  const { refreshSaldo } = useOutletContext<{ refreshSaldo: () => void }>()
   const [players, setPlayers] = useState<Player[]>([])
   const [holdings, setHoldings] = useState<Holding[]>([])
   const [orders, setOrders] = useState<PendingOrder[]>([])
@@ -108,6 +109,7 @@ const ComerciarPage = () => {
     try {
       await createBuyOrder(order)
       setNotice('La orden de compra se creó correctamente.')
+      refreshSaldo()
       await loadData(false)
     } finally {
       setIsMutating(false)
@@ -119,6 +121,7 @@ const ComerciarPage = () => {
     try {
       await createSellOrder(order)
       setNotice('La orden de venta se creó correctamente.')
+      refreshSaldo()
       await loadData(false)
     } finally {
       setIsMutating(false)
@@ -135,6 +138,7 @@ const ComerciarPage = () => {
     try {
       await cancelOrder(orderId, userId)
       setNotice('La orden se canceló correctamente.')
+      refreshSaldo()
       await loadData(false)
     } catch (requestError) {
       setNotice(getUserFacingError(requestError, 'No se pudo cancelar la orden.'))
