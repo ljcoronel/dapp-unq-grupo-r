@@ -123,6 +123,12 @@ const StrategyForm = ({ initialStrategy, onConfirm, onClose }: StrategyFormProps
             </label>
           ))}
 
+          {type === 'ESTRATEGIA_B' && (
+            <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+              Nota: En la Estrategia B, 5 de los pesos (5%) son fijos por ser defensor.
+            </p>
+          )}
+
           <p className={`text-sm ${isValid ? 'text-emerald-700' : 'text-amber-800'}`}>
             Suma actual: {displayedSum}. La suma requerida es {expectedSum}.
           </p>
